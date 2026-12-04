@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>D&amp;D 5e – Kompendium, Avatar &amp; Multi-Würfel</title>
+
+    <!-- PWA / Vollbild-App -->
+    <meta name="application-name" content="D&D 5e">
+    <meta name="apple-mobile-web-app-title" content="D&D 5e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#08070c">
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230d0b12'/%3E%3Cpolygon points='256,56 420,152 420,360 256,456 92,360 92,152' fill='none' stroke='%23ef4444' stroke-width='24' stroke-linejoin='round'/%3E%3Ctext x='256' y='285' font-family='serif' font-size='115' font-weight='bold' fill='%23fbbf24' text-anchor='middle'%3E20%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230d0b12'/%3E%3Cpolygon points='256,56 420,152 420,360 256,456 92,360 92,152' fill='none' stroke='%23ef4444' stroke-width='24' stroke-linejoin='round'/%3E%3Ctext x='256' y='285' font-family='serif' font-size='115' font-weight='bold' fill='%23fbbf24' text-anchor='middle'%3E20%3C/text%3E%3C/svg%3E">
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        :root {
+            --bg: #08070c;
+            --card: #12101a;
+            --card-2: #1a1726;
+            --border: rgba(245, 158, 11, 0.25);
+            --gold: #fbbf24;
+            --red: #ef4444;
+            --green: #10b981;
+            --blue: #38bdf8;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+        }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            min-height: 100vh;
+            min-height: 100dvh;
+            padding: max(12px, env(safe-area-inset-top)) 12px max(40px, env(safe-area-inset-bottom)) 12px;
+        }
+        .serif { font-family: 'Georgia', 'Times New Roman', serif; }
+        .container { max-width: 650px; margin: 0 auto; }
+
+        /* Kopfbereich mit Live-Avatar */
+        .hero-header {
+            background: linear-gradient(180deg, rgba(153, 27, 27, 0.28) 0%, rgba(18, 16, 26, 0.96) 100%);
+            border: 1.5px solid var(--border);
+            border-radius: 16px;
+            padding: 11px 12px;
+            margin-bottom: 12px;
+            display: grid;
+            grid-template-columns: 58px 1fr auto;
+            gap: 10px;
+            align-items: center;
+        }
+        .header-avatar {
+            width: 58px;
+            height: 58px;
+            border-radius: 14px;
+            border: 1.5px solid var(--gold);
+            background: #0c0a12;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+        }
+        .header-avatar svg { width: 100%; height: 100%; display: block; }
+        .name-input {
+            background: transparent;
+            border: none;
+            border-bottom: 1px dashed rgba(251, 191, 36, 0.35);
+            color: #fff;
+            font-size: 18px;
+            font-weight: 800;
+            width: 100%;
+            outline: none;
+            padding-bottom: 2px;
+        }
+        .sub-meta {
+            font-size: 11.5px;
+            color: #cbd5e1;
+            margin-top: 5px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            align-items: center;
+        }
+        .pill-badge {
+            background: rgba(251, 191, 36, 0.14);
+            border: 1px solid rgba(251, 191, 36, 0.32);
+            color: var(--gold);
+            padding: 2px 7px;
+            border-radius: 999px;
+            font-size: 10.5px;
+            font-weight: 700;
+        }
+        .level-box {
+            background: #0c0a12;
+            border: 1.5px solid var(--gold);
+            border-radius: 12px;
+            padding: 5px 8px;
+            text-align: center;
+            min-width: 60px;
+        }
+        .level-box input {
+            width: 38px;
+            background: transparent;
+            border: none;
+            color: var(--gold);
+            font-size: 20px;
+            font-weight: 900;
+            text-align: center;
+            outline: none;
+        }
+        .level-box span { display: block; font-size: 9px; text-transform: uppercase; color: var(--muted); }
+
+        /* Vorteil / Nachteil & Aktive Bonuswürfel-Banner */
+        .adv-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+        .adv-btn {
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            padding: 7px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            text-align: center;
+        }
+        .adv-btn.active.normal { border-color: var(--gold); color: var(--gold); background: rgba(251, 191, 36, 0.1); }
+        .adv-btn.active.adv { border-color: var(--green); color: var(--green); background: rgba(16, 185, 129, 0.12); }
+        .adv-btn.active.dis { border-color: var(--red); color: var(--red); background: rgba(239, 68, 68, 0.12); }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding-bottom: 6px;
+            margin-bottom: 12px;
+            scrollbar-width: none;
+        }
+        .tabs::-webkit-scrollbar { display: none; }
+        .tab-btn {
+            flex: 0 0 auto;
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            padding: 9px 12px;
+            border-radius: 11px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .tab-btn.active {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.25), rgba(251, 191, 36, 0.2));
+            border-color: var(--gold);
+            color: #fff;
+        }
+
+        .module { display: none; }
+        .module.active { display: block; }
+
+        .card {
+            background: var(--card);
+            border: 1.5px solid var(--border);
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 12px;
+            box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+        }
+        .sec-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            padding-bottom: 6px;
+        }
+        .sec-title {
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            color: var(--gold);
+        }
+
+        /* Kampfwerte & HP */
+        .combat-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 7px;
+            margin-bottom: 10px;
+        }
+        .c-box {
+            background: var(--card-2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 7px 4px;
+            text-align: center;
+            cursor: pointer;
+        }
+        .c-box .big { font-size: 18px; font-weight: 900; color: #fff; }
+        .c-box .lbl { font-size: 9px; color: var(--muted); text-transform: uppercase; margin-top: 2px; }
+
+        .hp-card {
+            background: var(--card-2);
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .hp-nums { display: flex; align-items: baseline; gap: 4px; }
+        .hp-nums input {
+            width: 50px;
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 24px;
+            font-weight: 900;
+            text-align: center;
+            outline: none;
+        }
+        .hp-ctrl { display: flex; gap: 5px; align-items: center; }
+        .hp-ctrl input {
+            width: 44px;
+            height: 34px;
+            background: #09080d;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: #fff;
+            text-align: center;
+            font-weight: 800;
+            outline: none;
+        }
+        .btn-sm {
+            border: none;
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 11.5px;
+            font-weight: 800;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        /* Attribute */
+        .attr-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+        .attr-tile {
+            background: var(--card-2);
+            border: 1.5px solid var(--border);
+            border-radius: 14px;
+            padding: 9px 6px;
+            text-align: center;
+            cursor: pointer;
+        }
+        .attr-tile:active { border-color: var(--gold); }
+        .attr-tile .name { font-size: 10px; font-weight: 800; color: var(--muted); }
+        .attr-tile .mod { font-size: 25px; font-weight: 900; color: #fff; margin: 2px 0; }
+        .attr-tile .breakdown { font-size: 10.5px; color: var(--gold); font-weight: 700; }
+        .attr-tile input {
+            width: 34px;
+            background: rgba(0,0,0,0.35);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 6px;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            text-align: center;
+            margin-top: 4px;
+            padding: 2px;
+        }
+
+        /* Fertigkeiten */
+        .skill-row {
+            display: grid;
+            grid-template-columns: 24px 38px 1fr auto;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 4px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .skill-row:active { background: rgba(251, 191, 36, 0.08); }
+        .prof-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 1.5px solid var(--gold);
+            display: inline-block;
+        }
+        .prof-dot.active { background: var(--gold); box-shadow: 0 0 8px rgba(251, 191, 36, 0.6); }
+        .skill-val { font-family: monospace; font-weight: 800; font-size: 14px; color: #fff; }
+        .skill-src { font-size: 10px; color: var(--muted); }
+
+        /* MULTI-WÜRFEL-STUDIO */
+        .dice-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .die-btn {
+            background: var(--card-2);
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 6px;
+            text-align: center;
+            color: #fff;
+            cursor: pointer;
+            position: relative;
+        }
+        .die-btn:active { transform: scale(0.96); border-color: var(--gold); }
+        .die-btn.has-count {
+            border-color: var(--gold);
+            background: rgba(251, 191, 36, 0.14);
+        }
+        .die-btn .d-name { font-size: 16px; font-weight: 900; color: var(--gold); }
+        .die-btn .d-sub { font-size: 10px; color: var(--muted); margin-top: 2px; }
+        .die-count-badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: var(--red);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 900;
+            padding: 2px 6px;
+            border-radius: 999px;
+            border: 1.5px solid #08070c;
+        }
+
+        .bonus-chip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: var(--card-2);
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            padding: 9px 11px;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+        .bonus-chip.active {
+            border-color: var(--green);
+            background: rgba(16, 185, 129, 0.12);
+        }
+        .bonus-chip .b-main { font-size: 13px; font-weight: 800; color: #fff; }
+        .bonus-chip .b-reason { font-size: 11px; color: var(--muted); }
+        .bonus-toggle-pill {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 9px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.08);
+            color: var(--muted);
+        }
+        .bonus-chip.active .bonus-toggle-pill {
+            background: var(--green);
+            color: #04130d;
+        }
+
+        /* CHARAKTEREDITOR (AVATAR BAUKASTEN) */
+        .avatar-stage {
+            background: radial-gradient(circle at 50% 35%, #261938 0%, #0b0912 80%);
+            border: 1.5px solid var(--gold);
+            border-radius: 16px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .avatar-stage svg {
+            width: 190px;
+            height: 190px;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.7));
+        }
+        .swatch-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 6px;
+        }
+        .swatch {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.2);
+            cursor: pointer;
+        }
+        .swatch.active {
+            border-color: #fff;
+            transform: scale(1.14);
+            box-shadow: 0 0 10px rgba(251, 191, 36, 0.8);
+        }
+
+        /* Formular- & Auswahlfelder */
+        .select-field {
+            background: var(--card-2);
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            padding: 9px 12px;
+            margin-bottom: 10px;
+        }
+        .select-field label {
+            display: block;
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+        .select-field select, .select-field input, .select-field textarea {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 14.5px;
+            font-weight: 700;
+            outline: none;
+            font-family: inherit;
+        }
+        .select-field textarea { font-size: 13px; font-weight: 400; line-height: 1.5; resize: vertical; }
+        .select-field select option { background: #12101a; color: #fff; }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #f59e0b, #ef4444);
+            color: #09080d;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 13.5px;
+            font-weight: 900;
+            cursor: pointer;
+        }
+        .btn-ghost {
+            background: var(--card-2);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Kompendium-Infokarten */
+        .lore-box {
+            background: #0c0a12;
+            border-left: 3px solid var(--red);
+            border-radius: 10px;
+            padding: 11px 12px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            line-height: 1.55;
+            color: #cbd5e1;
+        }
+        .lore-box h3 { color: #fff; font-size: 15px; margin-bottom: 4px; }
+        .stat-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+        .stat-tag {
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: #bae6fd;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+        .trait-item {
+            background: var(--card-2);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 10px;
+            padding: 9px 11px;
+            margin-bottom: 7px;
+        }
+        .trait-item strong { color: var(--gold); font-size: 13px; display: block; margin-bottom: 2px; }
+        .trait-item p { font-size: 12.5px; color: #cbd5e1; line-height: 1.5; }
+
+        /* LEUCHTENDES MULTI-WÜRFEL-OVERLAY */
+        #w20-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(4, 3, 7, 0.82);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s ease;
+        }
+        #w20-backdrop.show { opacity: 1; pointer-events: auto; }
+        .w20-card {
+            width: 100%;
+            max-width: 340px;
+            background: radial-gradient(circle at 50% 35%, #3b0d14 0%, #150a11 68%, #0c080c 100%);
+            border: 2.5px solid var(--gold);
+            border-radius: 20px;
+            padding: 18px 16px;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(251, 191, 36, 0.45), 0 0 80px rgba(239, 68, 68, 0.35);
+            transform: scale(0.9);
+            transition: transform 0.24s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        #w20-backdrop.show .w20-card { transform: scale(1); }
+        .w20-card.crit20 {
+            border-color: #fde047;
+            box-shadow: 0 0 55px rgba(250, 204, 21, 0.85), 0 0 95px rgba(239, 68, 68, 0.65);
+        }
+        .w20-card.crit1 {
+            border-color: #ef4444;
+            box-shadow: 0 0 50px rgba(239, 68, 68, 0.85);
+        }
+        .w20-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .w20-mini-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1.5px solid var(--gold);
+            overflow: hidden;
+            background: #0c0a12;
+        }
+        .w20-label {
+            font-size: 14px;
+            font-weight: 800;
+            color: #fef3c7;
+        }
+        .w20-poly-wrap {
+            position: relative;
+            width: 132px;
+            height: 132px;
+            margin: 0 auto 8px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .w20-poly-wrap svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 0 14px rgba(239, 68, 68, 0.7));
+        }
+        .w20-number {
+            position: relative;
+            z-index: 2;
+            font-size: 44px;
+            font-weight: 900;
+            color: #ffffff;
+            text-shadow: 0 3px 14px rgba(0,0,0,0.9);
+        }
+        .w20-crit-banner {
+            font-size: 14px;
+            font-weight: 900;
+            letter-spacing: 1.2px;
+            color: var(--gold);
+            min-height: 18px;
+            margin-bottom: 8px;
+        }
+        .breakdown-list {
+            text-align: left;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(251, 191, 36, 0.25);
+            border-radius: 12px;
+            padding: 9px 11px;
+            font-size: 12px;
+        }
+        .bd-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 3px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        .bd-row:last-child { border-bottom: none; }
+        .bd-reason { color: #cbd5e1; }
+        .bd-reason small { color: var(--gold); display: block; font-size: 10px; }
+        .bd-val { font-family: monospace; font-weight: 800; color: #fff; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- CHARAKTER-KOPF MIT PORTRAIT -->
+        <div class="hero-header">
+            <div class="header-avatar" id="header-avatar-box" title="Avatar bearbeiten" onclick="switchTab('avatar', document.getElementById('tab-avatar-btn'))"></div>
+            <div>
+                <input type="text" class="name-input serif" id="char-name" value="Thorin Eichenschild" onchange="saveAll()">
+                <div class="sub-meta">
+                    <span class="pill-badge" id="hdr-race">Zwerg</span>
+                    <span class="pill-badge" id="hdr-class">Kämpfer</span>
+                    <span class="pill-badge" id="hdr-bg">Soldat</span>
+                    <span style="color:var(--muted); font-size:11px;">Übung: <strong id="hdr-prof" style="color:#fff;">+2</strong></span>
+                </div>
+            </div>
+            <div class="level-box">
+                <input type="number" id="char-level" value="1" min="1" max="20" onchange="recalcAll()">
+                <span>Stufe</span>
+            </div>
+        </div>
+
+        <!-- VORTEIL / NACHTEIL SCHNELLWAHL -->
+        <div class="adv-bar">
+            <button class="adv-btn dis" id="mode-dis" onclick="setRollMode('dis')">▼ Nachteil</button>
+            <button class="adv-btn active normal" id="mode-normal" onclick="setRollMode('normal')">🎲 Normal (1W20)</button>
+            <button class="adv-btn adv" id="mode-adv" onclick="setRollMode('adv')">▲ Vorteil</button>
+        </div>
+
+        <!-- TABS -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('sheet', this)">🛡️ Werte &amp; Proben</button>
+            <button class="tab-btn" onclick="switchTab('dice', this)">🎲 Würfel &amp; Boni</button>
+            <button class="tab-btn" id="tab-avatar-btn" onclick="switchTab('avatar', this)">🎨 Charaktereditor</button>
+            <button class="tab-btn" onclick="switchTab('skills', this)">🎯 Fertigkeiten</button>
+            <button class="tab-btn" onclick="switchTab('builder', this)">📖 Spielerhandbuch</button>
+            <button class="tab-btn" onclick="switchTab('persona', this)">📜 Geschichte</button>
+        </div>
+
+        <!-- TAB 1: CHARAKTERWERTE & PROBEN -->
+        <section id="sec-sheet" class="module active">
+            <div class="card">
+                <div class="combat-row">
+                    <div class="c-box" onclick="rollD20WithBonuses('Initiative (GES)', getMod('dex'), 'GES-Modifikator')">
+                        <div class="big" id="val-init">+1</div>
+                        <div class="lbl">Initiative 🎲</div>
+                    </div>
+                    <div class="c-box">
+                        <div class="big"><input type="number" id="char-ac" value="16" onchange="saveAll()" style="width:42px; background:transparent; border:none; color:#fff; font-size:18px; font-weight:900; text-align:center;"></div>
+                        <div class="lbl">Rüstung (RK)</div>
+                    </div>
+                    <div class="c-box">
+                        <div class="big" id="val-speed">7,5m</div>
+                        <div class="lbl">Bewegung</div>
+                    </div>
+                    <div class="c-box" onclick="rollCustomSingleDie(CLASSES[charState.cls].hitDie, 'Trefferwürfel (' + CLASSES[charState.cls].name + ')', getMod('con'), 'KON-Modifikator')">
+                        <div class="big" id="val-hitdie">1W10</div>
+                        <div class="lbl">Trefferwürfel</div>
+                    </div>
+                </div>
+
+                <div class="hp-card">
+                    <div>
+                        <div style="font-size:10px; text-transform:uppercase; color:var(--muted);">Trefferpunkte (TP)</div>
+                        <div class="hp-nums">
+                            <input type="number" id="hp-curr" value="12" onchange="saveAll()">
+                            <span style="color:var(--muted); font-size:20px;">/</span>
+                            <input type="number" id="hp-max" value="12" onchange="saveAll()" style="color:var(--gold);">
+                        </div>
+                    </div>
+                    <div class="hp-ctrl">
+                        <input type="number" id="hp-delta" placeholder="0">
+                        <button class="btn-sm" style="background:#b91c1c;" onclick="changeHP(-1)">− TP</button>
+                        <button class="btn-sm" style="background:#047857;" onclick="changeHP(1)">+ TP</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ATTRIBUTE -->
+            <div class="card">
+                <div class="sec-head">
+                    <span class="sec-title">Attribute (Grundwert + Volk)</span>
+                    <span style="font-size:11px; color:var(--muted);">Antippen = Probe</span>
+                </div>
+                <div class="attr-grid" id="attr-grid"></div>
+            </div>
+
+            <!-- AKTIVE MERKMALE KURZÜBERSICHT -->
+            <div class="card">
+                <div class="sec-head">
+                    <span class="sec-title">Aktive Volks- &amp; Klassenmerkmale</span>
+                </div>
+                <div id="sheet-features-list"></div>
+            </div>
+        </section>
+
+        <!-- TAB 2: MULTI-WÜRFEL-STUDIO & ZUSATZWÜRFEL MIT BEGRÜNDUNG -->
+        <section id="sec-dice" class="module">
+            <!-- Zuschaltbare Bonuswürfel (wirken auch bei Proben!) -->
+            <div class="card">
+                <div class="sec-head">
+                    <span class="sec-title">✨ Aktive Zusatzwürfel &amp; Boni</span>
+                    <span style="font-size:10.5px; color:var(--green);">Wirken auf alle Proben!</span>
+                </div>
+                <div id="active-bonuses-list"></div>
+
+                <!-- Eigenen Bonuswürfel hinzufügen -->
+                <div style="display:grid; grid-template-columns: 76px 1fr auto; gap:6px; margin-top:8px;">
+                    <div class="select-field" style="margin-bottom:0; padding:6px 8px;">
+                        <label>Würfel</label>
+                        <select id="new-bonus-die">
+                            <option value="1d4">+1W4</option>
+                            <option value="1d6">+1W6</option>
+                            <option value="1d8">+1W8</option>
+                            <option value="1d10">+1W10</option>
+                            <option value="1d12">+1W12</option>
+                            <option value="flat2">+2 Fest</option>
+                            <option value="flat5">+5 Fest</option>
+                        </select>
+                    </div>
+                    <div class="select-field" style="margin-bottom:0; padding:6px 8px;">
+                        <label>Warum? (Begründung)</label>
+                        <input type="text" id="new-bonus-reason" placeholder="z. B. Zauber: Führung">
+                    </div>
+                    <button class="btn-gold" onclick="addCustomBonus()" style="padding:0 12px;">+ Bonus</button>
+                </div>
+            </div>
+
+            <!-- Freier Würfel-Pool (W4 bis W100) -->
+            <div class="card">
+                <div class="sec-head">
+                    <span class="sec-title">🎲 Freier Würfelpool (W4 – W100)</span>
+                    <button class="btn-ghost" onclick="clearDicePool()" style="padding:4px 9px; font-size:11px;">Leeren</button>
+                </div>
+                <div class="dice-grid" id="dice-pool-grid"></div>
+
+                <div style="display:grid; grid-template-columns: 90px 1fr; gap:8px; margin-bottom:10px;">
+                    <div class="select-field" style="margin-bottom:0;">
+                        <label>Fester Bonus</label>
+                        <input type="number" id="pool-flat-mod" value="0">
+                    </div>
+                    <div class="select-field" style="margin-bottom:0;">
+                        <label>Begründung / Zweck des Wurfs</label>
+                        <input type="text" id="pool-reason" placeholder="z. B. Feuerball-Schaden oder Trank">
+                    </div>
+                </div>
+
+                <button class="btn-gold" style="width:100%;" onclick="rollDicePool()">🎲 Ausgewählte Würfel werfen</button>
+            </div>
+        </section>
+
+        <!-- TAB 3: VISUELLER CHARAKTEREDITOR (AVATAR BAUKASTEN) -->
+        <section id="sec-avatar" class="module">
+            <div class="card">
+                <div class="sec-head">
+                    <span class="sec-title">🎨 Charakter-Porträt gestalten</span>
+                    <button class="btn-ghost" onclick="randomizeAvatar()" style="padding:4px 9px; font-size:11px;">🎲 Zufall</button>
+                </div>
+
+                <div class="avatar-stage" id="avatar-editor-preview"></div>
+
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
+                    <div class="select-field">
+                        <label>Volks-Merkmal (Ohren / Hörner)</label>
+                        <select id="av-ears" onchange="updateAvatarFromUI()">
+                            <option value="human">Menschlich / Rund</option>
+                            <option value="elf">Spitze Elfenohren</option>
+                            <option value="tiefling">Tiefling-Hörner</option>
+                            <option value="orc">Ork-Ohren &amp; Hauer</option>
+                            <option value="dragon">Drachen-Kämme</option>
+                        </select>
+                    </div>
+                    <div class="select-field">
+                        <label>Frisur / Kopfbedeckung</label>
+                        <select id="av-hair" onchange="updateAvatarFromUI()">
+                            <option value="short">Kurz &amp; wild</option>
+                            <option value="long">Langes Haar</option>
+                            <option value="braids">Krieger-Zöpfe</option>
+                            <option value="hood">Waldläufer-Kapuze</option>
+                            <option value="bald">Glatze / Kahl</option>
+                        </select>
+                    </div>
+                    <div class="select-field">
+                        <label>Bart</label>
+                        <select id="av-beard" onchange="updateAvatarFromUI()">
+                            <option value="none">Kein Bart</option>
+                            <option value="stubble">Dreitagebart</option>
+                            <option value="full">Vollbart</option>
+                            <option value="dwarf">Geflochtener Zwergenbart</option>
+                        </select>
+                    </div>
+                    <div class="select-field">
+                        <label>Gesichts-Detail</label>
+                        <select id="av-detail" onchange="updateAvatarFromUI()">
+                            <option value="none">Keine</option>
+                            <option value="scar">Kampfnarbe</option>
+                            <option value="paint">Kriegsbemalung</option>
+                            <option value="glasses">Gelehrten-Brille</option>
+                        </select>
+                    </div>
+                    <div class="select-field" style="grid-column: span 2;">
+                        <label>Rüstung &amp; Gewandung</label>
+                        <select id="av-armor" onchange="updateAvatarFromUI()">
+                            <option value="plate">Schwere Plattenrüstung</option>
+                            <option value="leather">Lederrüstung &amp; Gurt</option>
+                            <option value="robe">Arkane Magierrobe</option>
+                            <option value="cloak">Reisemantel</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Farb-Paletten -->
+                <div class="select-field">
+                    <label>Haut- / Schuppenfarbe</label>
+                    <div class="swatch-row" id="swatches-skin"></div>
+                </div>
+                <div class="select-field">
+                    <label>Haar- &amp; Bartfarbe</label>
+                    <div class="swatch-row" id="swatches-hair"></div>
+                </div>
+                <div class="select-field">
+                    <label>Augenfarbe</label>
+                    <div class="swatch-row" id="swatches-eyes"></div>
+                </div>
+                <div class="select-field">
+                    <label>Rüstungs- / Robenfarbe</label>
+                    <div class="swatch-row" id="swatches-armor"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: RETTUNGSWÜRFE & FERTIGKEITEN -->
+        <section id="sec-skills" class="module">
+            <div class="card">
+                <div class="sec-head">
+                    <span class="sec-title">Rettungswürfe (inkl. Klassenübung)</span>
+                </div>
+                <div id="saves-list"></div>
+            </div>
+
+            <div class="card">
+                <div class="sec-head">
+                    <span class="sec-title">Fertigkeiten (Tippen = Probe)</span>
+                    <span style="font-size:11px; color:var(--gold);" id="skill-pick-hint"></span>
+                </div>
+                <div id="skills-list"></div>
+            </div>
+        </section>
+
+        <!-- TAB 5: SPIELERHANDBUCH (VOLK, KLASSE, HINTERGRUND) -->
+        <section id="sec-builder" class="module">
+            <div class="card">
+                <div class="sec-head"><span class="sec-title">1. Volk (Rasse) wählen</span></div>
+                <div class="select-field">
+                    <label>Volk aus dem Spielerhandbuch</label>
+                    <select id="sel-race" onchange="onBuildChange(true)"></select>
+                </div>
+                <div id="race-details"></div>
+            </div>
+
+            <div class="card">
+                <div class="sec-head"><span class="sec-title">2. Klasse wählen</span></div>
+                <div class="select-field">
+                    <label>Charakterklasse</label>
+                    <select id="sel-class" onchange="onBuildChange(false)"></select>
+                </div>
+                <div id="class-details"></div>
+            </div>
+
+            <div class="card">
+                <div class="sec-head"><span class="sec-title">3. Hintergrund wählen</span></div>
+                <div class="select-field">
+                    <label>Vergangenheit &amp; Herkunft</label>
+                    <select id="sel-bg" onchange="onBuildChange(false)"></select>
+                </div>
+                <div id="bg-details"></div>
+            </div>
+        </section>
+
+        <!-- TAB 6: PERSÖNLICHKEIT & GESINNUNG -->
+        <section id="sec-persona" class="module">
+            <div class="card">
+                <div class="sec-head"><span class="sec-title">Charakterbeschreibung &amp; Wesen</span></div>
+                <div class="select-field">
+                    <label>Gesinnung</label>
+                    <select id="char-align" onchange="saveAll()">
+                        <option>Rechtschaffen Gut</option>
+                        <option>Neutral Gut</option>
+                        <option>Chaotisch Gut</option>
+                        <option>Rechtschaffen Neutral</option>
+                        <option selected>Absolut Neutral</option>
+                        <option>Chaotisch Neutral</option>
+                        <option>Rechtschaffen Böse</option>
+                        <option>Neutral Böse</option>
+                        <option>Chaotisch Böse</option>
+                    </select>
+                </div>
+                <div class="select-field">
+                    <label>Persönlichkeitsmerkmale</label>
+                    <textarea id="char-traits" rows="2" onchange="saveAll()"></textarea>
+                </div>
+                <div class="select-field">
+                    <label>Ideale</label>
+                    <textarea id="char-ideals" rows="2" onchange="saveAll()"></textarea>
+                </div>
+                <div class="select-field">
+                    <label>Bindungen</label>
+                    <textarea id="char-bonds" rows="2" onchange="saveAll()"></textarea>
+                </div>
+                <div class="select-field">
+                    <label>Makel &amp; Schwächen</label>
+                    <textarea id="char-flaws" rows="2" onchange="saveAll()"></textarea>
+                </div>
+                <div class="select-field">
+                    <label>Hintergrundgeschichte</label>
+                    <textarea id="char-story" rows="5" placeholder="Wie wurde dein Charakter zum Abenteurer?" onchange="saveAll()"></textarea>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- LEUCHTENDES MULTI-WÜRFEL- & BONUS-OVERLAY -->
+    <div id="w20-backdrop" onclick="closeW20Overlay()">
+        <div class="w20-card" id="w20-card" onclick="event.stopPropagation(); closeW20Overlay();">
+            <div class="w20-top-row">
+                <div class="w20-mini-avatar" id="overlay-mini-avatar"></div>
+                <div class="w20-label" id="w20-title">Heimlichkeit (GES)</div>
+            </div>
+            <div class="w20-poly-wrap">
+                <svg viewBox="0 0 200 200">
+                    <polygon points="100,10 182,56 182,144 100,190 18,144 18,56" fill="rgba(185, 28, 28, 0.35)" stroke="#fbbf24" stroke-width="4" stroke-linejoin="round"/>
+                    <polygon points="100,34 162,72 162,128 100,166 38,128 38,72" fill="none" stroke="rgba(253, 224, 71, 0.5)" stroke-width="2"/>
+                </svg>
+                <div class="w20-number" id="w20-total">20</div>
+            </div>
+            <div class="w20-crit-banner" id="w20-crit"></div>
+            <div class="breakdown-list" id="w20-breakdown"></div>
+            <div style="font-size:10px; color:var(--muted); margin-top:10px;">Antippen zum Schließen</div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================
+        // 1. SPIELERHANDBUCH-DATENBANK (D&D 5e SRD)
+        // =========================================================
+        const ATTRS = [
+            { key: 'str', name: 'Stärke', short: 'STÄ' },
+            { key: 'dex', name: 'Geschicklichkeit', short: 'GES' },
+            { key: 'con', name: 'Konstitution', short: 'KON' },
+            { key: 'int', name: 'Intelligenz', short: 'INT' },
+            { key: 'wis', name: 'Weisheit', short: 'WEI' },
+            { key: 'cha', name: 'Charisma', short: 'CHA' }
+        ];
+
+        const SKILLS = [
+            { id: 'acrobatics', name: 'Akrobatik', attr: 'dex' },
+            { id: 'arcana', name: 'Arkane Kunde', attr: 'int' },
+            { id: 'athletics', name: 'Athletik', attr: 'str' },
+            { id: 'performance', name: 'Auftreten', attr: 'cha' },
+            { id: 'intimidation', name: 'Einschüchtern', attr: 'cha' },
+            { id: 'sleight', name: 'Fingerfertigkeit', attr: 'dex' },
+            { id: 'history', name: 'Geschichte', attr: 'int' },
+            { id: 'medicine', name: 'Heilkunde', attr: 'wis' },
+            { id: 'stealth', name: 'Heimlichkeit', attr: 'dex' },
+            { id: 'animal', name: 'Mit Tieren umgehen', attr: 'wis' },
+            { id: 'insight', name: 'Motiv erkennen', attr: 'wis' },
+            { id: 'investigation', name: 'Nachforschen', attr: 'int' },
+            { id: 'nature', name: 'Naturkunde', attr: 'int' },
+            { id: 'religion', name: 'Religion', attr: 'int' },
+            { id: 'deception', name: 'Täuschung', attr: 'cha' },
+            { id: 'survival', name: 'Überleben', attr: 'wis' },
+            { id: 'persuasion', name: 'Überzeugen', attr: 'cha' },
+            { id: 'perception', name: 'Wahrnehmung', attr: 'wis' }
+        ];
+
+        const RACES = {
+            dwarf: {
+                name: 'Zwerg', speed: '7,5m', size: 'Mittelgroß', bonuses: { con: 2, wis: 1 },
+                languages: 'Gemeinsprache, Zwergisch',
+                desc: 'Kühne und zähe Krieger, Schmiede und Bewahrer uralter Bergfestungen.',
+                traits: [
+                    { title: 'Dunkelsicht (18 m)', text: 'Du siehst im Dämmerlicht wie bei hellem Licht und in Dunkelheit wie im Dämmerlicht.' },
+                    { title: 'Zwergische Zähigkeit', text: 'Vorteil auf Rettungswürfe gegen Gift und Resistenz gegen Giftschaden.' },
+                    { title: 'Zwergische Robustheit', text: 'Dein Trefferpunktemaximum steigt pro Stufe um +1.' }
+                ]
+            },
+            human: {
+                name: 'Mensch', speed: '9m', size: 'Mittelgroß', bonuses: { str: 1, dex: 1, con: 1, int: 1, wis: 1, cha: 1 },
+                languages: 'Gemeinsprache + 1 Wahlsprache',
+                desc: 'Anpassungsfähig, ehrgeizig und vielfältig.',
+                traits: [
+                    { title: 'Vielseitigkeit', text: 'Jeder deiner sechs Attributswerte erhöht sich um +1.' }
+                ]
+            },
+            elf: {
+                name: 'Elf', speed: '9m', size: 'Mittelgroß', bonuses: { dex: 2, int: 1 },
+                languages: 'Gemeinsprache, Elfisch',
+                desc: 'Anmutige, langlebige Wesen voller Magie mit geschärften Sinnen.',
+                traits: [
+                    { title: 'Dunkelsicht (18 m)', text: 'Du siehst im Dunkeln bis zu 18 Meter weit in Graustufen.' },
+                    { title: 'Geschärfte Sinne', text: 'Du bist automatisch in der Fertigkeit Wahrnehmung geübt.' },
+                    { title: 'Feenabstammung', text: 'Vorteil gegen Bezauberung; immun gegen magischen Schlaf.' }
+                ]
+            },
+            halfling: {
+                name: 'Halbling', speed: '7,5m', size: 'Klein', bonuses: { dex: 2, cha: 1 },
+                languages: 'Gemeinsprache, Halblingisch',
+                desc: 'Kleinwüchsige, fröhliche und erstaunlich mutige Reisende.',
+                traits: [
+                    { title: 'Glückspilz', text: 'Bei einer 1 auf dem W20 darfst du den Würfel neu werfen.' },
+                    { title: 'Tapfer', text: 'Vorteil bei Rettungswürfen gegen Verängstigung.' }
+                ]
+            },
+            dragonborn: {
+                name: 'Drachenblütiger', speed: '9m', size: 'Mittelgroß', bonuses: { str: 2, cha: 1 },
+                languages: 'Gemeinsprache, Drakonisch',
+                desc: 'Stolze Krieger mit drakonischer Abstammung und elementarem Odem.',
+                traits: [
+                    { title: 'Odemwaffe (2W6)', text: 'Stoße als Aktion elementare Energie aus (SG 8 + KON + Übung).' },
+                    { title: 'Schadensresistenz', text: 'Resistenz gegen die Schadensart deiner Abstammung.' }
+                ]
+            },
+            gnome: {
+                name: 'Gnom', speed: '7,5m', size: 'Klein', bonuses: { int: 2, dex: 1 },
+                languages: 'Gemeinsprache, Gnomisch',
+                desc: 'Lebhafte Erfinder, Illusionisten und Tüftler.',
+                traits: [
+                    { title: 'Dunkelsicht (18 m)', text: 'Du siehst im Dunkeln bis zu 18 Meter weit.' },
+                    { title: 'Gnomische List', text: 'Vorteil bei INT-, WEI- und CHA-Rettungswürfen gegen Magie.' }
+                ]
+            },
+            halfelf: {
+                name: 'Halb-Elf', speed: '9m', size: 'Mittelgroß', bonuses: { cha: 2, dex: 1, con: 1 },
+                languages: 'Gemeinsprache, Elfisch + 1 Wahlsprache',
+                desc: 'Wanderer zwischen zwei Welten, die menschliche Tatkraft mit elfischer Anmut verbinden.',
+                traits: [
+                    { title: 'Dunkelsicht (18 m)', text: 'Du siehst im Dunkeln bis zu 18 Meter weit.' },
+                    { title: 'Feenabstammung', text: 'Vorteil gegen Bezauberung; immun gegen magischen Schlaf.' }
+                ]
+            },
+            halforc: {
+                name: 'Halb-Ork', speed: '9m', size: 'Mittelgroß', bonuses: { str: 2, con: 1 },
+                languages: 'Gemeinsprache, Orkisch',
+                desc: 'Kräftige und unaufhaltsame Kämpfer, deren Kampfgeist tödlichen Treffern trotzt.',
+                traits: [
+                    { title: 'Unerbittliche Ausdauer', text: 'Fällst du auf 0 TP, bleibst du stattdessen bei 1 TP stehen (1× pro langer Rast).' },
+                    { title: 'Wilde Angriffe', text: 'Bei kritischen Nahkampftreffern ein zusätzlicher Schadenswürfel.' }
+                ]
+            },
+            tiefling: {
+                name: 'Tiefling', speed: '9m', size: 'Mittelgroß', bonuses: { cha: 2, int: 1 },
+                languages: 'Gemeinsprache, Infernalisch',
+                desc: 'Wesen mit infernalischem Blutserbe, Hörnern und dunkler Magie.',
+                traits: [
+                    { title: 'Höllische Resistenz', text: 'Resistenz gegen Feuerschaden.' },
+                    { title: 'Infernalisches Vermächtnis', text: 'Du kennst den Zaubertrick Thaumaturgie.' }
+                ]
+            }
+        };
+
+        const CLASSES = {
+            fighter: {
+                name: 'Kämpfer', hitDie: 10, saves: ['str', 'con'], skillChoices: 2,
+                armorWeapons: 'Alle Rüstungen, Schilde, einfache Waffen & Kriegswaffen',
+                desc: 'Meister der Kriegskunst, geschult im Umgang mit jeder Waffe und Rüstung.',
+                features: [
+                    { lvl: 1, title: 'Kampfstil & Zweiter Wind', text: 'Bonusaktion: 1W10 + Stufe TP heilen (1× pro Rast).' },
+                    { lvl: 2, title: 'Tatendrang', text: 'Eine zusätzliche Aktion in deinem Zug (1× pro Rast).' },
+                    { lvl: 5, title: 'Zusätzlicher Angriff', text: 'Zweimal angreifen pro Angriffsaktion.' }
+                ]
+            },
+            barbarian: {
+                name: 'Barbar', hitDie: 12, saves: ['str', 'con'], skillChoices: 2,
+                armorWeapons: 'Leichte & mittelschwere Rüstungen, Schilde, alle Waffen',
+                desc: 'Wilder Krieger, der im Kampf in einen urtümlichen Kampfrausch verfällt.',
+                features: [
+                    { lvl: 1, title: 'Kampfrausch', text: 'Vorteil auf STÄ-Würfe, +2 Nahkampfschaden, Resistenz gegen physischen Schaden.' },
+                    { lvl: 1, title: 'Ungerüstete Verteidigung', text: 'RK ohne Rüstung = 10 + GES + KON.' }
+                ]
+            },
+            rogue: {
+                name: 'Schurke', hitDie: 8, saves: ['dex', 'int'], skillChoices: 4,
+                armorWeapons: 'Leichte Rüstungen, einfache Waffen, Rapier, Kurzschwert, Kurzbogen',
+                desc: 'Spezialist für Heimlichkeit, Schlösserknacken und präzise Hinterhalte.',
+                features: [
+                    { lvl: 1, title: 'Hinterhältiger Angriff (1W6)', text: '+1W6 Zusatzschaden bei Vorteil oder Verbündetem neben dem Ziel.' },
+                    { lvl: 2, title: 'Gerissene Aktion', text: 'Spurt, Rückzug oder Verstecken als Bonusaktion.' }
+                ]
+            },
+            wizard: {
+                name: 'Magier', hitDie: 6, saves: ['int', 'wis'], skillChoices: 2,
+                armorWeapons: 'Dolche, Kampfstäbe, leichte Armbrüste',
+                desc: 'Gelehrter der arkanen Künste mit einem umfassenden Zauberbuch.',
+                features: [
+                    { lvl: 1, title: 'Zauberwirken (INT) & Arkane Erholung', text: 'Zauber-SG = 8 + Übung + INT. Zauberplätze bei kurzer Rast regenerieren.' }
+                ]
+            },
+            cleric: {
+                name: 'Kleriker', hitDie: 8, saves: ['wis', 'cha'], skillChoices: 2,
+                armorWeapons: 'Leichte & mittelschwere Rüstungen, Schilde, einfache Waffen',
+                desc: 'Göttlicher Streiter, der Wunden heilt und die Macht seiner Gottheit kanalisiert.',
+                features: [
+                    { lvl: 1, title: 'Zauberwirken (WEI) & Göttliche Domäne', text: 'Heil- und Schutzzauber sowie Domänen-Kräfte.' }
+                ]
+            },
+            paladin: {
+                name: 'Paladin', hitDie: 10, saves: ['wis', 'cha'], skillChoices: 2,
+                armorWeapons: 'Alle Rüstungen, Schilde, alle Waffen',
+                desc: 'Heiliger Ritter, der das Böse mit göttlichem Niederstrecken zerschmettert.',
+                features: [
+                    { lvl: 1, title: 'Handauflegen', text: 'Heilungsvorrat von 5 × Paladinstufe TP.' },
+                    { lvl: 2, title: 'Göttliches Niederstrecken', text: 'Zauberplatz opfern für +2W8 gleißenden Schaden.' }
+                ]
+            },
+            ranger: {
+                name: 'Waldläufer', hitDie: 10, saves: ['str', 'dex'], skillChoices: 3,
+                armorWeapons: 'Leichte & mittelschwere Rüstungen, Schilde, alle Waffen',
+                desc: 'Jäger und Fährtenleser der Wildnis.',
+                features: [
+                    { lvl: 1, title: 'Erzfeind & Natürlicher Entdecker', text: 'Meisterhafte Orientierung und Spurenlesen.' }
+                ]
+            },
+            bard: {
+                name: 'Barde', hitDie: 8, saves: ['dex', 'cha'], skillChoices: 3,
+                armorWeapons: 'Leichte Rüstungen, einfache Waffen, Rapier, Langschwert',
+                desc: 'Inspirierender Künstler und Magier.',
+                features: [
+                    { lvl: 1, title: 'Bardische Inspiration (1W6)', text: 'Verleihe Verbündeten einen W6-Bonuswürfel.' }
+                ]
+            },
+            druid: {
+                name: 'Druide', hitDie: 8, saves: ['int', 'wis'], skillChoices: 2,
+                armorWeapons: 'Leichte & mittelschwere Rüstungen (kein Metall), Schilde',
+                desc: 'Hüter der Naturgewalten und Gestaltwandler.',
+                features: [
+                    { lvl: 2, title: 'Tiergestalt', text: 'Verwandle dich 2× pro Rast in ein Tier.' }
+                ]
+            },
+            monk: {
+                name: 'Mönch', hitDie: 8, saves: ['str', 'dex'], skillChoices: 2,
+                armorWeapons: 'Einfache Waffen, Kurzschwerter',
+                desc: 'Meister der Kampfkünste und der inneren Ki-Energie.',
+                features: [
+                    { lvl: 1, title: 'Ungerüstete Verteidigung & Kampfkunst', text: 'RK ohne Rüstung = 10 + GES + WEI.' }
+                ]
+            },
+            sorcerer: {
+                name: 'Zauberer', hitDie: 6, saves: ['con', 'cha'], skillChoices: 2,
+                armorWeapons: 'Dolche, Kampfstäbe, leichte Armbrüste',
+                desc: 'Geborener Magiewirker mit angeborener Magie im Blut.',
+                features: [
+                    { lvl: 1, title: 'Zauberwirken (CHA) & Zauberer-Ursprung', text: 'Intuitive Magie und Metamagie.' }
+                ]
+            },
+            warlock: {
+                name: 'Hexenmeister', hitDie: 8, saves: ['wis', 'cha'], skillChoices: 2,
+                armorWeapons: 'Leichte Rüstungen, einfache Waffen',
+                desc: 'Paktmagier im Bund mit einer übernatürlichen Wesenheit.',
+                features: [
+                    { lvl: 1, title: 'Paktmagie (CHA)', text: 'Regeneriert alle Zauberplätze bei einer kurzen Rast.' }
+                ]
+            }
+        };
+
+        const BACKGROUNDS = {
+            soldier: { name: 'Soldat', skills: ['athletics', 'intimidation'], tools: 'Spielset, Landfahrzeuge', feature: 'Militärischer Rang: Zugang zu Militärlagern und Anerkennung unter Soldaten.', desc: 'Erfahrener Veteran aus Armee oder Stadtwache.' },
+            acolyte: { name: 'Akolyth', skills: ['insight', 'religion'], tools: '2 Wahlsprachen', feature: 'Zuflucht der Gläubigen: Kostenlose Heilung und Unterkunft in Tempeln deines Glaubens.', desc: 'Diener eines Tempels und Kenner heiliger Riten.' },
+            criminal: { name: 'Krimineller', skills: ['deception', 'stealth'], tools: 'Diebeswerkzeug, Spielset', feature: 'Krimineller Kontakt: Verlässlicher Verbindungsmann in der Unterwelt.', desc: 'Vertraut mit den Schatten und Gesetzen der Diebesgilden.' },
+            sage: { name: 'Gelehrter', skills: ['arcana', 'history'], tools: '2 Wahlsprachen', feature: 'Forscher: Du weißt stets, in welcher Bibliothek verborgenes Wissen liegt.', desc: 'Belestener Forscher alter Folianten.' },
+            folkhero: { name: 'Volksheld', skills: ['animal', 'survival'], tools: 'Handwerkszeug, Landfahrzeuge', feature: 'Gastfreundschaft des Volkes: Einfache Bürger verstecken und versorgen dich.', desc: 'Beschützer der einfachen Leute.' },
+            entertainer: { name: 'Unterhaltungskünstler', skills: ['acrobatics', 'performance'], tools: 'Verkleidung, Musikinstrument', feature: 'Auf Wunsch des Publikums: Kostenlose Unterkunft in Tavernen bei Auftritten.', desc: 'Reisender Künstler und Geschichtenerzähler.' },
+            hermit: { name: 'Einsiedler', skills: ['medicine', 'religion'], tools: 'Kräuterkundeausrüstung, 1 Sprache', feature: 'Entdeckung: Eine einzigartige kosmische Wahrheit aus deiner Zeit in Stille.', desc: 'Sucher nach Erkenntnis fernab der Zivilisation.' }
+        };
+
+        // =========================================================
+        // 2. ZUSTAND, AVATAR-EDITOR & BONUSWÜRFEL
+        // =========================================================
+        const SKIN_COLORS = ['#f5cba7', '#e0ac69', '#8d5524', '#c68642', '#b91c1c', '#4d7c0f', '#64748b', '#93c5fd'];
+        const HAIR_COLORS = ['#1c1917', '#78350f', '#b45309', '#facc15', '#dc2626', '#e2e8f0', '#7e22ce'];
+        const EYE_COLORS  = ['#38bdf8', '#10b981', '#78350f', '#facc15', '#ef4444', '#a855f7'];
+        const ARMOR_COLORS = ['#64748b', '#991b1b', '#1e3a8a', '#065f46', '#78350f', '#581c87', '#d97706'];
+
+        let charState = {
+            race: 'dwarf',
+            cls: 'fighter',
+            bg: 'soldier',
+            baseScores: { str: 14, dex: 12, con: 14, int: 10, wis: 12, cha: 8 },
+            manualSkills: ['athletics', 'perception'],
+            rollMode: 'normal',
+            avatar: {
+                ears: 'human',
+                hair: 'braids',
+                beard: 'dwarf',
+                detail: 'none',
+                armor: 'plate',
+                skin: '#f5cba7',
+                hairColor: '#b45309',
+                eyeColor: '#38bdf8',
+                armorColor: '#64748b'
+            },
+            bonuses: [
+                { id: 'bless', active: false, count: 1, sides: 4, flat: 0, reason: 'Zauber: Segnen (+1W4)' },
+                { id: 'bard', active: false, count: 1, sides: 6, flat: 0, reason: 'Bardische Inspiration (+1W6)' },
+                { id: 'sneak', active: false, count: 1, sides: 6, flat: 0, reason: 'Hinterhältiger Angriff (+1W6)' },
+                { id: 'guidance', active: false, count: 1, sides: 4, flat: 0, reason: 'Zaubertrick: Führung (+1W4)' }
+            ],
+            dicePool: { 4: 0, 6: 0, 8: 0, 10: 0, 12: 0, 20: 1, 100: 0 }
+        };
+
+        const getProfBonus = () => Math.floor(((parseInt(document.getElementById('char-level').value, 10) || 1) - 1) / 4) + 2;
+        const getTotalScore = attr => (parseInt(charState.baseScores[attr], 10) || 10) + ((RACES[charState.race].bonuses[attr]) || 0);
+        const getMod = attr => Math.floor((getTotalScore(attr) - 10) / 2);
+        const fmtMod = m => m >= 0 ? `+${m}` : `${m}`;
+
+        function switchTab(tabId, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.module').forEach(m => m.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            document.getElementById('sec-' + tabId).classList.add('active');
+        }
+
+        function setRollMode(mode) {
+            charState.rollMode = mode;
+            document.querySelectorAll('.adv-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('mode-' + mode).classList.add('active');
+        }
+
+        // =========================================================
+        // 3. SVG-AVATAR GENERATOR (CHARAKTEREDITOR)
+        // =========================================================
+        function buildAvatarSVG() {
+            const av = charState.avatar;
+            let earsSVG = '';
+            if (av.ears === 'elf') {
+                earsSVG = `<polygon points="56,95 34,82 58,112" fill="${av.skin}" stroke="#000" stroke-width="2"/>
+                           <polygon points="144,95 166,82 142,112" fill="${av.skin}" stroke="#000" stroke-width="2"/>`;
+            } else if (av.ears === 'tiefling') {
+                earsSVG = `<path d="M 66 66 Q 44 30 62 18 Q 74 36 80 58 Z" fill="#450a0a" stroke="#fbbf24" stroke-width="1.5"/>
+                           <path d="M 134 66 Q 156 30 138 18 Q 126 36 120 58 Z" fill="#450a0a" stroke="#fbbf24" stroke-width="1.5"/>`;
+            } else if (av.ears === 'dragon') {
+                earsSVG = `<polygon points="62,65 42,35 76,55" fill="${av.skin}" stroke="#fbbf24" stroke-width="2"/>
+                           <polygon points="138,65 158,35 124,55" fill="${av.skin}" stroke="#fbbf24" stroke-width="2"/>`;
+            } else {
+                earsSVG = `<circle cx="56" cy="102" r="9" fill="${av.skin}" stroke="#000" stroke-width="2"/>
+                           <circle cx="144" cy="102" r="9" fill="${av.skin}" stroke="#000" stroke-width="2"/>`;
+            }
+
+            // Rüstung / Kleidung
+            let armorSVG = `<path d="M 35 198 C 40 152, 160 152, 165 198 Z" fill="${av.armorColor}" stroke="#0f172a" stroke-width="2.5"/>`;
+            if (av.armor === 'plate') {
+                armorSVG += `<path d="M 65 156 L 100 185 L 135 156" fill="none" stroke="#e2e8f0" stroke-width="3"/>
+                             <circle cx="54" cy="168" r="14" fill="${av.armorColor}" stroke="#cbd5e1" stroke-width="2"/>
+                             <circle cx="146" cy="168" r="14" fill="${av.armorColor}" stroke="#cbd5e1" stroke-width="2"/>`;
+            } else if (av.armor === 'robe') {
+                armorSVG += `<polygon points="75,154 100,196 125,154" fill="#1e1b4b" stroke="#fbbf24" stroke-width="2"/>`;
+            } else if (av.armor === 'leather') {
+                armorSVG += `<line x1="65" y1="154" x2="135" y2="196" stroke="#451a03" stroke-width="8"/>`;
+            }
+
+            // Haare hinten (bei langem Haar oder Kapuze)
+            let backHairSVG = '';
+            if (av.hair === 'long') {
+                backHairSVG = `<rect x="52" y="55" width="96" height="105" rx="35" fill="${av.hairColor}"/>`;
+            } else if (av.hair === 'hood') {
+                backHairSVG = `<path d="M 42 150 C 35 45, 165 45, 158 150 Z" fill="${av.armorColor}" stroke="#000" stroke-width="2.5"/>`;
+            }
+
+            // Haare vorne
+            let frontHairSVG = '';
+            if (av.hair === 'short') {
+                frontHairSVG = `<path d="M 55 88 C 55 42, 145 42, 145 88 C 130 68, 70 68, 55 88 Z" fill="${av.hairColor}"/>`;
+            } else if (av.hair === 'long') {
+                frontHairSVG = `<path d="M 55 90 C 55 44, 145 44, 145 90 C 122 66, 78 66, 55 90 Z" fill="${av.hairColor}"/>`;
+            } else if (av.hair === 'braids') {
+                frontHairSVG = `<path d="M 56 85 C 58 45, 142 45, 144 85 Z" fill="${av.hairColor}"/>
+                                <rect x="48" y="95" width="10" height="58" rx="5" fill="${av.hairColor}" stroke="#fbbf24" stroke-width="1"/>
+                                <rect x="142" y="95" width="10" height="58" rx="5" fill="${av.hairColor}" stroke="#fbbf24" stroke-width="1"/>`;
+            }
+
+            // Bart
+            let beardSVG = '';
+            if (av.beard === 'stubble') {
+                beardSVG = `<path d="M 62 114 C 65 146, 135 146, 138 114 C 120 128, 80 128, 62 114 Z" fill="${av.hairColor}" opacity="0.45"/>`;
+            } else if (av.beard === 'full') {
+                beardSVG = `<path d="M 58 108 C 58 158, 142 158, 142 108 C 122 124, 78 124, 58 108 Z" fill="${av.hairColor}"/>`;
+            } else if (av.beard === 'dwarf') {
+                beardSVG = `<path d="M 58 108 C 58 156, 142 156, 142 108 C 122 124, 78 124, 58 108 Z" fill="${av.hairColor}"/>
+                            <rect x="82" y="138" width="12" height="38" rx="5" fill="${av.hairColor}" stroke="#fbbf24" stroke-width="1.5"/>
+                            <rect x="106" y="138" width="12" height="38" rx="5" fill="${av.hairColor}" stroke="#fbbf24" stroke-width="1.5"/>`;
+            }
+
+            // Ork-Hauer
+            let tusksSVG = av.ears === 'orc'
+                ? `<polygon points="82,126 86,115 90,126" fill="#fefce8"/><polygon points="110,126 114,115 118,126" fill="#fefce8"/>`
+                : '';
+
+            // Gesichtsdetails
+            let detailSVG = '';
+            if (av.detail === 'scar') {
+                detailSVG = `<line x1="72" y1="84" x2="88" y2="114" stroke="#7f1d1d" stroke-width="2.5" stroke-linecap="round"/>`;
+            } else if (av.detail === 'paint') {
+                detailSVG = `<line x1="62" y1="104" x2="82" y2="104" stroke="#ef4444" stroke-width="3"/>
+                             <line x1="118" y1="104" x2="138" y2="104" stroke="#ef4444" stroke-width="3"/>`;
+            } else if (av.detail === 'glasses') {
+                detailSVG = `<circle cx="82" cy="96" r="11" fill="none" stroke="#fbbf24" stroke-width="2"/>
+                             <circle cx="118" cy="96" r="11" fill="none" stroke="#fbbf24" stroke-width="2"/>
+                             <line x1="93" y1="96" x2="107" y2="96" stroke="#fbbf24" stroke-width="2"/>`;
+            }
+
+            return `
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    ${backHairSVG}
+                    ${armorSVG}
+                    <rect x="86" y="132" width="28" height="28" rx="8" fill="${av.skin}"/>
+                    ${earsSVG}
+                    <rect x="58" y="54" width="84" height="90" rx="40" fill="${av.skin}" stroke="#0f172a" stroke-width="2.2"/>
+                    <!-- Augen -->
+                    <ellipse cx="82" cy="96" rx="7" ry="5" fill="#ffffff"/>
+                    <circle cx="82" cy="96" r="3.5" fill="${av.eyeColor}"/>
+                    <ellipse cx="118" cy="96" rx="7" ry="5" fill="#ffffff"/>
+                    <circle cx="118" cy="96" r="3.5" fill="${av.eyeColor}"/>
+                    <!-- Brauen & Mund -->
+                    <line x1="73" y1="87" x2="90" y2="89" stroke="${av.hairColor}" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="127" y1="87" x2="110" y2="89" stroke="${av.hairColor}" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M 90 123 Q 100 128 110 123" fill="none" stroke="#451a03" stroke-width="2.2" stroke-linecap="round"/>
+                    ${beardSVG}
+                    ${tusksSVG}
+                    ${detailSVG}
+                    ${frontHairSVG}
+                </svg>
+            `;
+        }
+
+        function renderAvatarUI() {
+            const svg = buildAvatarSVG();
+            document.getElementById('header-avatar-box').innerHTML = svg;
+            document.getElementById('avatar-editor-preview').innerHTML = svg;
+            document.getElementById('overlay-mini-avatar').innerHTML = svg;
+
+            const av = charState.avatar;
+            document.getElementById('av-ears').value = av.ears;
+            document.getElementById('av-hair').value = av.hair;
+            document.getElementById('av-beard').value = av.beard;
+            document.getElementById('av-detail').value = av.detail;
+            document.getElementById('av-armor').value = av.armor;
+
+            renderSwatches('swatches-skin', SKIN_COLORS, av.skin, c => { charState.avatar.skin = c; renderAvatarUI(); saveAll(); });
+            renderSwatches('swatches-hair', HAIR_COLORS, av.hairColor, c => { charState.avatar.hairColor = c; renderAvatarUI(); saveAll(); });
+            renderSwatches('swatches-eyes', EYE_COLORS, av.eyeColor, c => { charState.avatar.eyeColor = c; renderAvatarUI(); saveAll(); });
+            renderSwatches('swatches-armor', ARMOR_COLORS, av.armorColor, c => { charState.avatar.armorColor = c; renderAvatarUI(); saveAll(); });
+        }
+
+        function renderSwatches(containerId, colors, activeColor, onPick) {
+            const el = document.getElementById(containerId);
+            el.innerHTML = colors.map(c =>
+                `<div class="swatch ${c === activeColor ? 'active' : ''}" style="background:${c};" onclick="pickSwatch('${containerId}', '${c}')"></div>`
+            ).join('');
+            el._onPick = onPick;
+        }
+
+        function pickSwatch(containerId, color) {
+            const el = document.getElementById(containerId);
+            if (el && el._onPick) el._onPick(color);
+        }
+
+        function updateAvatarFromUI() {
+            charState.avatar.ears = document.getElementById('av-ears').value;
+            charState.avatar.hair = document.getElementById('av-hair').value;
+            charState.avatar.beard = document.getElementById('av-beard').value;
+            charState.avatar.detail = document.getElementById('av-detail').value;
+            charState.avatar.armor = document.getElementById('av-armor').value;
+            renderAvatarUI();
+            saveAll();
+        }
+
+        function randomizeAvatar() {
+            const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+            charState.avatar = {
+                ears: pick(['human', 'elf', 'tiefling', 'orc', 'dragon']),
+                hair: pick(['short', 'long', 'braids', 'hood', 'bald']),
+                beard: pick(['none', 'stubble', 'full', 'dwarf']),
+                detail: pick(['none', 'scar', 'paint', 'glasses']),
+                armor: pick(['plate', 'leather', 'robe', 'cloak']),
+                skin: pick(SKIN_COLORS),
+                hairColor: pick(HAIR_COLORS),
+                eyeColor: pick(EYE_COLORS),
+                armorColor: pick(ARMOR_COLORS)
+            };
+            renderAvatarUI();
+            saveAll();
+        }
+
+        // =========================================================
+        // 4. MULTI-WÜRFEL-SYSTEM & BONUSWÜRFEL MIT BEGRÜNDUNG
+        // =========================================================
+        function renderBonusesAndPool() {
+            // Aktive Zusatzwürfel
+            document.getElementById('active-bonuses-list').innerHTML = charState.bonuses.map((b, idx) => {
+                const desc = b.sides > 0 ? `+${b.count}W${b.sides}` : `+${b.flat}`;
+                return `
+                    <div class="bonus-chip ${b.active ? 'active' : ''}" onclick="toggleBonus(${idx})">
+                        <div>
+                            <div class="b-main">${desc}</div>
+                            <div class="b-reason">${b.reason}</div>
+                        </div>
+                        <span class="bonus-toggle-pill">${b.active ? '✓ Aktiv' : 'Aus'}</span>
+                    </div>
+                `;
+            }).join('');
+
+            // Würfelpool W4..W100
+            const diceTypes = [4, 6, 8, 10, 12, 20, 100];
+            document.getElementById('dice-pool-grid').innerHTML = diceTypes.map(d => {
+                const cnt = charState.dicePool[d] || 0;
+                return `
+                    <div class="die-btn ${cnt > 0 ? 'has-count' : ''}" onclick="addDieToPool(${d})">
+                        ${cnt > 0 ? `<span class="die-count-badge">${cnt}×</span>` : ''}
+                        <div class="d-name">W${d}</div>
+                        <div class="d-sub">+1 hinzufügen</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleBonus(idx) {
+            charState.bonuses[idx].active = !charState.bonuses[idx].active;
+            renderBonusesAndPool();
+            saveAll();
+        }
+
+        function addCustomBonus() {
+            const type = document.getElementById('new-bonus-die').value;
+            const reasonRaw = document.getElementById('new-bonus-reason').value.trim();
+            const reason = reasonRaw || 'Eigener Zusatzbonus';
+
+            if (type.startsWith('flat')) {
+                const flatVal = parseInt(type.replace('flat', ''), 10);
+                charState.bonuses.push({ id: 'c_' + Date.now(), active: true, count: 0, sides: 0, flat: flatVal, reason });
+            } else {
+                const sides = parseInt(type.replace('1d', ''), 10);
+                charState.bonuses.push({ id: 'c_' + Date.now(), active: true, count: 1, sides, flat: 0, reason });
+            }
+            document.getElementById('new-bonus-reason').value = '';
+            renderBonusesAndPool();
+            saveAll();
+        }
+
+        function addDieToPool(sides) {
+            charState.dicePool[sides] = (charState.dicePool[sides] || 0) + 1;
+            renderBonusesAndPool();
+        }
+
+        function clearDicePool() {
+            charState.dicePool = { 4: 0, 6: 0, 8: 0, 10: 0, 12: 0, 20: 0, 100: 0 };
+            document.getElementById('pool-flat-mod').value = 0;
+            renderBonusesAndPool();
+        }
+
+        // Standard-W20-Probe (inkl. Vorteil/Nachteil & allen aktiven Zusatzwürfeln!)
+        function rollD20WithBonuses(label, baseMod, modReason) {
+            const r1 = Math.floor(Math.random() * 20) + 1;
+            const r2 = Math.floor(Math.random() * 20) + 1;
+            let chosen = r1;
+            let w20Label = `Grundwurf W20`;
+
+            if (charState.rollMode === 'adv') {
+                chosen = Math.max(r1, r2);
+                w20Label = `Grundwurf W20 (Vorteil: ${r1}, ${r2})`;
+            } else if (charState.rollMode === 'dis') {
+                chosen = Math.min(r1, r2);
+                w20Label = `Grundwurf W20 (Nachteil: ${r1}, ${r2})`;
+            }
+
+            let total = chosen + baseMod;
+            const rows = [
+                { reason: w20Label, sub: 'Basiswürfel', val: `${chosen}` },
+                { reason: modReason, sub: 'Charakterwert', val: fmtMod(baseMod) }
+            ];
+
+            // Alle aktiven Zusatzwürfel mit Begründung mitwürfeln
+            charState.bonuses.filter(b => b.active).forEach(b => {
+                if (b.sides > 0) {
+                    let subSum = 0;
+                    const rolls = [];
+                    for (let i = 0; i < b.count; i++) {
+                        const r = Math.floor(Math.random() * b.sides) + 1;
+                        rolls.push(r);
+                        subSum += r;
+                    }
+                    total += subSum;
+                    rows.push({
+                        reason: b.reason,
+                        sub: `Zusatzwürfel ${b.count}W${b.sides} (${rolls.join('+')})`,
+                        val: `+${subSum}`
+                    });
+                } else if (b.flat !== 0) {
+                    total += b.flat;
+                    rows.push({
+                        reason: b.reason,
+                        sub: 'Fester Zusatzbonus',
+                        val: fmtMod(b.flat)
+                    });
+                }
+            });
+
+            showOverlayResult(label, total, chosen === 20 ? 'crit20' : (chosen === 1 ? 'crit1' : 'normal'), rows);
+        }
+
+        // Einzelner Trefferwürfel oder direkter Würfel
+        function rollCustomSingleDie(sides, label, flatBonus, reason) {
+            const r = Math.floor(Math.random() * sides) + 1;
+            const total = r + flatBonus;
+            const rows = [
+                { reason: `Wurf 1W${sides}`, sub: 'Klassen-Trefferwürfel', val: `${r}` },
+                { reason, sub: 'Attributsbonus', val: fmtMod(flatBonus) }
+            ];
+            showOverlayResult(label, total, 'normal', rows);
+        }
+
+        // Freier Multi-Würfelpool werfen
+        function rollDicePool() {
+            const diceTypes = [4, 6, 8, 10, 12, 20, 100];
+            let total = 0;
+            const rows = [];
+
+            diceTypes.forEach(d => {
+                const count = charState.dicePool[d] || 0;
+                if (count > 0) {
+                    let sum = 0;
+                    const rolls = [];
+                    for (let i = 0; i < count; i++) {
+                        const r = Math.floor(Math.random() * d) + 1;
+                        rolls.push(r);
+                        sum += r;
+                    }
+                    total += sum;
+                    rows.push({
+                        reason: `${count}W${d} gewürfelt`,
+                        sub: `Einzelwürfe: [${rolls.join(', ')}]`,
+                        val: `+${sum}`
+                    });
+                }
+            });
+
+            const flat = parseInt(document.getElementById('pool-flat-mod').value, 10) || 0;
+            if (flat !== 0) {
+                total += flat;
+                rows.push({ reason: 'Fester Modifikator', sub: 'Manuelle Eingabe', val: fmtMod(flat) });
+            }
+
+            // Aktive Zusatzboni ebenfalls berücksichtigen
+            charState.bonuses.filter(b => b.active).forEach(b => {
+                if (b.sides > 0) {
+                    let subSum = 0;
+                    const rolls = [];
+                    for (let i = 0; i < b.count; i++) {
+                        const r = Math.floor(Math.random() * b.sides) + 1;
+                        rolls.push(r);
+                        subSum += r;
+                    }
+                    total += subSum;
+                    rows.push({ reason: b.reason, sub: `Aktiver Zusatzwürfel ${b.count}W${b.sides} (${rolls.join('+')})`, val: `+${subSum}` });
+                } else if (b.flat !== 0) {
+                    total += b.flat;
+                    rows.push({ reason: b.reason, sub: 'Aktiver Zusatzbonus', val: fmtMod(b.flat) });
+                }
+            });
+
+            if (rows.length === 0) return;
+            const title = document.getElementById('pool-reason').value.trim() || 'Freier Würfelpool';
+            showOverlayResult(title, total, 'normal', rows);
+        }
+
+        function showOverlayResult(title, total, critState, rows) {
+            const card = document.getElementById('w20-card');
+            card.classList.remove('crit20', 'crit1');
+            const critEl = document.getElementById('w20-crit');
+
+            if (critState === 'crit20') {
+                card.classList.add('crit20');
+                critEl.textContent = '✨ NATURAL 20! ✨';
+                critEl.style.color = '#fde047';
+            } else if (critState === 'crit1') {
+                card.classList.add('crit1');
+                critEl.textContent = '💀 KRITISCHER PATZER (1)!';
+                critEl.style.color = '#f87171';
+            } else {
+                critEl.textContent = '';
+            }
+
+            document.getElementById('w20-title').textContent = title;
+            document.getElementById('w20-total').textContent = total;
+            document.getElementById('w20-breakdown').innerHTML = rows.map(r => `
+                <div class="bd-row">
+                    <div class="bd-reason">${r.reason}<small>${r.sub}</small></div>
+                    <div class="bd-val">${r.val}</div>
+                </div>
+            `).join('') + `
+                <div class="bd-row" style="margin-top:4px; padding-top:6px; border-top:1px solid rgba(251,191,36,0.4);">
+                    <div class="bd-reason" style="color:var(--gold); font-weight:800;">Gesamtergebnis</div>
+                    <div class="bd-val" style="color:var(--gold); font-size:15px;">= ${total}</div>
+                </div>
+            `;
+            document.getElementById('w20-backdrop').classList.add('show');
+        }
+
+        function closeW20Overlay() {
+            document.getElementById('w20-backdrop').classList.remove('show');
+        }
+
+        // =========================================================
+        // 5. KOMPENDIUM & WERTE-BERECHNUNG
+        // =========================================================
+        function populateDropdowns() {
+            document.getElementById('sel-race').innerHTML = Object.entries(RACES).map(([k, v]) => `<option value="${k}">${v.name}</option>`).join('');
+            document.getElementById('sel-class').innerHTML = Object.entries(CLASSES).map(([k, v]) => `<option value="${k}">${v.name} (1W${v.hitDie})</option>`).join('');
+            document.getElementById('sel-bg').innerHTML = Object.entries(BACKGROUNDS).map(([k, v]) => `<option value="${k}">${v.name}</option>`).join('');
+        }
+
+        function onBuildChange(raceChanged) {
+            charState.race = document.getElementById('sel-race').value;
+            charState.cls = document.getElementById('sel-class').value;
+            charState.bg = document.getElementById('sel-bg').value;
+
+            // Avatar-Ohren/Hörner automatisch ans gewählte Volk anpassen
+            if (raceChanged) {
+                const earMap = { elf: 'elf', halfelf: 'elf', tiefling: 'tiefling', halforc: 'orc', dragonborn: 'dragon', dwarf: 'human', human: 'human', halfling: 'human', gnome: 'elf' };
+                charState.avatar.ears = earMap[charState.race] || 'human';
+                if (charState.race === 'dwarf') charState.avatar.beard = 'dwarf';
+                renderAvatarUI();
+            }
+
+            const lvl = parseInt(document.getElementById('char-level').value, 10) || 1;
+            const hd = CLASSES[charState.cls].hitDie;
+            const conMod = getMod('con');
+            const dwarfExtra = charState.race === 'dwarf' ? lvl : 0;
+            const autoMaxHP = hd + conMod + (lvl - 1) * (Math.floor(hd / 2) + 1 + conMod) + dwarfExtra;
+            document.getElementById('hp-max').value = Math.max(1, autoMaxHP);
+            document.getElementById('hp-curr').value = Math.max(1, autoMaxHP);
+
+            recalcAll();
+        }
+
+        function onBaseScoreChange(attr, val) {
+            charState.baseScores[attr] = Math.max(1, Math.min(20, parseInt(val, 10) || 10));
+            recalcAll();
+        }
+
+        function toggleSkillProf(skillId) {
+            const bgSkills = BACKGROUNDS[charState.bg].skills || [];
+            const raceSkills = charState.race === 'elf' ? ['perception'] : [];
+            if (bgSkills.includes(skillId) || raceSkills.includes(skillId)) return;
+
+            if (charState.manualSkills.includes(skillId)) {
+                charState.manualSkills = charState.manualSkills.filter(id => id !== skillId);
+            } else {
+                charState.manualSkills.push(skillId);
+            }
+            recalcAll();
+        }
+
+        function recalcAll() {
+            const race = RACES[charState.race];
+            const cls = CLASSES[charState.cls];
+            const bg = BACKGROUNDS[charState.bg];
+            const prof = getProfBonus();
+            const lvl = parseInt(document.getElementById('char-level').value, 10) || 1;
+
+            document.getElementById('hdr-race').textContent = race.name;
+            document.getElementById('hdr-class').textContent = cls.name;
+            document.getElementById('hdr-bg').textContent = bg.name;
+            document.getElementById('hdr-prof').textContent = `+${prof}`;
+
+            document.getElementById('val-init').textContent = fmtMod(getMod('dex'));
+            document.getElementById('val-speed').textContent = race.speed;
+            document.getElementById('val-hitdie').textContent = `${lvl}W${cls.hitDie}`;
+
+            // Attribute
+            document.getElementById('attr-grid').innerHTML = ATTRS.map(a => {
+                const base = charState.baseScores[a.key];
+                const bonus = race.bonuses[a.key] || 0;
+                const total = base + bonus;
+                const mod = getMod(a.key);
+                return `
+                    <div class="attr-tile" onclick="rollD20WithBonuses('${a.name}-Probe', ${mod}, '${a.short}-Modifikator')">
+                        <div class="name">${a.name}</div>
+                        <div class="mod">${fmtMod(mod)}</div>
+                        <div class="breakdown">Gesamt: ${total} ${bonus > 0 ? `(+${bonus} Volk)` : ''}</div>
+                        <input type="number" min="1" max="20" value="${base}" onclick="event.stopPropagation()" onchange="onBaseScoreChange('${a.key}', this.value)">
+                    </div>
+                `;
+            }).join('');
+
+            // Rettungswürfe
+            document.getElementById('saves-list').innerHTML = ATTRS.map(a => {
+                const isProf = cls.saves.includes(a.key);
+                const val = getMod(a.key) + (isProf ? prof : 0);
+                const reason = isProf ? `${a.short}-Mod (${fmtMod(getMod(a.key))}) + Übung (+${prof})` : `${a.short}-Modifikator`;
+                return `
+                    <div class="skill-row" onclick="rollD20WithBonuses('Rettungswurf ${a.name}', ${val}, '${reason}')">
+                        <span class="prof-dot ${isProf ? 'active' : ''}"></span>
+                        <span class="skill-val">${fmtMod(val)}</span>
+                        <span>${a.name}</span>
+                        <span class="skill-src">${isProf ? cls.name : ''}</span>
+                    </div>
+                `;
+            }).join('');
+
+            // Fertigkeiten
+            const bgSkills = bg.skills || [];
+            const raceSkills = charState.race === 'elf' ? ['perception'] : [];
+            document.getElementById('skill-pick-hint').textContent = `${cls.name}: ${cls.skillChoices} freie Fertigkeiten`;
+
+            document.getElementById('skills-list').innerHTML = SKILLS.map(s => {
+                const fromBg = bgSkills.includes(s.id);
+                const fromRace = raceSkills.includes(s.id);
+                const isProf = fromBg || fromRace || charState.manualSkills.includes(s.id);
+                const total = getMod(s.attr) + (isProf ? prof : 0);
+                const attrShort = ATTRS.find(a => a.key === s.attr).short;
+                const reason = isProf ? `${attrShort}-Mod (${fmtMod(getMod(s.attr))}) + Übung (+${prof})` : `${attrShort}-Modifikator`;
+
+                let sourceTag = attrShort;
+                if (fromBg) sourceTag = `${bg.name} • ${attrShort}`;
+                else if (fromRace) sourceTag = `${race.name} • ${attrShort}`;
+
+                return `
+                    <div class="skill-row" onclick="rollD20WithBonuses('${s.name} (${attrShort})', ${total}, '${reason}')">
+                        <span class="prof-dot ${isProf ? 'active' : ''}" onclick="event.stopPropagation(); toggleSkillProf('${s.id}')"></span>
+                        <span class="skill-val">${fmtMod(total)}</span>
+                        <span>${s.name}</span>
+                        <span class="skill-src">${sourceTag}</span>
+                    </div>
+                `;
+            }).join('');
+
+            // Kompendium-Details
+            const bonusText = Object.entries(race.bonuses).map(([k, v]) => `${ATTRS.find(a => a.key === k).short} +${v}`).join(', ');
+            document.getElementById('race-details').innerHTML = `
+                <div class="lore-box">
+                    <h3>${race.name}</h3>
+                    <p>${race.desc}</p>
+                    <div class="stat-tags">
+                        <span class="stat-tag">Boni: ${bonusText}</span>
+                        <span class="stat-tag">Bewegung: ${race.speed}</span>
+                        <span class="stat-tag">Sprachen: ${race.languages}</span>
+                    </div>
+                </div>
+                ${race.traits.map(t => `<div class="trait-item"><strong>${t.title}</strong><p>${t.text}</p></div>`).join('')}
+            `;
+
+            const activeClassFeatures = cls.features.filter(f => f.lvl <= lvl);
+            const futureClassFeatures = cls.features.filter(f => f.lvl > lvl);
+            document.getElementById('class-details').innerHTML = `
+                <div class="lore-box">
+                    <h3>${cls.name} (Stufe ${lvl})</h3>
+                    <p>${cls.desc}</p>
+                    <div class="stat-tags">
+                        <span class="stat-tag">Trefferwürfel: 1W${cls.hitDie}</span>
+                        <span class="stat-tag">Rettungswürfe: ${cls.saves.map(s => ATTRS.find(a => a.key === s).name).join(' & ')}</span>
+                        <span class="stat-tag">Übungen: ${cls.armorWeapons}</span>
+                    </div>
+                </div>
+                ${activeClassFeatures.map(f => `<div class="trait-item"><strong>Stufe ${f.lvl}: ${f.title}</strong><p>${f.text}</p></div>`).join('')}
+                ${futureClassFeatures.map(f => `<div class="trait-item" style="opacity:0.55;"><strong>🔒 Ab Stufe ${f.lvl}: ${f.title}</strong><p>${f.text}</p></div>`).join('')}
+            `;
+
+            const bgSkillNames = bg.skills.map(id => SKILLS.find(s => s.id === id).name).join(' & ');
+            document.getElementById('bg-details').innerHTML = `
+                <div class="lore-box">
+                    <h3>${bg.name}</h3>
+                    <p>${bg.desc}</p>
+                    <div class="stat-tags">
+                        <span class="stat-tag">Fertigkeiten: ${bgSkillNames}</span>
+                        <span class="stat-tag">Werkzeuge/Sprachen: ${bg.tools}</span>
+                    </div>
+                </div>
+                <div class="trait-item"><strong>Hintergrund-Merkmal</strong><p>${bg.feature}</p></div>
+            `;
+
+            document.getElementById('sheet-features-list').innerHTML = [
+                ...race.traits.map(t => `<div class="trait-item"><strong>[${race.name}] ${t.title}</strong><p>${t.text}</p></div>`),
+                ...activeClassFeatures.map(f => `<div class="trait-item"><strong>[${cls.name} St.${f.lvl}] ${f.title}</strong><p>${f.text}</p></div>`),
+                `<div class="trait-item"><strong>[${bg.name}] Hintergrund</strong><p>${bg.feature}</p></div>`
+            ].join('');
+
+            saveAll();
+        }
+
+        function changeHP(dir) {
+            const delta = parseInt(document.getElementById('hp-delta').value, 10) || 0;
+            if (delta <= 0) return;
+            const currEl = document.getElementById('hp-curr');
+            const maxVal = parseInt(document.getElementById('hp-max').value, 10) || 1;
+            let curr = parseInt(currEl.value, 10) || 0;
+            curr = dir < 0 ? Math.max(0, curr - delta) : Math.min(maxVal, curr + delta);
+            currEl.value = curr;
+            document.getElementById('hp-delta').value = '';
+            saveAll();
+        }
+
+        // =========================================================
+        // 6. SPEICHERN & LADEN
+        // =========================================================
+        function saveAll() {
+            const payload = {
+                name: document.getElementById('char-name').value,
+                level: document.getElementById('char-level').value,
+                ac: document.getElementById('char-ac').value,
+                hpCurr: document.getElementById('hp-curr').value,
+                hpMax: document.getElementById('hp-max').value,
+                align: document.getElementById('char-align').value,
+                traits: document.getElementById('char-traits').value,
+                ideals: document.getElementById('char-ideals').value,
+                bonds: document.getElementById('char-bonds').value,
+                flaws: document.getElementById('char-flaws').value,
+                story: document.getElementById('char-story').value,
+                charState
+            };
+            localStorage.setItem('dnd5e_phb_sheet_v2', JSON.stringify(payload));
+        }
+
+        function loadAll() {
+            populateDropdowns();
+            const raw = localStorage.getItem('dnd5e_phb_sheet_v2');
+            if (raw) {
+                try {
+                    const data = JSON.parse(raw);
+                    document.getElementById('char-name').value = data.name || 'Thorin Eichenschild';
+                    document.getElementById('char-level').value = data.level || 1;
+                    document.getElementById('char-ac').value = data.ac || 16;
+                    document.getElementById('hp-curr').value = data.hpCurr || 12;
+                    document.getElementById('hp-max').value = data.hpMax || 12;
+                    if (data.align) document.getElementById('char-align').value = data.align;
+                    document.getElementById('char-traits').value = data.traits || '';
+                    document.getElementById('char-ideals').value = data.ideals || '';
+                    document.getElementById('char-bonds').value = data.bonds || '';
+                    document.getElementById('char-flaws').value = data.flaws || '';
+                    document.getElementById('char-story').value = data.story || '';
+                    if (data.charState) {
+                        charState = { ...charState, ...data.charState };
+                        charState.avatar = { ...charState.avatar, ...(data.charState.avatar || {}) };
+                    }
+                } catch (e) {}
+            }
+            document.getElementById('sel-race').value = charState.race;
+            document.getElementById('sel-class').value = charState.cls;
+            document.getElementById('sel-bg').value = charState.bg;
+            renderAvatarUI();
+            renderBonusesAndPool();
+            recalcAll();
+        }
+
+        window.onload = loadAll;
+    </script>
+</body>
+</html>
