@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>D&amp;D 5e – Kompendium, Avatar &amp; Regel-Info</title>
+    <title>D&amp;D 5e – Kompendium, Level-Up &amp; Avatar</title>
 
     <!-- PWA / Vollbild-App -->
     <meta name="application-name" content="D&D 5e">
@@ -41,7 +41,7 @@
         .serif { font-family: 'Georgia', 'Times New Roman', serif; }
         .container { max-width: 650px; margin: 0 auto; }
 
-        /* Kopfbereich mit Live-Avatar */
+        /* Kopfbereich */
         .hero-header {
             background: linear-gradient(180deg, rgba(153, 27, 27, 0.28) 0%, rgba(18, 16, 26, 0.96) 100%);
             border: 1.5px solid var(--border);
@@ -93,25 +93,40 @@
             font-size: 10.5px;
             font-weight: 700;
         }
+        .level-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
         .level-box {
             background: #0c0a12;
             border: 1.5px solid var(--gold);
             border-radius: 12px;
-            padding: 5px 8px;
+            padding: 4px 8px;
             text-align: center;
-            min-width: 60px;
+            min-width: 66px;
         }
-        .level-box input {
-            width: 38px;
-            background: transparent;
-            border: none;
+        .level-box .lvl-num {
             color: var(--gold);
             font-size: 20px;
             font-weight: 900;
-            text-align: center;
-            outline: none;
+            line-height: 1.1;
         }
         .level-box span { display: block; font-size: 9px; text-transform: uppercase; color: var(--muted); }
+        .btn-lvlup {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #04130d;
+            border: none;
+            border-radius: 8px;
+            padding: 4px 8px;
+            font-size: 10.5px;
+            font-weight: 900;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 2px 10px rgba(16, 185, 129, 0.35);
+        }
+        .btn-lvlup:active { transform: scale(0.95); }
 
         /* Vorteil / Nachteil */
         .adv-bar {
@@ -190,7 +205,7 @@
             color: var(--gold);
         }
 
-        /* Info-Button (i) in der Ecke */
+        /* Info-Button (i) */
         .info-btn {
             width: 20px;
             height: 20px;
@@ -209,11 +224,7 @@
             cursor: pointer;
             flex-shrink: 0;
         }
-        .info-btn:active {
-            background: var(--blue);
-            color: #08070c;
-            transform: scale(0.92);
-        }
+        .info-btn:active { background: var(--blue); color: #08070c; transform: scale(0.92); }
 
         /* Kampfwerte & HP */
         .combat-row {
@@ -277,7 +288,7 @@
             cursor: pointer;
         }
 
-        /* Attribute mit Info-Icon in der Ecke */
+        /* Attribute */
         .attr-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -293,19 +304,10 @@
             position: relative;
         }
         .attr-tile:active { border-color: var(--gold); }
-        .attr-tile .corner-info {
-            position: absolute;
-            top: 6px;
-            right: 6px;
-        }
+        .attr-tile .corner-info { position: absolute; top: 6px; right: 6px; }
         .attr-tile .name { font-size: 10px; font-weight: 800; color: var(--muted); padding-right: 12px; }
         .attr-tile .mod { font-size: 25px; font-weight: 900; color: #fff; margin: 2px 0; }
-        .attr-tile .breakdown {
-            font-size: 10px;
-            color: var(--gold);
-            font-weight: 700;
-            min-height: 14px;
-        }
+        .attr-tile .breakdown { font-size: 10px; color: var(--gold); font-weight: 700; min-height: 14px; }
         .attr-tile .breakdown.overridden { color: #f87171; }
         .attr-tile input {
             width: 36px;
@@ -320,7 +322,7 @@
             padding: 2px;
         }
 
-        /* Fertigkeiten & Rettungswürfe mit Schloss & Info-Button */
+        /* Fertigkeiten & Rettungswürfe */
         .skill-row {
             display: grid;
             grid-template-columns: 28px 38px 1fr auto 24px;
@@ -353,12 +355,7 @@
         .skill-src { font-size: 10px; color: var(--muted); text-align: right; }
 
         /* MULTI-WÜRFEL-STUDIO */
-        .dice-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
-            margin-bottom: 12px;
-        }
+        .dice-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
         .die-btn {
             background: var(--card-2);
             border: 1.5px solid var(--border);
@@ -384,7 +381,6 @@
             border-radius: 999px;
             border: 1.5px solid #08070c;
         }
-
         .bonus-chip {
             display: flex;
             align-items: center;
@@ -423,13 +419,7 @@
         }
         .avatar-stage svg { width: 185px; height: 185px; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.7)); }
         .swatch-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
-        .swatch {
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            border: 2px solid rgba(255,255,255,0.2);
-            cursor: pointer;
-        }
+        .swatch { width: 28px; height: 28px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.2); cursor: pointer; }
         .swatch.active { border-color: #fff; transform: scale(1.14); box-shadow: 0 0 10px rgba(251, 191, 36, 0.8); }
 
         /* Formular- & Auswahlfelder */
@@ -482,7 +472,7 @@
             cursor: pointer;
         }
 
-        /* Kompendium-Infokarten */
+        /* Kompendium-Infokarten & Stufen-Tabelle */
         .lore-box {
             background: #0c0a12;
             border-left: 3px solid var(--red);
@@ -514,17 +504,37 @@
         .trait-item strong { color: var(--gold); font-size: 13px; display: block; margin-bottom: 2px; }
         .trait-item p { font-size: 12.5px; color: #cbd5e1; line-height: 1.5; }
 
-        /* MODALS: REGEL-INFO (i) & HAUSREGEL-WARNUNG */
+        /* Stufen-Fortschritts-Zeilen (1-20) */
+        .lvl-prog-row {
+            display: grid;
+            grid-template-columns: 44px 42px 1fr;
+            gap: 8px;
+            align-items: start;
+            padding: 8px 8px;
+            border-radius: 9px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 12px;
+        }
+        .lvl-prog-row.current {
+            background: rgba(251, 191, 36, 0.14);
+            border: 1px solid rgba(251, 191, 36, 0.45);
+        }
+        .lvl-prog-row.unlocked { color: #e2e8f0; }
+        .lvl-prog-row.locked { opacity: 0.55; }
+        .lvl-num-tag { font-weight: 900; color: var(--gold); }
+        .lvl-prof-tag { font-family: monospace; color: var(--blue); font-weight: 800; }
+
+        /* LEVEL-UP ASSISTENT MODAL */
         .modal-backdrop {
             position: fixed;
             inset: 0;
             z-index: 120;
-            background: rgba(4, 3, 7, 0.84);
-            backdrop-filter: blur(5px);
+            background: rgba(4, 3, 7, 0.86);
+            backdrop-filter: blur(6px);
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 18px;
+            padding: 16px;
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.2s ease;
@@ -532,29 +542,28 @@
         .modal-backdrop.show { opacity: 1; pointer-events: auto; }
         .modal-box {
             width: 100%;
-            max-width: 360px;
+            max-width: 400px;
+            max-height: 88vh;
+            overflow-y: auto;
             background: #14111e;
             border: 1.5px solid var(--blue);
             border-radius: 18px;
             padding: 18px;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.85);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.88);
         }
         .modal-box.warn { border-color: var(--red); }
+        .modal-box.lvlup { border-color: var(--green); }
         .modal-head {
             display: flex;
             align-items: center;
+            justify-content: space-between;
             gap: 8px;
-            font-size: 15px;
+            font-size: 16px;
             font-weight: 800;
             color: #fff;
             margin-bottom: 10px;
         }
-        .modal-body {
-            font-size: 13px;
-            line-height: 1.55;
-            color: #cbd5e1;
-            margin-bottom: 14px;
-        }
+        .modal-body { font-size: 13px; line-height: 1.55; color: #cbd5e1; margin-bottom: 14px; }
         .modal-pill {
             display: inline-block;
             background: rgba(56, 189, 248, 0.15);
@@ -566,10 +575,39 @@
             border-radius: 6px;
             margin-bottom: 8px;
         }
-        .modal-actions {
+        .modal-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+
+        .lvl-choice-card {
+            background: var(--card-2);
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+        .lvl-choice-card.selected {
+            border-color: var(--green);
+            background: rgba(16, 185, 129, 0.14);
+        }
+        .asi-row {
             display: flex;
-            gap: 8px;
-            justify-content: flex-end;
+            align-items: center;
+            justify-content: space-between;
+            padding: 6px 8px;
+            background: #0c0a12;
+            border-radius: 8px;
+            margin-bottom: 5px;
+        }
+        .asi-btns { display: flex; align-items: center; gap: 8px; }
+        .asi-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--card-2);
+            color: #fff;
+            font-weight: 900;
+            cursor: pointer;
         }
 
         /* LEUCHTENDES MULTI-WÜRFEL-OVERLAY */
@@ -627,7 +665,7 @@
 </head>
 <body>
     <div class="container">
-        <!-- CHARAKTER-KOPF MIT PORTRAIT -->
+        <!-- CHARAKTER-KOPF MIT PORTRAIT & LEVEL-UP BUTTON -->
         <div class="hero-header">
             <div class="header-avatar" id="header-avatar-box" title="Avatar bearbeiten" onclick="switchTab('avatar', document.getElementById('tab-avatar-btn'))"></div>
             <div>
@@ -639,9 +677,12 @@
                     <span style="color:var(--muted); font-size:11px;">Übung: <strong id="hdr-prof" style="color:#fff;">+2</strong></span>
                 </div>
             </div>
-            <div class="level-box">
-                <input type="number" id="char-level" value="1" min="1" max="20" onchange="recalcAll()">
-                <span>Stufe</span>
+            <div class="level-col">
+                <div class="level-box">
+                    <div class="lvl-num" id="disp-level">1</div>
+                    <span>Stufe</span>
+                </div>
+                <button class="btn-lvlup" onclick="openLevelUpModal()">⬆ Aufstieg</button>
             </div>
         </div>
 
@@ -705,7 +746,7 @@
             <!-- ATTRIBUTE -->
             <div class="card">
                 <div class="sec-head">
-                    <span class="sec-title">Attribute (Grundwert + Volk)</span>
+                    <span class="sec-title">Attribute (Grund + Volk + ASI)</span>
                     <span style="font-size:11px; color:var(--muted);">ⓘ = Regel-Herkunft</span>
                 </div>
                 <div class="attr-grid" id="attr-grid"></div>
@@ -739,7 +780,7 @@
             </div>
         </section>
 
-        <!-- TAB 3: MULTI-WÜRFEL-STUDIO & ZUSATZWÜRFEL MIT BEGRÜNDUNG -->
+        <!-- TAB 3: MULTI-WÜRFEL-STUDIO -->
         <section id="sec-dice" class="module">
             <div class="card">
                 <div class="sec-head">
@@ -858,7 +899,7 @@
             </div>
         </section>
 
-        <!-- TAB 5: SPIELERHANDBUCH (VOLK, KLASSE, HINTERGRUND) -->
+        <!-- TAB 5: SPIELERHANDBUCH (VOLK, KLASSE + STUFENTABELLE 1-20, HINTERGRUND) -->
         <section id="sec-builder" class="module">
             <div class="card">
                 <div class="sec-head">
@@ -873,7 +914,10 @@
             </div>
 
             <div class="card">
-                <div class="sec-head"><span class="sec-title">2. Klasse wählen</span></div>
+                <div class="sec-head">
+                    <span class="sec-title">2. Klasse &amp; Stufen-Fortschritt (1–20)</span>
+                    <button class="btn-ghost" onclick="setLevelDirect(1)" style="padding:3px 8px; font-size:10.5px;">↺ Auf Stufe 1</button>
+                </div>
                 <div class="select-field">
                     <label>Charakterklasse</label>
                     <select id="sel-class" onchange="onBuildChange(false)"></select>
@@ -912,6 +956,21 @@
         </section>
     </div>
 
+    <!-- LEVEL-UP ASSISTENT MODAL -->
+    <div class="modal-backdrop" id="lvlup-backdrop" onclick="closeLevelUpModal()">
+        <div class="modal-box lvlup" onclick="event.stopPropagation()">
+            <div class="modal-head">
+                <span id="lvlup-title">⬆ Stufenaufstieg auf Stufe 2</span>
+                <button class="btn-ghost" style="padding:4px 8px; font-size:11px;" onclick="closeLevelUpModal()">✕</button>
+            </div>
+            <div class="modal-body" id="lvlup-body"></div>
+            <div class="modal-actions">
+                <button class="btn-ghost" onclick="closeLevelUpModal()">Abbrechen</button>
+                <button class="btn-gold" onclick="confirmLevelUp()">✨ Aufstieg abschließen</button>
+            </div>
+        </div>
+    </div>
+
     <!-- REGEL-INFO & HAUSREGEL-WARNUNG MODAL -->
     <div class="modal-backdrop" id="rule-modal-backdrop" onclick="closeRuleModal()">
         <div class="modal-box" id="rule-modal-box" onclick="event.stopPropagation()">
@@ -944,7 +1003,7 @@
 
     <script>
         // =========================================================
-        // 1. SPIELERHANDBUCH-DATENBANK (INKL. KNAPPER REGEL-ERKLÄRUNGEN)
+        // 1. SPIELERHANDBUCH-DATENBANK (INKL. STUFENTABELLE 1-20)
         // =========================================================
         const ATTRS = [
             { key: 'str', name: 'Stärke', short: 'STÄ', desc: 'Körperkraft, Nahkampfwucht und Tragekapazität.' },
@@ -1014,9 +1073,7 @@
                     dex: 'Elfische Anmut (+2): Natürliche Gewandtheit und schnelle Reflexe.',
                     int: 'Hochelfisches Erbe (+1): Jahrhundertelange Studien und arkane Affinität.'
                 },
-                skillReasons: {
-                    perception: 'Volksmerkmal „Geschärfte Sinne“: Elfen besitzen von Natur aus außergewöhnlich scharfe Sinne.'
-                },
+                skillReasons: { perception: 'Volksmerkmal „Geschärfte Sinne“: Elfen sind von Natur aus in Wahrnehmung geübt.' },
                 languages: 'Gemeinsprache, Elfisch',
                 desc: 'Anmutige, langlebige Wesen voller Magie mit geschärften Sinnen.',
                 traits: [
@@ -1028,10 +1085,7 @@
             halfling: {
                 name: 'Halbling', speed: '7,5m', speedReason: 'Kleine Körpergröße (7,5 m pro Runde), kann sich aber durch größere Gegner hindurchbewegen.',
                 size: 'Klein', bonuses: { dex: 2, cha: 1 },
-                bonusReasons: {
-                    dex: 'Halblings-Behändigkeit (+2): Flink, leise und schwer zu treffen.',
-                    cha: 'Leichtfuß-Charme (+1): Freundliches und gewinnendes Auftreten.'
-                },
+                bonusReasons: { dex: 'Halblings-Behändigkeit (+2): Flink, leise und schwer zu treffen.', cha: 'Leichtfuß-Charme (+1): Freundliches Auftreten.' },
                 languages: 'Gemeinsprache, Halblingisch',
                 desc: 'Kleinwüchsige, fröhliche und erstaunlich mutige Reisende.',
                 traits: [
@@ -1042,10 +1096,7 @@
             dragonborn: {
                 name: 'Drachenblütiger', speed: '9m', speedReason: 'Kräftige Schrittlänge (9 m / 30 Fuß).',
                 size: 'Mittelgroß', bonuses: { str: 2, cha: 1 },
-                bonusReasons: {
-                    str: 'Drakonische Muskelkraft (+2): Kräftiger Körperbau durch Drachenblut.',
-                    cha: 'Drakonische Präsenz (+1): Gebietende, stolze Ausstrahlung.'
-                },
+                bonusReasons: { str: 'Drakonische Muskelkraft (+2): Kräftiger Körperbau durch Drachenblut.', cha: 'Drakonische Präsenz (+1): Gebietende Ausstrahlung.' },
                 languages: 'Gemeinsprache, Drakonisch',
                 desc: 'Stolze Krieger mit drakonischer Abstammung und elementarem Odem.',
                 traits: [
@@ -1056,10 +1107,7 @@
             gnome: {
                 name: 'Gnom', speed: '7,5m', speedReason: 'Kleine Statur (7,5 m / 25 Fuß).',
                 size: 'Klein', bonuses: { int: 2, dex: 1 },
-                bonusReasons: {
-                    int: 'Gnomischer Scharfsinn (+2): Ausgeprägter Erfindergeist und Neugier.',
-                    dex: 'Flinke Finger (+1): Geschicklichkeit für feine Mechanik und Illusionen.'
-                },
+                bonusReasons: { int: 'Gnomischer Scharfsinn (+2): Ausgeprägter Erfindergeist.', dex: 'Flinke Finger (+1): Geschicklichkeit für feine Mechanik.' },
                 languages: 'Gemeinsprache, Gnomisch',
                 desc: 'Lebhafte Erfinder, Illusionisten und Tüftler.',
                 traits: [
@@ -1070,11 +1118,7 @@
             halfelf: {
                 name: 'Halb-Elf', speed: '9m', speedReason: 'Standard-Bewegungsrate (9 m / 30 Fuß).',
                 size: 'Mittelgroß', bonuses: { cha: 2, dex: 1, con: 1 },
-                bonusReasons: {
-                    cha: 'Halbelfisches Charisma (+2): Natürliche Diplomatie zwischen den Völkern.',
-                    dex: 'Vielseitiges Erbe (+1): Elfische Gewandtheit.',
-                    con: 'Vielseitiges Erbe (+1): Menschliche Zähigkeit.'
-                },
+                bonusReasons: { cha: 'Halbelfisches Charisma (+2): Natürliche Diplomatie.', dex: 'Vielseitiges Erbe (+1): Elfische Gewandtheit.', con: 'Vielseitiges Erbe (+1): Menschliche Zähigkeit.' },
                 languages: 'Gemeinsprache, Elfisch + 1 Wahlsprache',
                 desc: 'Wanderer zwischen zwei Welten, die menschliche Tatkraft mit elfischer Anmut verbinden.',
                 traits: [
@@ -1085,13 +1129,8 @@
             halforc: {
                 name: 'Halb-Ork', speed: '9m', speedReason: 'Kraftvolle, weite Schritte (9 m / 30 Fuß).',
                 size: 'Mittelgroß', bonuses: { str: 2, con: 1 },
-                bonusReasons: {
-                    str: 'Orkische Rohkraft (+2): Überragende physische Stärke.',
-                    con: 'Orkische Zähigkeit (+1): Hohe Schmerztoleranz und Ausdauer.'
-                },
-                skillReasons: {
-                    intimidation: 'Volksmerkmal „Bedrohlich“: Halb-Orks sind durch ihre Erscheinung automatisch in Einschüchtern geübt.'
-                },
+                bonusReasons: { str: 'Orkische Rohkraft (+2): Überragende physische Stärke.', con: 'Orkische Zähigkeit (+1): Hohe Schmerztoleranz.' },
+                skillReasons: { intimidation: 'Volksmerkmal „Bedrohlich“: Halb-Orks sind durch ihre Erscheinung in Einschüchtern geübt.' },
                 languages: 'Gemeinsprache, Orkisch',
                 desc: 'Kräftige und unaufhaltsame Kämpfer, deren Kampfgeist tödlichen Treffern trotzt.',
                 traits: [
@@ -1102,10 +1141,7 @@
             tiefling: {
                 name: 'Tiefling', speed: '9m', speedReason: 'Standard-Bewegungsrate (9 m / 30 Fuß).',
                 size: 'Mittelgroß', bonuses: { cha: 2, int: 1 },
-                bonusReasons: {
-                    cha: 'Infernalische Aura (+2): Starke, magnetische Willens- und Ausstrahlungskraft.',
-                    int: 'Okkultes Erbe (+1): Schnelle Auffassungsgabe für dunkle Geheimnisse.'
-                },
+                bonusReasons: { cha: 'Infernalische Aura (+2): Magnetische Willenskraft.', int: 'Okkultes Erbe (+1): Schnelle Auffassungsgabe für Geheimnisse.' },
                 languages: 'Gemeinsprache, Infernalisch',
                 desc: 'Wesen mit infernalischem Blutserbe, Hörnern und dunkler Magie.',
                 traits: [
@@ -1115,169 +1151,303 @@
             }
         };
 
+        // ALLE 12 KLASSEN MIT STUFEN-FORTSCHRITT (1-20) & ASI-STUFEN
         const CLASSES = {
             fighter: {
                 name: 'Kämpfer', hitDie: 10, saves: ['str', 'con'], skillChoices: 2,
+                asiLevels: [4, 6, 8, 12, 14, 16, 19],
                 saveReason: 'Klassen-Training (Kämpfer): Geschult darin, physischen Schlägen und Erschöpfung standzuhalten.',
                 armorWeapons: 'Alle Rüstungen, Schilde, einfache Waffen & Kriegswaffen',
                 desc: 'Meister der Kriegskunst, geschult im Umgang mit jeder Waffe und Rüstung.',
-                features: [
-                    { lvl: 1, title: 'Kampfstil & Zweiter Wind', text: 'Bonusaktion: 1W10 + Stufe TP heilen (1× pro Rast).' },
-                    { lvl: 2, title: 'Tatendrang', text: 'Eine zusätzliche Aktion in deinem Zug (1× pro Rast).' },
-                    { lvl: 5, title: 'Zusätzlicher Angriff', text: 'Zweimal angreifen pro Angriffsaktion.' }
-                ]
+                progression: {
+                    1: [{ title: 'Kampfstil & Zweiter Wind', text: 'Wähle eine Kampfspezialisierung (z. B. Verteidigung +1 RK). Als Bonusaktion 1W10 + Kämpferstufe TP heilen (1× pro Rast).' }],
+                    2: [{ title: 'Tatendrang (1×)', text: 'Führe in deinem Zug eine zusätzliche Aktion aus (1× pro Rast).' }],
+                    3: [{ title: 'Kämpfer-Archetyp', text: 'Wähle deinen Unterklassen-Pfad (z. B. Champion: Kritische Treffer schon bei 19–20).' }],
+                    4: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    5: [{ title: 'Zusätzlicher Angriff (2×)', text: 'Du greifst bei der Angriffsaktion zweimal statt einmal an.' }],
+                    6: [{ title: 'Attributswerterhöhung', text: 'Zusätzliche Kämpfer-Attributssteigerung (+2 Punkte).' }],
+                    7: [{ title: 'Archetyp-Merkmal', text: 'Verbesserte Unterklassen-Fähigkeit (z. B. Bemerkenswerter Athlet).' }],
+                    8: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    9: [{ title: 'Unbeugsam (1×)', text: 'Wiederhole einen misslungenen Rettungswurf (1× pro langer Rast).' }],
+                    10: [{ title: 'Archetyp-Merkmal', text: 'Zusätzlicher Kampfstil oder Unterklassen-Bonus.' }],
+                    11: [{ title: 'Zusätzlicher Angriff (3×)', text: 'Du kannst jetzt dreimal pro Angriffsaktion zuschlagen.' }],
+                    12: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    13: [{ title: 'Unbeugsam (2×)', text: 'Du kannst Unbeugsam jetzt zweimal pro langer Rast nutzen.' }],
+                    14: [{ title: 'Attributswerterhöhung', text: 'Zusätzliche Kämpfer-Attributssteigerung (+2 Punkte).' }],
+                    15: [{ title: 'Archetyp-Merkmal', text: 'Meisterhafte Unterklassen-Technik (z. B. Überlegener Kritischer Treffer 18–20).' }],
+                    16: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    17: [{ title: 'Tatendrang (2×) & Unbeugsam (3×)', text: 'Zwei Anwendungen von Tatendrang pro Rast und drei für Unbeugsam.' }],
+                    18: [{ title: 'Archetyp-Meisterschaft', text: 'Höchste Unterklassen-Fähigkeit (z. B. Überlebenskünstler-Regeneration).' }],
+                    19: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    20: [{ title: 'Zusätzlicher Angriff (4×)', text: 'Vier Angriffe pro Angriffsaktion – unerreichte Waffenmeisterschaft.' }]
+                }
             },
             barbarian: {
                 name: 'Barbar', hitDie: 12, saves: ['str', 'con'], skillChoices: 2,
+                asiLevels: [4, 8, 12, 16, 19],
                 saveReason: 'Klassen-Instinkt (Barbar): Abgehärtet durch raue Wildnis und Kampfrausch.',
                 armorWeapons: 'Leichte & mittelschwere Rüstungen, Schilde, alle Waffen',
                 desc: 'Wilder Krieger, der im Kampf in einen urtümlichen Kampfrausch verfällt.',
-                features: [
-                    { lvl: 1, title: 'Kampfrausch', text: 'Vorteil auf STÄ-Würfe, +2 Nahkampfschaden, Resistenz gegen physischen Schaden.' },
-                    { lvl: 1, title: 'Ungerüstete Verteidigung', text: 'RK ohne Rüstung = 10 + GES + KON.' }
-                ]
+                progression: {
+                    1: [{ title: 'Kampfrausch (2×, +2 Schaden) & Ungerüstete Verteidigung', text: 'Bonusaktion: Vorteil auf STÄ, +2 Nahkampfschaden, Resistenz gegen physischen Schaden. RK ohne Rüstung = 10 + GES + KON.' }],
+                    2: [{ title: 'Rücksichtsloser Angriff & Gefahrengespür', text: 'Vorteil auf STÄ-Angriffe (Gegner haben Vorteil gegen dich); Vorteil auf GES-Rettungswürfe gegen sichtbare Gefahren.' }],
+                    3: [{ title: 'Urzeitlicher Pfad (3× Kampfrausch)', text: 'Wähle deinen Pfad (z. B. Berserker oder Totemkrieger).' }],
+                    4: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    5: [{ title: 'Zusätzlicher Angriff & Schnelle Bewegung', text: 'Zweimal angreifen pro Aktion; +3 m Bewegungsrate ohne schwere Rüstung.' }],
+                    6: [{ title: 'Pfad-Merkmal (4× Kampfrausch)', text: 'Neue Kraft deines urzeitlichen Pfades.' }],
+                    7: [{ title: 'Instinktiver Instinkt', text: 'Vorteil auf Initiativewürfe.' }],
+                    8: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    9: [{ title: 'Brutaler Kritischer Treffer (1 Würfel) & +3 Kampfrausch', text: 'Wirf bei kritischen Nahkampftreffern einen zusätzlichen Waffenschadenswürfel.' }],
+                    11: [{ title: 'Unerbittlicher Kampfrausch', text: 'Fällst du im Kampfrausch auf 0 TP, hält ein KON-Rettungswurf (SG 10) dich bei 1 TP.' }],
+                    12: [{ title: 'Attributswerterhöhung (5× Kampfrausch)', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    13: [{ title: 'Brutaler Kritischer Treffer (2 Würfel)', text: 'Zwei zusätzliche Schadenswürfel bei kritischen Treffern.' }],
+                    15: [{ title: 'Anhaltender Kampfrausch', text: 'Dein Kampfrausch endet nur noch, wenn du bewusstlos wirst oder ihn selbst beendest.' }],
+                    16: [{ title: 'Attributswerterhöhung (+4 Kampfrausch-Schaden)', text: 'Attributssteigerung + erhöhter Kampfrausch-Schadensbonus.' }],
+                    17: [{ title: 'Brutaler Kritischer Treffer (3 Würfel) & 6× Kampfrausch', text: 'Drei zusätzliche Schadenswürfel bei kritischen Treffern.' }],
+                    18: [{ title: 'Unbezähmbare Macht', text: 'Bei STÄ-Würfen gilt jedes Ergebnis unter deinem STÄ-Wert automatisch als dein STÄ-Wert.' }],
+                    19: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    20: [{ title: 'Urzeitlicher Champion (Unbegrenzter Kampfrausch)', text: 'STÄ und KON steigen jeweils um +4 (bis Maximum 24); unbegrenzt Kampfrausch!' }]
+                }
             },
             rogue: {
                 name: 'Schurke', hitDie: 8, saves: ['dex', 'int'], skillChoices: 4,
+                asiLevels: [4, 8, 10, 12, 16, 19],
                 saveReason: 'Klassen-Schulung (Schurke): Blitzschnelle Reflexe für Fallen und scharfer Verstand.',
                 armorWeapons: 'Leichte Rüstungen, einfache Waffen, Rapier, Kurzschwert, Kurzbogen',
                 desc: 'Spezialist für Heimlichkeit, Schlösserknacken und präzise Hinterhalte.',
-                features: [
-                    { lvl: 1, title: 'Hinterhältiger Angriff (1W6)', text: '+1W6 Zusatzschaden bei Vorteil oder Verbündetem neben dem Ziel.' },
-                    { lvl: 2, title: 'Gerissene Aktion', text: 'Spurt, Rückzug oder Verstecken als Bonusaktion.' }
-                ]
+                progression: {
+                    1: [{ title: 'Hinterhältiger Angriff (1W6) & Expertise', text: '+1W6 Zusatzschaden bei Vorteil oder Verbündetem neben dem Ziel; doppelter Übungsbonus auf 2 Fertigkeiten.' }],
+                    2: [{ title: 'Gerissene Aktion', text: 'Spurt, Rückzug oder Verstecken als Bonusaktion ausführen.' }],
+                    3: [{ title: 'Schurken-Archetyp & 2W6 Hinterhältig', text: 'Wähle deinen Archetyp (z. B. Dieb oder Assassine); Hinterhältiger Angriff steigt auf 2W6.' }],
+                    4: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    5: [{ title: 'Unheimliches Ausweichen & 3W6 Hinterhältig', text: 'Halbiere als Reaktion den Schaden eines Angriffs, den du sehen kannst.' }],
+                    6: [{ title: 'Expertise (2 weitere)', text: 'Verdopple deinen Übungsbonus für zwei weitere Fertigkeiten.' }],
+                    7: [{ title: 'Entrinnen & 4W6 Hinterhältig', text: 'Bei GES-Rettungswürfen auf halben Schaden nimmst du bei Erfolg 0 Schaden, bei Fehlschlag nur halben.' }],
+                    8: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    9: [{ title: 'Archetyp-Merkmal & 5W6 Hinterhältig', text: 'Neue Spezialfähigkeit deines Schurken-Archetyps.' }],
+                    10: [{ title: 'Attributswerterhöhung', text: 'Zusätzliche Schurken-Attributssteigerung (+2 Punkte).' }],
+                    11: [{ title: 'Zuverlässiges Talent & 6W6 Hinterhältig', text: 'Bei geübten Fertigkeitswürfen zählt jedes W20-Ergebnis unter 10 automatisch als 10.' }],
+                    12: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    14: [{ title: 'Blindgespür', text: 'Solange du hören kannst, kennst du die Position versteckter/unsichtbarer Kreaturen in 3 m Umkreis.' }],
+                    15: [{ title: 'Aalglatter Geist & 8W6 Hinterhältig', text: 'Du erhältst zusätzlich Übung in Weisheits-Rettungswürfen.' }],
+                    16: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    18: [{ title: 'Schwer zu fassen', text: 'Kein Angriffswurf hat jemals Vorteil gegen dich, solange du nicht kampfunfähig bist.' }],
+                    19: [{ title: 'Attributswerterhöhung & 10W6 Hinterhältig', text: 'Maximaler Hinterhältiger Angriff (10W6) + Attributssteigerung.' }],
+                    20: [{ title: 'Meisterstück des Glücks', text: 'Verwandle 1× pro Rast einen verfehlten Angriff in einen Treffer oder einen Wurf in eine 20.' }]
+                }
             },
             wizard: {
                 name: 'Magier', hitDie: 6, saves: ['int', 'wis'], skillChoices: 2,
+                asiLevels: [4, 8, 12, 16, 19],
                 saveReason: 'Klassen-Disziplin (Magier): Geistige Abwehr gegen Illusionen und Gedankenkontrolle.',
                 armorWeapons: 'Dolche, Kampfstäbe, leichte Armbrüste',
                 desc: 'Gelehrter der arkanen Künste mit einem umfassenden Zauberbuch.',
-                features: [
-                    { lvl: 1, title: 'Zauberwirken (INT) & Arkane Erholung', text: 'Zauber-SG = 8 + Übung + INT. Zauberplätze bei kurzer Rast regenerieren.' }
-                ]
+                progression: {
+                    1: [{ title: 'Zauberwirken (Grad 1) & Arkane Erholung', text: 'Zauber-SG = 8 + Übung + INT. Regeneriere bei kurzer Rast Zauberplätze bis zur halben Magierstufe.' }],
+                    2: [{ title: 'Arkane Tradition', text: 'Wähle deine Magieschule (z. B. Hervorrufung, Bannmagie oder Illusion).' }],
+                    3: [{ title: 'Zauber des 2. Grades', text: 'Zugang zu Zaubern des 2. Grades (z. B. Unsichtbarkeit, Spiegelbilder).' }],
+                    4: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    5: [{ title: 'Zauber des 3. Grades', text: 'Zugang zu mächtigen Zaubern des 3. Grades (z. B. Feuerball, Gegenzauber).' }],
+                    6: [{ title: 'Traditions-Merkmal', text: 'Verbesserte Fähigkeit deiner Magieschule.' }],
+                    7: [{ title: 'Zauber des 4. Grades', text: 'Zugang zu Zaubern des 4. Grades (z. B. Verwandlung, Dimensionssprung).' }],
+                    8: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    9: [{ title: 'Zauber des 5. Grades', text: 'Zugang zu Zaubern des 5. Grades (z. B. Telekinese, Kraftwand).' }],
+                    11: [{ title: 'Zauber des 6. Grades', text: 'Zugang zu Zaubern des 6. Grades (z. B. Auflösung, Kettenblitz).' }],
+                    12: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    13: [{ title: 'Zauber des 7. Grades', text: 'Zugang zu Zaubern des 7. Grades (z. B. Teleportation).' }],
+                    15: [{ title: 'Zauber des 8. Grades', text: 'Zugang zu Zaubern des 8. Grades (z. B. Sonnenfeuer).' }],
+                    16: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    17: [{ title: 'Zauber des 9. Grades', text: 'Höchste Magiestufe (z. B. Wunsch, Meteorschwarm, Zeitstopp).' }],
+                    18: [{ title: 'Zaubermeisterschaft', text: 'Wähle je einen Zauber des 1. und 2. Grades, den du beliebig oft ohne Zauberplatz wirken kannst.' }],
+                    19: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    20: [{ title: 'Signaturzauber', text: 'Zwei Zauber des 3. Grades sind immer vorbereitet und je 1× pro Rast ohne Platz nutzbar.' }]
+                }
             },
             cleric: {
                 name: 'Kleriker', hitDie: 8, saves: ['wis', 'cha'], skillChoices: 2,
+                asiLevels: [4, 8, 12, 16, 19],
                 saveReason: 'Klassen-Hingabe (Kleriker): Unerschütterlicher Glaube schützt vor Verzauberung und Flüchen.',
                 armorWeapons: 'Leichte & mittelschwere Rüstungen, Schilde, einfache Waffen',
                 desc: 'Göttlicher Streiter, der Wunden heilt und die Macht seiner Gottheit kanalisiert.',
-                features: [
-                    { lvl: 1, title: 'Zauberwirken (WEI) & Göttliche Domäne', text: 'Heil- und Schutzzauber sowie Domänen-Kräfte.' }
-                ]
+                progression: {
+                    1: [{ title: 'Zauberwirken (WEI) & Göttliche Domäne', text: 'Wähle deine Domäne (z. B. Leben, Licht, Krieg) und erhalte permanente Domänenzauber.' }],
+                    2: [{ title: 'Göttliche Macht fokussieren: Untote vertreiben', text: 'Zwinge Untote in 9 m Umkreis per WEI-Rettungswurf zur Flucht.' }],
+                    4: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    5: [{ title: 'Untote vernichten (HG 1/2) & Zauber 3. Grad', text: 'Schwache Untote werden bei misslungenem Rettungswurf sofort vernichtet.' }],
+                    8: [{ title: 'Attributswerterhöhung & Domänenschlag', text: 'Attributssteigerung + Bonus auf Waffen- oder Zauberschaden.' }],
+                    10: [{ title: 'Göttliches Eingreifen', text: 'Bitte deine Gottheit direkt um Hilfe (W100 ≤ Klerikerstufe).' }],
+                    12: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    16: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    19: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    20: [{ title: 'Verbessertes Göttliches Eingreifen', text: 'Dein Ruf nach göttlichem Eingreifen gelingt ab sofort automatisch!' }]
+                }
             },
             paladin: {
                 name: 'Paladin', hitDie: 10, saves: ['wis', 'cha'], skillChoices: 2,
+                asiLevels: [4, 8, 12, 16, 19],
                 saveReason: 'Klassen-Eid (Paladin): Geistige Standhaftigkeit gegen Furcht und finstere Magie.',
                 armorWeapons: 'Alle Rüstungen, Schilde, alle Waffen',
                 desc: 'Heiliger Ritter, der das Böse mit göttlichem Niederstrecken zerschmettert.',
-                features: [
-                    { lvl: 1, title: 'Handauflegen', text: 'Heilungsvorrat von 5 × Paladinstufe TP.' },
-                    { lvl: 2, title: 'Göttliches Niederstrecken', text: 'Zauberplatz opfern für +2W8 gleißenden Schaden.' }
-                ]
+                progression: {
+                    1: [{ title: 'Göttliches Gespür & Handauflegen', text: 'Heilungsvorrat von 5 × Paladinstufe Trefferpunkten pro langer Rast.' }],
+                    2: [{ title: 'Kampfstil, Zauberwirken & Göttliches Niederstrecken', text: 'Opfere bei einem Nahkampftreffer einen Zauberplatz für +2W8 gleißenden Schaden.' }],
+                    3: [{ title: 'Heiliger Schwur & Göttliche Gesundheit', text: 'Immunität gegen Krankheiten + Schwur-Fähigkeiten (z. B. Hingabe, Rache).' }],
+                    4: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    5: [{ title: 'Zusätzlicher Angriff (2×)', text: 'Greife zweimal pro Angriffsaktion an.' }],
+                    6: [{ title: 'Aura des Schutzes', text: 'Du und Verbündete in 3 m Umkreis addieren deinen CHA-Modifikator auf alle Rettungswürfe!' }],
+                    8: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    10: [{ title: 'Aura des Mutes', text: 'Du und Verbündete in 3 m Umkreis können nicht verängstigt werden.' }],
+                    11: [{ title: 'Verbessertes Göttliches Niederstrecken', text: 'Jeder Nahkampfwaffentreffer verursacht automatisch +1W8 gleißenden Zusatzschaden.' }],
+                    12: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    14: [{ title: 'Läuternde Berührung', text: 'Beende als Aktion einen Zauber auf dir oder einem willigen Verbündeten.' }],
+                    16: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    18: [{ title: 'Aura-Erweiterung (9 m)', text: 'Die Reichweite deiner Auren vergrößert sich auf 9 Meter.' }],
+                    19: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    20: [{ title: 'Heiliger Avatar', text: 'Verwandle dich 1× pro Rast für 1 Minute in den ultimativen Streiter deines Eides.' }]
+                }
             },
             ranger: {
                 name: 'Waldläufer', hitDie: 10, saves: ['str', 'dex'], skillChoices: 3,
+                asiLevels: [4, 8, 12, 16, 19],
                 saveReason: 'Klassen-Ausbildung (Waldläufer): Körperliche Gewandtheit und Kraft in unwegsamem Gelände.',
                 armorWeapons: 'Leichte & mittelschwere Rüstungen, Schilde, alle Waffen',
                 desc: 'Jäger und Fährtenleser der Wildnis.',
-                features: [
-                    { lvl: 1, title: 'Erzfeind & Natürlicher Entdecker', text: 'Meisterhafte Orientierung und Spurenlesen.' }
-                ]
+                progression: {
+                    1: [{ title: 'Erzfeind & Natürlicher Entdecker', text: 'Vorteil beim Spurenlesen und Wissen über deine Erzfeinde.' }],
+                    2: [{ title: 'Kampfstil & Zauberwirken (WEI)', text: 'Bogenschießen (+2 Angriff) oder Zwei-Waffen-Kampf + Naturzauber.' }],
+                    3: [{ title: 'Waldläufer-Archetyp', text: 'Wähle deinen Pfad (z. B. Jäger oder Tierherr).' }],
+                    4: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    5: [{ title: 'Zusätzlicher Angriff (2×)', text: 'Zweimal angreifen pro Angriffsaktion.' }],
+                    8: [{ title: 'Attributswerterhöhung & Landstreicher', text: 'Nichtmagisches schwieriges Gelände verlangsamt dich nicht mehr.' }],
+                    10: [{ title: 'Tarnung in der Natur', text: '+10 auf Heimlichkeit, solange du dich nicht bewegst.' }],
+                    12: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    14: [{ title: 'Spurlos', text: 'Du kannst Verstecken als Bonusaktion nutzen.' }],
+                    16: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    19: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    20: [{ title: 'Feindschlächter', text: 'Addiere 1× pro Zug deinen WEI-Modifikator auf Angriff oder Schaden gegen deinen Erzfeind.' }]
+                }
             },
             bard: {
                 name: 'Barde', hitDie: 8, saves: ['dex', 'cha'], skillChoices: 3,
+                asiLevels: [4, 8, 12, 16, 19],
                 saveReason: 'Klassen-Talent (Barde): Akrobatische Bühnengewandtheit und starkes Selbstbewusstsein.',
                 armorWeapons: 'Leichte Rüstungen, einfache Waffen, Rapier, Langschwert',
                 desc: 'Inspirierender Künstler und Magier.',
-                features: [
-                    { lvl: 1, title: 'Bardische Inspiration (1W6)', text: 'Verleihe Verbündeten einen W6-Bonuswürfel.' }
-                ]
+                progression: {
+                    1: [{ title: 'Zauberwirken (CHA) & Bardische Inspiration (1W6)', text: 'Verleihe Verbündeten als Bonusaktion einen W6-Bonuswürfel.' }],
+                    2: [{ title: 'Hansdampf in allen Gassen & Lied der Erholung', text: 'Halber Übungsbonus auf ungeübte Attributswürfe; +1W6 Heilung bei kurzer Rast.' }],
+                    3: [{ title: 'Barden-Kolleg & Expertise', text: 'Wähle dein Kolleg (z. B. Wissen oder Tapferkeit) + doppelter Übungsbonus auf 2 Fertigkeiten.' }],
+                    4: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    5: [{ title: 'Bardische Inspiration (1W8) & Quelle der Inspiration', text: 'Inspirationswürfel steigt auf W8 und lädt sich jetzt bei kurzer Rast auf!' }],
+                    6: [{ title: 'Gegenzauber & Kolleg-Merkmal', text: 'Verbündete erhalten Vorteil gegen Verängstigung und Bezauberung.' }],
+                    8: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    10: [{ title: 'Bardische Inspiration (1W10) & Magische Geheimnisse', text: 'Lerne 2 beliebige Zauber aus einer anderen Klasse!' }],
+                    12: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    15: [{ title: 'Bardische Inspiration (1W12)', text: 'Dein Inspirationswürfel erreicht das Maximum von 1W12.' }],
+                    16: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    19: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    20: [{ title: 'Überragende Inspiration', text: 'Wenn du ohne Inspirationswürfel in einen Kampf startest, erhältst du sofort 1 zurück.' }]
+                }
             },
             druid: {
                 name: 'Druide', hitDie: 8, saves: ['int', 'wis'], skillChoices: 2,
+                asiLevels: [4, 8, 12, 16, 19],
                 saveReason: 'Klassen-Einklang (Druide): Tiefes Naturverständnis und geistige Klarheit.',
                 armorWeapons: 'Leichte & mittelschwere Rüstungen (kein Metall), Schilde',
                 desc: 'Hüter der Naturgewalten und Gestaltwandler.',
-                features: [
-                    { lvl: 2, title: 'Tiergestalt', text: 'Verwandle dich 2× pro Rast in ein Tier.' }
-                ]
+                progression: {
+                    1: [{ title: 'Druidisch & Zauberwirken (WEI)', text: 'Geheimsprache der Druiden und Naturmagie.' }],
+                    2: [{ title: 'Tiergestalt & Druidenzirkel', text: 'Verwandle dich 2× pro Rast in ein Tier (HG 1/4, ohne Fliegen/Schwimmen).' }],
+                    4: [{ title: 'Attributswerterhöhung & Tiergestalt (Schwimmen)', text: 'Tiergestalt bis HG 1/2 inkl. Schwimmtiere + Attributssteigerung.' }],
+                    8: [{ title: 'Attributswerterhöhung & Tiergestalt (Fliegen)', text: 'Tiergestalt bis HG 1 inkl. Flugtiere + Attributssteigerung.' }],
+                    12: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    16: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    18: [{ title: 'Zeitloser Körper & Bestienzauber', text: 'Du alterst 10× langsamer und kannst in Tiergestalt zaubern.' }],
+                    19: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    20: [{ title: 'Erzdruide', text: 'Unbegrenzte Tiergestalten pro Tag!' }]
+                }
             },
             monk: {
                 name: 'Mönch', hitDie: 8, saves: ['str', 'dex'], skillChoices: 2,
+                asiLevels: [4, 8, 12, 16, 19],
                 saveReason: 'Klassen-Disziplin (Mönch): Perfekte Körperbeherrschung und Reaktionsschnelligkeit.',
                 armorWeapons: 'Einfache Waffen, Kurzschwerter',
                 desc: 'Meister der Kampfkünste und der inneren Ki-Energie.',
-                features: [
-                    { lvl: 1, title: 'Ungerüstete Verteidigung & Kampfkunst', text: 'RK ohne Rüstung = 10 + GES + WEI.' }
-                ]
+                progression: {
+                    1: [{ title: 'Ungerüstete Verteidigung & Kampfkunst (1W4)', text: 'RK = 10 + GES + WEI; waffenlose Schläge nutzen GES und 1W4 + Zusatzschlag als Bonusaktion.' }],
+                    2: [{ title: 'Ki-Punkte (2) & Ungerüstete Bewegung (+3 m)', text: 'Schlaghagel, Geduldige Verteidigung oder Schritt des Windes mit Ki.' }],
+                    3: [{ title: 'Klosterschule & Geschosse abwehren', text: 'Fange Fernkampfgeschosse aus der Luft und wirf sie zurück.' }],
+                    4: [{ title: 'Attributswerterhöhung & Sanfter Fall', text: 'Reduziere Fallschaden um 5 × Mönchsstufe + Attributssteigerung.' }],
+                    5: [{ title: 'Zusätzlicher Angriff, Betäubender Schlag & Kampfkunst (1W6)', text: 'Zweimal angreifen; Gegner für 1 Ki betäuben.' }],
+                    6: [{ title: 'Ki-durchdrungene Schläge', text: 'Deine waffenlosen Angriffe zählen als magische Waffen.' }],
+                    7: [{ title: 'Entrinnen & Ruhe des Geistes', text: 'Beende Bezauberung oder Verängstigung auf dir als Aktion.' }],
+                    8: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    10: [{ title: 'Reinheit des Körpers (+6 m Bewegung)', text: 'Immunität gegen Krankheiten und Gift.' }],
+                    11: [{ title: 'Kampfkunst (1W8)', text: 'Dein Kampfkunst-Schadenswürfel steigt auf 1W8.' }],
+                    12: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    14: [{ title: 'Diamantseele', text: 'Du erhältst Übung in ALLEN Rettungswürfen!' }],
+                    16: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    17: [{ title: 'Kampfkunst (1W10)', text: 'Dein Kampfkunst-Schadenswürfel erreicht 1W10.' }],
+                    18: [{ title: 'Leerer Körper', text: 'Werde für 4 Ki unsichtbar und erhalte Resistenz gegen fast jeden Schaden.' }],
+                    19: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    20: [{ title: 'Perfektes Selbst', text: 'Startest du mit 0 Ki in einen Kampf, erhältst du sofort 4 Ki-Punkte zurück.' }]
+                }
             },
             sorcerer: {
                 name: 'Zauberer', hitDie: 6, saves: ['con', 'cha'], skillChoices: 2,
+                asiLevels: [4, 8, 12, 16, 19],
                 saveReason: 'Klassen-Blutlinie (Zauberer): Innere Magie stärkt Lebenskraft und Willensstärke.',
                 armorWeapons: 'Dolche, Kampfstäbe, leichte Armbrüste',
                 desc: 'Geborener Magiewirker mit angeborener Magie im Blut.',
-                features: [
-                    { lvl: 1, title: 'Zauberwirken (CHA) & Zauberer-Ursprung', text: 'Intuitive Magie und Metamagie.' }
-                ]
+                progression: {
+                    1: [{ title: 'Zauberwirken (CHA) & Zauberer-Ursprung', text: 'Intuitive Magie (z. B. Drachenblutlinie: Basisklasse RK = 13 + GES, +1 TP/Stufe).' }],
+                    2: [{ title: 'Quell der Magie (Zaubereipunkte)', text: 'Wandle Zauberplätze in Zaubereipunkte um und erschaffe neue Zauberplätze.' }],
+                    3: [{ title: 'Metamagie', text: 'Verforme Zauber (z. B. Beschleunigter Zauber als Bonusaktion oder Zwillingszauber).' }],
+                    4: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    6: [{ title: 'Ursprungs-Merkmal', text: 'Elementare Affinität oder Chaos-Kontrolle.' }],
+                    8: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    12: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    16: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    19: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    20: [{ title: 'Zauberer-Erholung', text: 'Regeneriere 4 Zaubereipunkte bei jeder kurzen Rast.' }]
+                }
             },
             warlock: {
                 name: 'Hexenmeister', hitDie: 8, saves: ['wis', 'cha'], skillChoices: 2,
+                asiLevels: [4, 8, 12, 16, 19],
                 saveReason: 'Klassen-Pakt (Hexenmeister): Durch den Bund mit einem Patron gegen geistige Manipulation gefeit.',
                 armorWeapons: 'Leichte Rüstungen, einfache Waffen',
                 desc: 'Paktmagier im Bund mit einer übernatürlichen Wesenheit.',
-                features: [
-                    { lvl: 1, title: 'Paktmagie (CHA)', text: 'Regeneriert alle Zauberplätze bei einer kurzen Rast.' }
-                ]
+                progression: {
+                    1: [{ title: 'Überirdischer Patron & Paktmagie (CHA)', text: 'Alle Zauberplätze regenerieren sich bereits nach einer kurzen Rast!' }],
+                    2: [{ title: 'Schauerliche Anrufungen (2)', text: 'Permanente okkulte Gaben (z. B. Qualvoller Strahl +CHA auf Schauerlicher Strahl).' }],
+                    3: [{ title: 'Paktgabe', text: 'Wähle Pakt der Kette (Vertrauter), Pakt der Klinge oder Pakt des Folianten.' }],
+                    4: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    8: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    11: [{ title: 'Mystisches Arkanum (Grad 6)', text: '1× pro langer Rast einen Zauber des 6. Grades ohne Platz wirken.' }],
+                    12: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    13: [{ title: 'Mystisches Arkanum (Grad 7)', text: '1× pro langer Rast einen Zauber des 7. Grades wirken.' }],
+                    15: [{ title: 'Mystisches Arkanum (Grad 8)', text: '1× pro langer Rast einen Zauber des 8. Grades wirken.' }],
+                    16: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    17: [{ title: 'Mystisches Arkanum (Grad 9)', text: '1× pro langer Rast einen Zauber des 9. Grades wirken.' }],
+                    19: [{ title: 'Attributswerterhöhung', text: 'Erhöhe ein Attribut um +2 oder zwei Attribute um je +1.' }],
+                    20: [{ title: 'Schauerlicher Meister', text: 'Bitte deinen Patron 1× pro langer Rast um sofortige Wiederherstellung aller Paktmagie-Plätze.' }]
+                }
             }
         };
 
         const BACKGROUNDS = {
-            soldier: {
-                name: 'Soldat', skills: ['athletics', 'intimidation'],
-                skillReason: 'Hintergrund „Soldat“: Übung durch militärischen Drill und Befehlsgewalt.',
-                tools: 'Spielset, Landfahrzeuge', feature: 'Militärischer Rang: Zugang zu Militärlagern und Anerkennung unter Soldaten.',
-                desc: 'Erfahrener Veteran aus Armee oder Stadtwache.'
-            },
-            acolyte: {
-                name: 'Akolyth', skills: ['insight', 'religion'],
-                skillReason: 'Hintergrund „Akolyth“: Übung durch Tempeldienst, Seelsorge und Studium heiliger Schriften.',
-                tools: '2 Wahlsprachen', feature: 'Zuflucht der Gläubigen: Kostenlose Heilung und Unterkunft in Tempeln deines Glaubens.',
-                desc: 'Diener eines Tempels und Kenner heiliger Riten.'
-            },
-            criminal: {
-                name: 'Krimineller', skills: ['deception', 'stealth'],
-                skillReason: 'Hintergrund „Krimineller“: Übung durch unbemerktes Vorgehen und Täuschungsmanöver in der Unterwelt.',
-                tools: 'Diebeswerkzeug, Spielset', feature: 'Krimineller Kontakt: Verlässlicher Verbindungsmann in der Unterwelt.',
-                desc: 'Vertraut mit den Schatten und Gesetzen der Diebesgilden.'
-            },
-            sage: {
-                name: 'Gelehrter', skills: ['arcana', 'history'],
-                skillReason: 'Hintergrund „Gelehrter“: Übung durch jahrelange Forschung in Bibliotheken und Archiven.',
-                tools: '2 Wahlsprachen', feature: 'Forscher: Du weißt stets, in welcher Bibliothek verborgenes Wissen liegt.',
-                desc: 'Belesener Forscher alter Folianten.'
-            },
-            folkhero: {
-                name: 'Volksheld', skills: ['animal', 'survival'],
-                skillReason: 'Hintergrund „Volksheld“: Übung durch ländliches Leben und Erfahrung in der Wildnis.',
-                tools: 'Handwerkszeug, Landfahrzeuge', feature: 'Gastfreundschaft des Volkes: Einfache Bürger verstecken und versorgen dich.',
-                desc: 'Beschützer der einfachen Leute.'
-            },
-            entertainer: {
-                name: 'Unterhaltungskünstler', skills: ['acrobatics', 'performance'],
-                skillReason: 'Hintergrund „Unterhaltungskünstler“: Übung durch Bühnenauftritte und akrobatische Einlagen.',
-                tools: 'Verkleidung, Musikinstrument', feature: 'Auf Wunsch des Publikums: Kostenlose Unterkunft in Tavernen bei Auftritten.',
-                desc: 'Reisender Künstler und Geschichtenerzähler.'
-            },
-            hermit: {
-                name: 'Einsiedler', skills: ['medicine', 'religion'],
-                skillReason: 'Hintergrund „Einsiedler“: Übung durch Selbstversorgung in der Abgeschiedenheit und spirituelle Einkehr.',
-                tools: 'Kräuterkundeausrüstung, 1 Sprache', feature: 'Entdeckung: Eine einzigartige kosmische Wahrheit aus deiner Zeit in Stille.',
-                desc: 'Sucher nach Erkenntnis fernab der Zivilisation.'
-            }
+            soldier: { name: 'Soldat', skills: ['athletics', 'intimidation'], skillReason: 'Hintergrund „Soldat“: Übung durch militärischen Drill und Befehlsgewalt.', tools: 'Spielset, Landfahrzeuge', feature: 'Militärischer Rang: Zugang zu Militärlagern und Anerkennung unter Soldaten.', desc: 'Erfahrener Veteran aus Armee oder Stadtwache.' },
+            acolyte: { name: 'Akolyth', skills: ['insight', 'religion'], skillReason: 'Hintergrund „Akolyth“: Übung durch Tempeldienst, Seelsorge und Studium heiliger Schriften.', tools: '2 Wahlsprachen', feature: 'Zuflucht der Gläubigen: Kostenlose Heilung und Unterkunft in Tempeln deines Glaubens.', desc: 'Diener eines Tempels und Kenner heiliger Riten.' },
+            criminal: { name: 'Krimineller', skills: ['deception', 'stealth'], skillReason: 'Hintergrund „Krimineller“: Übung durch unbemerktes Vorgehen und Täuschungsmanöver in der Unterwelt.', tools: 'Diebeswerkzeug, Spielset', feature: 'Krimineller Kontakt: Verlässlicher Verbindungsmann in der Unterwelt.', desc: 'Vertraut mit den Schatten und Gesetzen der Diebesgilden.' },
+            sage: { name: 'Gelehrter', skills: ['arcana', 'history'], skillReason: 'Hintergrund „Gelehrter“: Übung durch jahrelange Forschung in Bibliotheken und Archiven.', tools: '2 Wahlsprachen', feature: 'Forscher: Du weißt stets, in welcher Bibliothek verborgenes Wissen liegt.', desc: 'Belesener Forscher alter Folianten.' },
+            folkhero: { name: 'Volksheld', skills: ['animal', 'survival'], skillReason: 'Hintergrund „Volksheld“: Übung durch ländliches Leben und Erfahrung in der Wildnis.', tools: 'Handwerkszeug, Landfahrzeuge', feature: 'Gastfreundschaft des Volkes: Einfache Bürger verstecken und versorgen dich.', desc: 'Beschützer der einfachen Leute.' },
+            entertainer: { name: 'Unterhaltungskünstler', skills: ['acrobatics', 'performance'], skillReason: 'Hintergrund „Unterhaltungskünstler“: Übung durch Bühnenauftritte und akrobatische Einlagen.', tools: 'Verkleidung, Musikinstrument', feature: 'Auf Wunsch des Publikums: Kostenlose Unterkunft in Tavernen bei Auftritten.', desc: 'Reisender Künstler und Geschichtenerzähler.' },
+            hermit: { name: 'Einsiedler', skills: ['medicine', 'religion'], skillReason: 'Hintergrund „Einsiedler“: Übung durch Selbstversorgung in der Abgeschiedenheit und spirituelle Einkehr.', tools: 'Kräuterkundeausrüstung, 1 Sprache', feature: 'Entdeckung: Eine einzigartige kosmische Wahrheit aus deiner Zeit in Stille.', desc: 'Sucher nach Erkenntnis fernab der Zivilisation.' }
         };
 
         // =========================================================
-        // 2. ZUSTAND & HAUSREGEL-ÜBERSCHREIBUNGEN (OVERRIDES)
+        // 2. ZUSTAND, STUFEN-TRACKING & ASI
         // =========================================================
         const SKIN_COLORS = ['#f5cba7', '#e0ac69', '#8d5524', '#c68642', '#b91c1c', '#4d7c0f', '#64748b', '#93c5fd'];
         const HAIR_COLORS = ['#1c1917', '#78350f', '#b45309', '#facc15', '#dc2626', '#e2e8f0', '#7e22ce'];
@@ -1285,17 +1455,14 @@
         const ARMOR_COLORS = ['#64748b', '#991b1b', '#1e3a8a', '#065f46', '#78350f', '#581c87', '#d97706'];
 
         let charState = {
+            level: 1,
             race: 'dwarf',
             cls: 'fighter',
             bg: 'soldier',
             baseScores: { str: 14, dex: 12, con: 14, int: 10, wis: 12, cha: 8 },
+            asiBonuses: { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 }, // Durch Stufenaufstiege vergebene Punkte
             manualSkills: ['athletics', 'perception'],
-            // Gespeicherte Hausregel-Abweichungen (nur wenn Nutzer Warnung bestätigt!)
-            overrides: {
-                raceBonus: {}, // z. B. { con: 1 }
-                skills: {},    // z. B. { athletics: false }
-                saves: {}      // z. B. { str: false }
-            },
+            overrides: { raceBonus: {}, skills: {}, saves: {} },
             rollMode: 'normal',
             avatar: {
                 ears: 'human', hair: 'braids', beard: 'dwarf', detail: 'none', armor: 'plate',
@@ -1310,7 +1477,7 @@
             dicePool: { 4: 0, 6: 0, 8: 0, 10: 0, 12: 0, 20: 1, 100: 0 }
         };
 
-        const getProfBonus = () => Math.floor(((parseInt(document.getElementById('char-level').value, 10) || 1) - 1) / 4) + 2;
+        const getProfBonus = (lvl = charState.level) => Math.floor((lvl - 1) / 4) + 2;
 
         function getEffectiveRaceBonus(attr) {
             if (charState.overrides.raceBonus && charState.overrides.raceBonus[attr] !== undefined) {
@@ -1319,7 +1486,13 @@
             return (RACES[charState.race].bonuses[attr]) || 0;
         }
 
-        const getTotalScore = attr => (parseInt(charState.baseScores[attr], 10) || 10) + getEffectiveRaceBonus(attr);
+        function getTotalScore(attr) {
+            const base = parseInt(charState.baseScores[attr], 10) || 10;
+            const raceB = getEffectiveRaceBonus(attr);
+            const asiB = (charState.asiBonuses && charState.asiBonuses[attr]) || 0;
+            return base + raceB + asiB;
+        }
+
         const getMod = attr => Math.floor((getTotalScore(attr) - 10) / 2);
         const fmtMod = m => m >= 0 ? `+${m}` : `${m}`;
 
@@ -1337,7 +1510,194 @@
         }
 
         // =========================================================
-        // 3. REGEL-INFO-MODAL (ⓘ) & HAUSREGEL-WARNUNG
+        // 3. INTERAKTIVER LEVEL-UP ASSISTENT (STUFENAUFSTIEG)
+        // =========================================================
+        let lvlUpDraft = {
+            targetLvl: 2,
+            hpMethod: 'avg',
+            rolledHP: null,
+            asiAlloc: { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 }
+        };
+
+        function openLevelUpModal() {
+            if (charState.level >= 20) {
+                return openRuleModal({
+                    title: '🏆 Maximale Stufe 20 erreicht',
+                    badge: `${CLASSES[charState.cls].name} Stufe 20`,
+                    body: 'Dein Charakter hat bereits die höchste reguläre Heldenstufe (20) im Spielerhandbuch erreicht!'
+                });
+            }
+
+            const nextLvl = charState.level + 1;
+            const cls = CLASSES[charState.cls];
+            const hd = cls.hitDie;
+            const conMod = getMod('con');
+            const avgDie = Math.floor(hd / 2) + 1;
+            const dwarfBonus = charState.race === 'dwarf' ? 1 : 0;
+
+            lvlUpDraft = {
+                targetLvl: nextLvl,
+                hpMethod: 'avg',
+                rolledHP: null,
+                asiAlloc: { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 }
+            };
+
+            document.getElementById('lvlup-title').textContent = `⬆ Aufstieg: ${cls.name} Stufe ${nextLvl}`;
+            renderLevelUpBody();
+            document.getElementById('lvlup-backdrop').classList.add('show');
+        }
+
+        function closeLevelUpModal() {
+            document.getElementById('lvlup-backdrop').classList.remove('show');
+        }
+
+        function setLvlHpMethod(method) {
+            lvlUpDraft.hpMethod = method;
+            if (method === 'roll' && lvlUpDraft.rolledHP === null) {
+                lvlUpDraft.rolledHP = Math.floor(Math.random() * CLASSES[charState.cls].hitDie) + 1;
+            }
+            renderLevelUpBody();
+        }
+
+        function rerollLvlHitDie() {
+            lvlUpDraft.hpMethod = 'roll';
+            lvlUpDraft.rolledHP = Math.floor(Math.random() * CLASSES[charState.cls].hitDie) + 1;
+            renderLevelUpBody();
+        }
+
+        function adjustAsiDraft(attrKey, delta) {
+            const used = Object.values(lvlUpDraft.asiAlloc).reduce((a, b) => a + b, 0);
+            const curr = lvlUpDraft.asiAlloc[attrKey] || 0;
+            const next = curr + delta;
+            if (next < 0) return;
+            if (delta > 0 && used >= 2) return;
+            if (getTotalScore(attrKey) + next > 20) return; // Maximum 20 nach PHB
+            lvlUpDraft.asiAlloc[attrKey] = next;
+            renderLevelUpBody();
+        }
+
+        function renderLevelUpBody() {
+            const nextLvl = lvlUpDraft.targetLvl;
+            const cls = CLASSES[charState.cls];
+            const hd = cls.hitDie;
+            const oldProf = getProfBonus(charState.level);
+            const newProf = getProfBonus(nextLvl);
+
+            // KON-Modifikator (inkl. eventueller neuer ASI-Punkte auf KON!)
+            const extraCon = lvlUpDraft.asiAlloc.con || 0;
+            const newConScore = getTotalScore('con') + extraCon;
+            const newConMod = Math.floor((newConScore - 10) / 2);
+            const oldConMod = getMod('con');
+            const retroactiveConHP = (newConMod - oldConMod) * charState.level;
+
+            const avgDie = Math.floor(hd / 2) + 1;
+            const dwarfBonus = charState.race === 'dwarf' ? 1 : 0;
+            const dieGain = lvlUpDraft.hpMethod === 'avg' ? avgDie : (lvlUpDraft.rolledHP || avgDie);
+            const totalHpGain = Math.max(1, dieGain + newConMod + dwarfBonus) + retroactiveConHP;
+
+            const isAsiLevel = cls.asiLevels.includes(nextLvl);
+            const asiUsed = Object.values(lvlUpDraft.asiAlloc).reduce((a, b) => a + b, 0);
+            const newFeatures = cls.progression[nextLvl] || [{ title: 'Klassen-Fortschritt', text: 'Dein Trefferwürfel-Vorrat und deine Zauber- bzw. Klassenressourcen steigen.' }];
+
+            let html = '';
+
+            // 1. Übungsbonus-Sprung?
+            if (newProf > oldProf) {
+                html += `<div class="modal-pill" style="background:rgba(251,191,36,0.2); border-color:var(--gold); color:var(--gold);">★ Übungsbonus steigt auf +${newProf}!</div><br>`;
+            }
+
+            // 2. Neue Klassenfähigkeiten dieser Stufe
+            html += `<div style="font-weight:800; color:#fff; margin-bottom:6px;">🆕 Neue Fähigkeiten auf Stufe ${nextLvl}:</div>`;
+            html += newFeatures.map(f => `
+                <div class="trait-item" style="border-left:3px solid var(--green);">
+                    <strong>${f.title}</strong>
+                    <p>${f.text}</p>
+                </div>
+            `).join('');
+
+            // 3. Trefferpunkte-Wahl
+            html += `<div style="font-weight:800; color:#fff; margin:10px 0 6px 0;">❤️ Trefferpunkte erhöhen (+${totalHpGain} TP):</div>`;
+            html += `
+                <div class="lvl-choice-card ${lvlUpDraft.hpMethod === 'avg' ? 'selected' : ''}" onclick="setLvlHpMethod('avg')">
+                    <strong style="color:#fff;">Option A: Fester Durchschnitt (+${Math.max(1, avgDie + newConMod + dwarfBonus)} TP)</strong>
+                    <div style="font-size:11.5px; color:var(--muted);">Regelwert: ${avgDie} (Schnitt 1W${hd}) ${fmtMod(newConMod)} KON ${dwarfBonus ? '+ 1 Zwerg' : ''}</div>
+                </div>
+                <div class="lvl-choice-card ${lvlUpDraft.hpMethod === 'roll' ? 'selected' : ''}" onclick="setLvlHpMethod('roll')">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <strong style="color:#fff;">Option B: Trefferwürfel 1W${hd} würfeln ${lvlUpDraft.rolledHP ? `→ [${lvlUpDraft.rolledHP}]` : ''}</strong>
+                        <button class="btn-ghost" style="padding:3px 8px; font-size:11px;" onclick="event.stopPropagation(); rerollLvlHitDie()">🎲 Würfeln</button>
+                    </div>
+                    <div style="font-size:11.5px; color:var(--muted);">Ergebnis + ${fmtMod(newConMod)} KON ${dwarfBonus ? '+ 1 Zwerg' : ''}</div>
+                </div>
+            `;
+            if (retroactiveConHP > 0) {
+                html += `<div style="font-size:11.5px; color:var(--green); margin-bottom:8px;">+ ${retroactiveConHP} TP rückwirkend durch höheren KON-Modifikator auf den bisherigen ${charState.level} Stufen!</div>`;
+            }
+
+            // 4. Falls ASI-Stufe -> Attributspunkte verteilen
+            if (isAsiLevel) {
+                html += `<div style="font-weight:800; color:var(--gold); margin:10px 0 6px 0;">⚡ Attributswerterhöhung (${asiUsed} / 2 Punkte verteilt):</div>`;
+                html += ATTRS.map(a => {
+                    const baseTotal = getTotalScore(a.key);
+                    const added = lvlUpDraft.asiAlloc[a.key] || 0;
+                    return `
+                        <div class="asi-row">
+                            <span><strong>${a.name}</strong> (${baseTotal} → <span style="color:var(--gold);">${baseTotal + added}</span>)</span>
+                            <div class="asi-btns">
+                                <button class="asi-btn" onclick="adjustAsiDraft('${a.key}', -1)">−</button>
+                                <span style="font-weight:900; min-width:18px; text-align:center;">+${added}</span>
+                                <button class="asi-btn" onclick="adjustAsiDraft('${a.key}', 1)">+</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            document.getElementById('lvlup-body').innerHTML = html;
+        }
+
+        function confirmLevelUp() {
+            const nextLvl = lvlUpDraft.targetLvl;
+            const cls = CLASSES[charState.cls];
+            const hd = cls.hitDie;
+
+            // ASI-Punkte übernehmen
+            const oldConMod = getMod('con');
+            ATTRS.forEach(a => {
+                charState.asiBonuses[a.key] = (charState.asiBonuses[a.key] || 0) + (lvlUpDraft.asiAlloc[a.key] || 0);
+            });
+            const newConMod = getMod('con');
+            const retroactiveConHP = (newConMod - oldConMod) * charState.level;
+
+            const avgDie = Math.floor(hd / 2) + 1;
+            const dwarfBonus = charState.race === 'dwarf' ? 1 : 0;
+            const dieGain = lvlUpDraft.hpMethod === 'avg' ? avgDie : (lvlUpDraft.rolledHP || avgDie);
+            const totalHpGain = Math.max(1, dieGain + newConMod + dwarfBonus) + retroactiveConHP;
+
+            charState.level = nextLvl;
+            const oldMax = parseInt(document.getElementById('hp-max').value, 10) || 10;
+            const oldCurr = parseInt(document.getElementById('hp-curr').value, 10) || oldMax;
+            document.getElementById('hp-max').value = oldMax + totalHpGain;
+            document.getElementById('hp-curr').value = oldCurr + totalHpGain;
+
+            closeLevelUpModal();
+            recalcAll();
+        }
+
+        function setLevelDirect(lvl) {
+            charState.level = Math.max(1, Math.min(20, lvl));
+            if (lvl === 1) {
+                charState.asiBonuses = { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 };
+                const hd = CLASSES[charState.cls].hitDie;
+                const startHP = Math.max(1, hd + getMod('con') + (charState.race === 'dwarf' ? 1 : 0));
+                document.getElementById('hp-max').value = startHP;
+                document.getElementById('hp-curr').value = startHP;
+            }
+            recalcAll();
+        }
+
+        // =========================================================
+        // 4. REGEL-INFO-MODAL (ⓘ) & HAUSREGEL-WARNUNG
         // =========================================================
         function openRuleModal({ title, badge, body, isWarn = false, actionLabel = null, onConfirm = null }) {
             const box = document.getElementById('rule-modal-box');
@@ -1361,18 +1721,11 @@
             }
             document.getElementById('rule-modal-backdrop').classList.add('show');
         }
-
-        function closeRuleModal() {
-            document.getElementById('rule-modal-backdrop').classList.remove('show');
-        }
+        function closeRuleModal() { document.getElementById('rule-modal-backdrop').classList.remove('show'); }
 
         function showSpeedInfo() {
             const race = RACES[charState.race];
-            openRuleModal({
-                title: `ℹ️ Bewegungsrate: ${race.speed}`,
-                badge: `Volk: ${race.name}`,
-                body: race.speedReason
-            });
+            openRuleModal({ title: `ℹ️ Bewegungsrate: ${race.speed}`, badge: `Volk: ${race.name}`, body: race.speedReason });
         }
 
         function showAttrInfo(attrKey) {
@@ -1380,14 +1733,18 @@
             const race = RACES[charState.race];
             const officialBonus = race.bonuses[attrKey] || 0;
             const currentBonus = getEffectiveRaceBonus(attrKey);
+            const asiBonus = (charState.asiBonuses && charState.asiBonuses[attrKey]) || 0;
             const isOverridden = charState.overrides.raceBonus && charState.overrides.raceBonus[attrKey] !== undefined;
 
             let reasonText = officialBonus > 0
                 ? (race.bonusReasons[attrKey] || `${race.name} gewährt +${officialBonus} auf ${attr.name}.`)
                 : `Dein Volk (${race.name}) gewährt von Natur aus keinen Bonus auf ${attr.name}.`;
 
+            if (asiBonus > 0) {
+                reasonText += `<br><br><strong style="color:#10b981;">⬆ Stufenaufstieg (ASI):</strong> +${asiBonus} durch erreichte Klassenstufen.`;
+            }
             if (isOverridden) {
-                reasonText += `<br><br><strong style="color:#f87171;">⚠️ Aktive Hausregel:</strong> Volksbonus wurde manuell auf <strong>${fmtMod(currentBonus)}</strong> geändert (Regelwert: ${fmtMod(officialBonus)}).`;
+                reasonText += `<br><br><strong style="color:#f87171;">⚠️ Aktive Hausregel:</strong> Volksbonus manuell auf <strong>${fmtMod(currentBonus)}</strong> gesetzt (Regelwert: ${fmtMod(officialBonus)}).`;
             }
 
             openRuleModal({
@@ -1411,10 +1768,8 @@
                 isWarn: true,
                 body: `Der Volksbonus auf <strong>${attr.name}</strong> ist durch dein Volk <strong>${race.name}</strong> fest vorgegeben (Standard: <strong>+${officialBonus}</strong>).<br><br>` +
                       `Wenn du diesen Wert für eine Hausregel änderst, weicht dein Charakter von den Standardregeln ab:<br><br>` +
-                      `<div style="display:flex; align-items:center; gap:8px; margin-top:6px;">` +
-                      `<span>Neuer Bonus:</span>` +
-                      `<input type="number" id="override-bonus-input" value="${currentBonus}" min="-5" max="10" style="width:64px; background:#08070c; border:1.5px solid #ef4444; border-radius:8px; color:#fff; padding:6px; font-weight:800; text-align:center;">` +
-                      `</div>`,
+                      `<div style="display:flex; align-items:center; gap:8px;"><span>Neuer Bonus:</span>` +
+                      `<input type="number" id="override-bonus-input" value="${currentBonus}" min="-5" max="10" style="width:64px; background:#08070c; border:1.5px solid #ef4444; border-radius:8px; color:#fff; padding:6px; font-weight:800; text-align:center;"></div>`,
                 actionLabel: 'Warnung ignorieren & speichern',
                 onConfirm: () => {
                     const val = parseInt(document.getElementById('override-bonus-input').value, 10) || 0;
@@ -1426,7 +1781,6 @@
             });
         }
 
-        // Ermittelt Herkunft und Sperrstatus einer Fertigkeit
         function getSkillRuleState(skillId) {
             const race = RACES[charState.race];
             const bg = BACKGROUNDS[charState.bg];
@@ -1435,31 +1789,18 @@
             const defaultLocked = raceHas || bgHas;
 
             const hasOverride = charState.overrides.skills && charState.overrides.skills[skillId] !== undefined;
-            const active = hasOverride
-                ? charState.overrides.skills[skillId]
-                : (defaultLocked || charState.manualSkills.includes(skillId));
+            const active = hasOverride ? charState.overrides.skills[skillId] : (defaultLocked || charState.manualSkills.includes(skillId));
 
-            let sourceLabel = '';
-            let explanation = '';
-            if (raceHas) {
-                sourceLabel = `${race.name} (Volk)`;
-                explanation = race.skillReasons[skillId];
-            } else if (bgHas) {
-                sourceLabel = `${bg.name} (Hintergrund)`;
-                explanation = bg.skillReason;
-            } else if (charState.manualSkills.includes(skillId)) {
-                sourceLabel = 'Klassenwahl';
-                explanation = `Frei gewählte Fertigkeitsübung deiner Klasse (${CLASSES[charState.cls].name}).`;
-            } else {
-                sourceLabel = 'Nicht geübt';
-                explanation = 'Du hast keine natürliche oder erlernte Übung in dieser Fertigkeit (es zählt nur dein Attributsmodifikator).';
-            }
+            let sourceLabel = 'Nicht geübt';
+            let explanation = 'Keine natürliche oder erlernte Übung (es zählt nur dein Attributsmodifikator).';
+            if (raceHas) { sourceLabel = `${race.name} (Volk)`; explanation = race.skillReasons[skillId]; }
+            else if (bgHas) { sourceLabel = `${bg.name} (Hintergrund)`; explanation = bg.skillReason; }
+            else if (charState.manualSkills.includes(skillId)) { sourceLabel = 'Klassenwahl'; explanation = `Frei gewählte Fertigkeitsübung deiner Klasse (${CLASSES[charState.cls].name}).`; }
 
             if (hasOverride) {
                 sourceLabel = 'Hausregel ⚠️';
                 explanation += '<br><br><strong style="color:#f87171;">⚠️ Überschrieben:</strong> Dieser feste Regelstatus wurde manuell geändert.';
             }
-
             return { active, defaultLocked, hasOverride, sourceLabel, explanation };
         }
 
@@ -1467,7 +1808,6 @@
             const skill = SKILLS.find(s => s.id === skillId);
             const attr = ATTRS.find(a => a.key === skill.attr);
             const st = getSkillRuleState(skillId);
-
             openRuleModal({
                 title: `ℹ️ ${skill.name} (${attr.short})`,
                 badge: st.sourceLabel,
@@ -1480,14 +1820,12 @@
         function toggleSkillProf(skillId) {
             const st = getSkillRuleState(skillId);
             const skill = SKILLS.find(s => s.id === skillId);
-
-            // Wenn durch Volk oder Hintergrund geschützt -> erst Warnung zeigen!
             if (st.defaultLocked) {
                 openRuleModal({
                     title: `⚠️ Regel-Warnung: ${skill.name}`,
                     badge: `Fest vergeben durch ${st.sourceLabel}`,
                     isWarn: true,
-                    body: `Die Übung in <strong>${skill.name}</strong> gehört fest zu deinem <strong>${st.sourceLabel}</strong> und sollte nach offiziellen D&amp;D-Regeln nicht verändert werden.<br><br>Möchtest du diesen Wert trotzdem als Hausregel umschalten?`,
+                    body: `Die Übung in <strong>${skill.name}</strong> gehört fest zu deinem <strong>${st.sourceLabel}</strong>.<br><br>Möchtest du diesen Wert trotzdem als Hausregel umschalten?`,
                     actionLabel: 'Trotzdem umschalten',
                     onConfirm: () => {
                         if (!charState.overrides.skills) charState.overrides.skills = {};
@@ -1499,31 +1837,27 @@
                 });
                 return;
             }
-
-            // Frei wählbare Fertigkeiten direkt umschalten
-            if (charState.manualSkills.includes(skillId)) {
-                charState.manualSkills = charState.manualSkills.filter(id => id !== skillId);
-            } else {
-                charState.manualSkills.push(skillId);
-            }
+            if (charState.manualSkills.includes(skillId)) charState.manualSkills = charState.manualSkills.filter(id => id !== skillId);
+            else charState.manualSkills.push(skillId);
             recalcAll();
         }
 
-        // Rettungswürfe: Herkunft & Schutz
         function getSaveRuleState(attrKey) {
             const cls = CLASSES[charState.cls];
-            const defaultProf = cls.saves.includes(attrKey);
+            // Mönch erhält auf Stufe 14 „Diamantseele“ (Übung in allen Rettungswürfen!)
+            const monkDiamondSoul = (charState.cls === 'monk' && charState.level >= 14);
+            const defaultProf = cls.saves.includes(attrKey) || monkDiamondSoul;
             const hasOverride = charState.overrides.saves && charState.overrides.saves[attrKey] !== undefined;
             const active = hasOverride ? charState.overrides.saves[attrKey] : defaultProf;
 
+            let explanation = cls.saves.includes(attrKey)
+                ? cls.saveReason
+                : (monkDiamondSoul ? 'Mönch Stufe 14 (Diamantseele): Gewährt Übung in allen Rettungswürfen.' : `Deine Klasse (${cls.name}) verleiht standardmäßig keine Übung auf diesen Rettungswurf.`);
+
             return {
-                active,
-                defaultProf,
-                hasOverride,
+                active, defaultProf, hasOverride,
                 sourceLabel: hasOverride ? 'Hausregel ⚠️' : (defaultProf ? `${cls.name} (Klasse)` : 'Standard'),
-                explanation: defaultProf
-                    ? cls.saveReason
-                    : `Deine Klasse (${cls.name}) verleiht standardmäßig keine Übung auf diesen Rettungswurf.`
+                explanation
             };
         }
 
@@ -1543,12 +1877,11 @@
             const attr = ATTRS.find(a => a.key === attrKey);
             const cls = CLASSES[charState.cls];
             const st = getSaveRuleState(attrKey);
-
             openRuleModal({
                 title: `⚠️ Regel-Warnung: Rettungswurf ${attr.name}`,
                 badge: `Klassenregel (${cls.name})`,
                 isWarn: true,
-                body: `Rettungswurf-Übungen sind durch deine Klasse <strong>${cls.name}</strong> fest vorgegeben.<br><br>Möchtest du diese Klassenregel wirklich manuell überschreiben?`,
+                body: `Rettungswurf-Übungen sind durch deine Klasse <strong>${cls.name}</strong> vorgegeben.<br><br>Möchtest du diese Klassenregel wirklich manuell überschreiben?`,
                 actionLabel: 'Trotzdem ändern',
                 onConfirm: () => {
                     if (!charState.overrides.saves) charState.overrides.saves = {};
@@ -1566,29 +1899,20 @@
         }
 
         // =========================================================
-        // 4. SVG-AVATAR GENERATOR
+        // 5. SVG-AVATAR GENERATOR
         // =========================================================
         function buildAvatarSVG() {
             const av = charState.avatar;
             let earsSVG = '';
-            if (av.ears === 'elf') {
-                earsSVG = `<polygon points="56,95 34,82 58,112" fill="${av.skin}" stroke="#000" stroke-width="2"/><polygon points="144,95 166,82 142,112" fill="${av.skin}" stroke="#000" stroke-width="2"/>`;
-            } else if (av.ears === 'tiefling') {
-                earsSVG = `<path d="M 66 66 Q 44 30 62 18 Q 74 36 80 58 Z" fill="#450a0a" stroke="#fbbf24" stroke-width="1.5"/><path d="M 134 66 Q 156 30 138 18 Q 126 36 120 58 Z" fill="#450a0a" stroke="#fbbf24" stroke-width="1.5"/>`;
-            } else if (av.ears === 'dragon') {
-                earsSVG = `<polygon points="62,65 42,35 76,55" fill="${av.skin}" stroke="#fbbf24" stroke-width="2"/><polygon points="138,65 158,35 124,55" fill="${av.skin}" stroke="#fbbf24" stroke-width="2"/>`;
-            } else {
-                earsSVG = `<circle cx="56" cy="102" r="9" fill="${av.skin}" stroke="#000" stroke-width="2"/><circle cx="144" cy="102" r="9" fill="${av.skin}" stroke="#000" stroke-width="2"/>`;
-            }
+            if (av.ears === 'elf') earsSVG = `<polygon points="56,95 34,82 58,112" fill="${av.skin}" stroke="#000" stroke-width="2"/><polygon points="144,95 166,82 142,112" fill="${av.skin}" stroke="#000" stroke-width="2"/>`;
+            else if (av.ears === 'tiefling') earsSVG = `<path d="M 66 66 Q 44 30 62 18 Q 74 36 80 58 Z" fill="#450a0a" stroke="#fbbf24" stroke-width="1.5"/><path d="M 134 66 Q 156 30 138 18 Q 126 36 120 58 Z" fill="#450a0a" stroke="#fbbf24" stroke-width="1.5"/>`;
+            else if (av.ears === 'dragon') earsSVG = `<polygon points="62,65 42,35 76,55" fill="${av.skin}" stroke="#fbbf24" stroke-width="2"/><polygon points="138,65 158,35 124,55" fill="${av.skin}" stroke="#fbbf24" stroke-width="2"/>`;
+            else earsSVG = `<circle cx="56" cy="102" r="9" fill="${av.skin}" stroke="#000" stroke-width="2"/><circle cx="144" cy="102" r="9" fill="${av.skin}" stroke="#000" stroke-width="2"/>`;
 
             let armorSVG = `<path d="M 35 198 C 40 152, 160 152, 165 198 Z" fill="${av.armorColor}" stroke="#0f172a" stroke-width="2.5"/>`;
-            if (av.armor === 'plate') {
-                armorSVG += `<path d="M 65 156 L 100 185 L 135 156" fill="none" stroke="#e2e8f0" stroke-width="3"/><circle cx="54" cy="168" r="14" fill="${av.armorColor}" stroke="#cbd5e1" stroke-width="2"/><circle cx="146" cy="168" r="14" fill="${av.armorColor}" stroke="#cbd5e1" stroke-width="2"/>`;
-            } else if (av.armor === 'robe') {
-                armorSVG += `<polygon points="75,154 100,196 125,154" fill="#1e1b4b" stroke="#fbbf24" stroke-width="2"/>`;
-            } else if (av.armor === 'leather') {
-                armorSVG += `<line x1="65" y1="154" x2="135" y2="196" stroke="#451a03" stroke-width="8"/>`;
-            }
+            if (av.armor === 'plate') armorSVG += `<path d="M 65 156 L 100 185 L 135 156" fill="none" stroke="#e2e8f0" stroke-width="3"/><circle cx="54" cy="168" r="14" fill="${av.armorColor}" stroke="#cbd5e1" stroke-width="2"/><circle cx="146" cy="168" r="14" fill="${av.armorColor}" stroke="#cbd5e1" stroke-width="2"/>`;
+            else if (av.armor === 'robe') armorSVG += `<polygon points="75,154 100,196 125,154" fill="#1e1b4b" stroke="#fbbf24" stroke-width="2"/>`;
+            else if (av.armor === 'leather') armorSVG += `<line x1="65" y1="154" x2="135" y2="196" stroke="#451a03" stroke-width="8"/>`;
 
             let backHairSVG = '';
             if (av.hair === 'long') backHairSVG = `<rect x="52" y="55" width="96" height="105" rx="35" fill="${av.hairColor}"/>`;
@@ -1660,7 +1984,7 @@
         }
 
         // =========================================================
-        // 5. MULTI-WÜRFEL & BONUSWÜRFEL
+        // 6. MULTI-WÜRFEL & BONUSWÜRFEL
         // =========================================================
         function renderBonusesAndPool() {
             document.getElementById('active-bonuses-list').innerHTML = charState.bonuses.map((b, idx) => {
@@ -1762,7 +2086,7 @@
         function closeW20Overlay() { document.getElementById('w20-backdrop').classList.remove('show'); }
 
         // =========================================================
-        // 6. HAUPTBERECHNUNG & UI-RENDERING
+        // 7. HAUPTBERECHNUNG & KOMPENDIUM-STUFENTABELLE
         // =========================================================
         function populateDropdowns() {
             document.getElementById('sel-race').innerHTML = Object.entries(RACES).map(([k, v]) => `<option value="${k}">${v.name}</option>`).join('');
@@ -1782,7 +2106,7 @@
                 renderAvatarUI();
             }
 
-            const lvl = parseInt(document.getElementById('char-level').value, 10) || 1;
+            const lvl = charState.level;
             const hd = CLASSES[charState.cls].hitDie;
             const conMod = getMod('con');
             const dwarfExtra = charState.race === 'dwarf' ? lvl : 0;
@@ -1802,15 +2126,15 @@
             const race = RACES[charState.race];
             const cls = CLASSES[charState.cls];
             const bg = BACKGROUNDS[charState.bg];
-            const prof = getProfBonus();
-            const lvl = parseInt(document.getElementById('char-level').value, 10) || 1;
+            const lvl = charState.level;
+            const prof = getProfBonus(lvl);
 
-            // Prüfen, ob aktive Hausregel-Abweichungen existieren
             const hasAnyOverride = Object.keys(charState.overrides.raceBonus || {}).length > 0 ||
                                    Object.keys(charState.overrides.skills || {}).length > 0 ||
                                    Object.keys(charState.overrides.saves || {}).length > 0;
             document.getElementById('btn-reset-overrides').style.display = hasAnyOverride ? 'inline-block' : 'none';
 
+            document.getElementById('disp-level').textContent = lvl;
             document.getElementById('hdr-race').textContent = race.name;
             document.getElementById('hdr-class').textContent = cls.name;
             document.getElementById('hdr-bg').textContent = bg.name;
@@ -1820,31 +2144,31 @@
             document.getElementById('val-speed').textContent = race.speed;
             document.getElementById('val-hitdie').textContent = `${lvl}W${cls.hitDie}`;
 
-            // 1. Attribute mit ⓘ in der Ecke
+            // 1. Attribute
             document.getElementById('attr-grid').innerHTML = ATTRS.map(a => {
                 const base = charState.baseScores[a.key];
                 const bonus = getEffectiveRaceBonus(a.key);
+                const asiB = (charState.asiBonuses && charState.asiBonuses[a.key]) || 0;
                 const isOverridden = charState.overrides.raceBonus && charState.overrides.raceBonus[a.key] !== undefined;
-                const total = base + bonus;
+                const total = base + bonus + asiB;
                 const mod = getMod(a.key);
 
-                let bonusBadge = '';
-                if (bonus !== 0) {
-                    bonusBadge = isOverridden ? `(${fmtMod(bonus)} Hausregel)` : `(${fmtMod(bonus)} ${race.name})`;
-                }
+                const parts = [];
+                if (bonus !== 0) parts.push(`${fmtMod(bonus)} ${isOverridden ? 'Hausregel' : race.name}`);
+                if (asiB > 0) parts.push(`+${asiB} ASI`);
 
                 return `
                     <div class="attr-tile" onclick="rollD20WithBonuses('${a.name}-Probe', ${mod}, '${a.short}-Modifikator')">
-                        <button class="info-btn corner-info" title="Regel-Herkunft anzeigen" onclick="event.stopPropagation(); showAttrInfo('${a.key}')">i</button>
+                        <button class="info-btn corner-info" title="Regel-Herkunft" onclick="event.stopPropagation(); showAttrInfo('${a.key}')">i</button>
                         <div class="name">${a.name}</div>
                         <div class="mod">${fmtMod(mod)}</div>
-                        <div class="breakdown ${isOverridden ? 'overridden' : ''}">Gesamt: ${total} ${bonusBadge}</div>
+                        <div class="breakdown ${isOverridden ? 'overridden' : ''}">Gesamt: ${total} ${parts.length ? `(${parts.join(', ')})` : ''}</div>
                         <input type="number" min="1" max="20" value="${base}" onclick="event.stopPropagation()" onchange="onBaseScoreChange('${a.key}', this.value)">
                     </div>
                 `;
             }).join('');
 
-            // 2. Rettungswürfe mit Schloss & ⓘ
+            // 2. Rettungswürfe
             document.getElementById('saves-list').innerHTML = ATTRS.map(a => {
                 const st = getSaveRuleState(a.key);
                 const val = getMod(a.key) + (st.active ? prof : 0);
@@ -1863,14 +2187,13 @@
                 `;
             }).join('');
 
-            // 3. Fertigkeiten mit Schloss & ⓘ
+            // 3. Fertigkeiten
             document.getElementById('skill-pick-hint').textContent = `${cls.name}: ${cls.skillChoices} freie Fertigkeiten`;
             document.getElementById('skills-list').innerHTML = SKILLS.map(s => {
                 const st = getSkillRuleState(s.id);
                 const total = getMod(s.attr) + (st.active ? prof : 0);
                 const attrShort = ATTRS.find(a => a.key === s.attr).short;
                 const reason = st.active ? `${attrShort}-Mod (${fmtMod(getMod(s.attr))}) + Übung (+${prof})` : `${attrShort}-Modifikator`;
-
                 const dotClass = `prof-dot ${st.active ? 'active' : ''} ${st.hasOverride ? 'override' : (st.defaultLocked ? 'locked' : '')}`;
                 const icon = st.hasOverride ? '!' : (st.defaultLocked ? '🔒' : '');
 
@@ -1885,7 +2208,7 @@
                 `;
             }).join('');
 
-            // 4. Kompendium-Details
+            // 4. Volk & Hintergrund Details
             const bonusText = Object.entries(race.bonuses).map(([k, v]) => `${ATTRS.find(a => a.key === k).short} +${v}`).join(', ');
             document.getElementById('race-details').innerHTML = `
                 <div class="lore-box">
@@ -1900,11 +2223,33 @@
                 ${race.traits.map(t => `<div class="trait-item"><strong>${t.title}</strong><p>${t.text}</p></div>`).join('')}
             `;
 
-            const activeClassFeatures = cls.features.filter(f => f.lvl <= lvl);
-            const futureClassFeatures = cls.features.filter(f => f.lvl > lvl);
+            // 5. Klassen-Kompendium inkl. kompletter Stufen-Tabelle (1-20)
+            const activeUnlockedFeatures = [];
+            let progRowsHTML = '';
+            for (let sLvl = 1; sLvl <= 20; sLvl++) {
+                const entries = cls.progression[sLvl] || [];
+                const sProf = getProfBonus(sLvl);
+                const stateClass = sLvl === lvl ? 'current' : (sLvl < lvl ? 'unlocked' : 'locked');
+                const label = entries.length > 0
+                    ? entries.map(e => `<strong>${e.title}:</strong> ${e.text}`).join('<br>')
+                    : `<span style="color:var(--muted);">+1W${cls.hitDie} Trefferwürfel &amp; weitere Zauber-/Klassenressourcen</span>`;
+
+                if (sLvl <= lvl) {
+                    entries.forEach(e => activeUnlockedFeatures.push({ lvl: sLvl, ...e }));
+                }
+
+                progRowsHTML += `
+                    <div class="lvl-prog-row ${stateClass}">
+                        <span class="lvl-num-tag">St. ${sLvl}</span>
+                        <span class="lvl-prof-tag">+${sProf}</span>
+                        <div>${label}</div>
+                    </div>
+                `;
+            }
+
             document.getElementById('class-details').innerHTML = `
                 <div class="lore-box">
-                    <h3>${cls.name} (Stufe ${lvl})</h3>
+                    <h3>${cls.name} (Aktuell Stufe ${lvl})</h3>
                     <p>${cls.desc}</p>
                     <div class="stat-tags">
                         <span class="stat-tag">Trefferwürfel: 1W${cls.hitDie}</span>
@@ -1912,8 +2257,12 @@
                         <span class="stat-tag">Übungen: ${cls.armorWeapons}</span>
                     </div>
                 </div>
-                ${activeClassFeatures.map(f => `<div class="trait-item"><strong>Stufe ${f.lvl}: ${f.title}</strong><p>${f.text}</p></div>`).join('')}
-                ${futureClassFeatures.map(f => `<div class="trait-item" style="opacity:0.55;"><strong>🔒 Ab Stufe ${f.lvl}: ${f.title}</strong><p>${f.text}</p></div>`).join('')}
+                <div style="font-size:11px; font-weight:800; color:var(--gold); text-transform:uppercase; margin:8px 0 6px 0;">
+                    Stufen-Übersicht (Stufe • Übung • Änderungen)
+                </div>
+                <div style="background:#0b0912; border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:4px;">
+                    ${progRowsHTML}
+                </div>
             `;
 
             const bgSkillNames = bg.skills.map(id => SKILLS.find(s => s.id === id).name).join(' & ');
@@ -1929,9 +2278,10 @@
                 <div class="trait-item"><strong>Hintergrund-Merkmal</strong><p>${bg.feature}</p></div>
             `;
 
+            // 6. Kurzübersicht freigeschalteter Merkmale auf Tab 1
             document.getElementById('sheet-features-list').innerHTML = [
                 ...race.traits.map(t => `<div class="trait-item"><strong>[${race.name}] ${t.title}</strong><p>${t.text}</p></div>`),
-                ...activeClassFeatures.map(f => `<div class="trait-item"><strong>[${cls.name} St.${f.lvl}] ${f.title}</strong><p>${f.text}</p></div>`),
+                ...activeUnlockedFeatures.map(f => `<div class="trait-item"><strong>[${cls.name} St.${f.lvl}] ${f.title}</strong><p>${f.text}</p></div>`),
                 `<div class="trait-item"><strong>[${bg.name}] Hintergrund</strong><p>${bg.feature}</p></div>`
             ].join('');
 
@@ -1951,12 +2301,11 @@
         }
 
         // =========================================================
-        // 7. SPEICHERN & LADEN
+        // 8. SPEICHERN & LADEN
         // =========================================================
         function saveAll() {
             const payload = {
                 name: document.getElementById('char-name').value,
-                level: document.getElementById('char-level').value,
                 ac: document.getElementById('char-ac').value,
                 hpCurr: document.getElementById('hp-curr').value,
                 hpMax: document.getElementById('hp-max').value,
@@ -1968,17 +2317,16 @@
                 story: document.getElementById('char-story').value,
                 charState
             };
-            localStorage.setItem('dnd5e_phb_sheet_v3', JSON.stringify(payload));
+            localStorage.setItem('dnd5e_phb_sheet_v4', JSON.stringify(payload));
         }
 
         function loadAll() {
             populateDropdowns();
-            const raw = localStorage.getItem('dnd5e_phb_sheet_v3');
+            const raw = localStorage.getItem('dnd5e_phb_sheet_v4');
             if (raw) {
                 try {
                     const data = JSON.parse(raw);
                     document.getElementById('char-name').value = data.name || 'Thorin Eichenschild';
-                    document.getElementById('char-level').value = data.level || 1;
                     document.getElementById('char-ac').value = data.ac || 16;
                     document.getElementById('hp-curr').value = data.hpCurr || 12;
                     document.getElementById('hp-max').value = data.hpMax || 12;
@@ -1992,6 +2340,7 @@
                         charState = { ...charState, ...data.charState };
                         charState.avatar = { ...charState.avatar, ...(data.charState.avatar || {}) };
                         charState.overrides = { raceBonus: {}, skills: {}, saves: {}, ...(data.charState.overrides || {}) };
+                        charState.asiBonuses = { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0, ...(data.charState.asiBonuses || {}) };
                     }
                 } catch (e) {}
             }
