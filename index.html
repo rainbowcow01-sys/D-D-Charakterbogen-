@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>D&amp;D 5e – Kompendium, Avatar &amp; Multi-Würfel</title>
+    <title>D&amp;D 5e – Kompendium, Avatar &amp; Regel-Info</title>
 
     <!-- PWA / Vollbild-App -->
     <meta name="application-name" content="D&D 5e">
@@ -113,7 +113,7 @@
         }
         .level-box span { display: block; font-size: 9px; text-transform: uppercase; color: var(--muted); }
 
-        /* Vorteil / Nachteil & Aktive Bonuswürfel-Banner */
+        /* Vorteil / Nachteil */
         .adv-bar {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -190,6 +190,31 @@
             color: var(--gold);
         }
 
+        /* Info-Button (i) in der Ecke */
+        .info-btn {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 1px solid rgba(56, 189, 248, 0.55);
+            background: rgba(56, 189, 248, 0.14);
+            color: #7dd3fc;
+            font-family: Georgia, serif;
+            font-style: italic;
+            font-weight: 900;
+            font-size: 12px;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .info-btn:active {
+            background: var(--blue);
+            color: #08070c;
+            transform: scale(0.92);
+        }
+
         /* Kampfwerte & HP */
         .combat-row {
             display: grid;
@@ -204,6 +229,7 @@
             padding: 7px 4px;
             text-align: center;
             cursor: pointer;
+            position: relative;
         }
         .c-box .big { font-size: 18px; font-weight: 900; color: #fff; }
         .c-box .lbl { font-size: 9px; color: var(--muted); text-transform: uppercase; margin-top: 2px; }
@@ -251,7 +277,7 @@
             cursor: pointer;
         }
 
-        /* Attribute */
+        /* Attribute mit Info-Icon in der Ecke */
         .attr-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -261,18 +287,30 @@
             background: var(--card-2);
             border: 1.5px solid var(--border);
             border-radius: 14px;
-            padding: 9px 6px;
+            padding: 10px 6px 8px 6px;
             text-align: center;
             cursor: pointer;
+            position: relative;
         }
         .attr-tile:active { border-color: var(--gold); }
-        .attr-tile .name { font-size: 10px; font-weight: 800; color: var(--muted); }
+        .attr-tile .corner-info {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+        }
+        .attr-tile .name { font-size: 10px; font-weight: 800; color: var(--muted); padding-right: 12px; }
         .attr-tile .mod { font-size: 25px; font-weight: 900; color: #fff; margin: 2px 0; }
-        .attr-tile .breakdown { font-size: 10.5px; color: var(--gold); font-weight: 700; }
+        .attr-tile .breakdown {
+            font-size: 10px;
+            color: var(--gold);
+            font-weight: 700;
+            min-height: 14px;
+        }
+        .attr-tile .breakdown.overridden { color: #f87171; }
         .attr-tile input {
-            width: 34px;
-            background: rgba(0,0,0,0.35);
-            border: 1px solid rgba(255,255,255,0.12);
+            width: 36px;
+            background: rgba(0,0,0,0.38);
+            border: 1px solid rgba(255,255,255,0.14);
             border-radius: 6px;
             color: #fff;
             font-size: 12px;
@@ -282,10 +320,10 @@
             padding: 2px;
         }
 
-        /* Fertigkeiten */
+        /* Fertigkeiten & Rettungswürfe mit Schloss & Info-Button */
         .skill-row {
             display: grid;
-            grid-template-columns: 24px 38px 1fr auto;
+            grid-template-columns: 28px 38px 1fr auto 24px;
             align-items: center;
             gap: 6px;
             padding: 7px 4px;
@@ -295,15 +333,24 @@
         }
         .skill-row:active { background: rgba(251, 191, 36, 0.08); }
         .prof-dot {
-            width: 14px;
-            height: 14px;
+            width: 16px;
+            height: 16px;
             border-radius: 50%;
             border: 1.5px solid var(--gold);
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            color: #08070c;
+            font-weight: 900;
         }
-        .prof-dot.active { background: var(--gold); box-shadow: 0 0 8px rgba(251, 191, 36, 0.6); }
+        .prof-dot.active { background: var(--gold); box-shadow: 0 0 8px rgba(251, 191, 36, 0.5); }
+        .prof-dot.locked { border-color: #38bdf8; }
+        .prof-dot.locked.active { background: #38bdf8; box-shadow: 0 0 8px rgba(56, 189, 248, 0.5); }
+        .prof-dot.override { border-color: #ef4444; }
+        .prof-dot.override.active { background: #ef4444; color: #fff; }
         .skill-val { font-family: monospace; font-weight: 800; font-size: 14px; color: #fff; }
-        .skill-src { font-size: 10px; color: var(--muted); }
+        .skill-src { font-size: 10px; color: var(--muted); text-align: right; }
 
         /* MULTI-WÜRFEL-STUDIO */
         .dice-grid {
@@ -322,11 +369,7 @@
             cursor: pointer;
             position: relative;
         }
-        .die-btn:active { transform: scale(0.96); border-color: var(--gold); }
-        .die-btn.has-count {
-            border-color: var(--gold);
-            background: rgba(251, 191, 36, 0.14);
-        }
+        .die-btn.has-count { border-color: var(--gold); background: rgba(251, 191, 36, 0.14); }
         .die-btn .d-name { font-size: 16px; font-weight: 900; color: var(--gold); }
         .die-btn .d-sub { font-size: 10px; color: var(--muted); margin-top: 2px; }
         .die-count-badge {
@@ -354,10 +397,7 @@
             margin-bottom: 8px;
             cursor: pointer;
         }
-        .bonus-chip.active {
-            border-color: var(--green);
-            background: rgba(16, 185, 129, 0.12);
-        }
+        .bonus-chip.active { border-color: var(--green); background: rgba(16, 185, 129, 0.12); }
         .bonus-chip .b-main { font-size: 13px; font-weight: 800; color: #fff; }
         .bonus-chip .b-reason { font-size: 11px; color: var(--muted); }
         .bonus-toggle-pill {
@@ -368,12 +408,9 @@
             background: rgba(255,255,255,0.08);
             color: var(--muted);
         }
-        .bonus-chip.active .bonus-toggle-pill {
-            background: var(--green);
-            color: #04130d;
-        }
+        .bonus-chip.active .bonus-toggle-pill { background: var(--green); color: #04130d; }
 
-        /* CHARAKTEREDITOR (AVATAR BAUKASTEN) */
+        /* CHARAKTEREDITOR */
         .avatar-stage {
             background: radial-gradient(circle at 50% 35%, #261938 0%, #0b0912 80%);
             border: 1.5px solid var(--gold);
@@ -384,17 +421,8 @@
             align-items: center;
             margin-bottom: 12px;
         }
-        .avatar-stage svg {
-            width: 190px;
-            height: 190px;
-            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.7));
-        }
-        .swatch-row {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-top: 6px;
-        }
+        .avatar-stage svg { width: 185px; height: 185px; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.7)); }
+        .swatch-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
         .swatch {
             width: 28px;
             height: 28px;
@@ -402,11 +430,7 @@
             border: 2px solid rgba(255,255,255,0.2);
             cursor: pointer;
         }
-        .swatch.active {
-            border-color: #fff;
-            transform: scale(1.14);
-            box-shadow: 0 0 10px rgba(251, 191, 36, 0.8);
-        }
+        .swatch.active { border-color: #fff; transform: scale(1.14); box-shadow: 0 0 10px rgba(251, 191, 36, 0.8); }
 
         /* Formular- & Auswahlfelder */
         .select-field {
@@ -490,6 +514,64 @@
         .trait-item strong { color: var(--gold); font-size: 13px; display: block; margin-bottom: 2px; }
         .trait-item p { font-size: 12.5px; color: #cbd5e1; line-height: 1.5; }
 
+        /* MODALS: REGEL-INFO (i) & HAUSREGEL-WARNUNG */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 120;
+            background: rgba(4, 3, 7, 0.84);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+        .modal-backdrop.show { opacity: 1; pointer-events: auto; }
+        .modal-box {
+            width: 100%;
+            max-width: 360px;
+            background: #14111e;
+            border: 1.5px solid var(--blue);
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.85);
+        }
+        .modal-box.warn { border-color: var(--red); }
+        .modal-head {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 15px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .modal-body {
+            font-size: 13px;
+            line-height: 1.55;
+            color: #cbd5e1;
+            margin-bottom: 14px;
+        }
+        .modal-pill {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.15);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: #bae6fd;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+        .modal-actions {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+        }
+
         /* LEUCHTENDES MULTI-WÜRFEL-OVERLAY */
         #w20-backdrop {
             position: fixed;
@@ -519,66 +601,15 @@
             transition: transform 0.24s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
         #w20-backdrop.show .w20-card { transform: scale(1); }
-        .w20-card.crit20 {
-            border-color: #fde047;
-            box-shadow: 0 0 55px rgba(250, 204, 21, 0.85), 0 0 95px rgba(239, 68, 68, 0.65);
-        }
-        .w20-card.crit1 {
-            border-color: #ef4444;
-            box-shadow: 0 0 50px rgba(239, 68, 68, 0.85);
-        }
-        .w20-top-row {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            margin-bottom: 10px;
-        }
-        .w20-mini-avatar {
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            border: 1.5px solid var(--gold);
-            overflow: hidden;
-            background: #0c0a12;
-        }
-        .w20-label {
-            font-size: 14px;
-            font-weight: 800;
-            color: #fef3c7;
-        }
-        .w20-poly-wrap {
-            position: relative;
-            width: 132px;
-            height: 132px;
-            margin: 0 auto 8px auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .w20-poly-wrap svg {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            filter: drop-shadow(0 0 14px rgba(239, 68, 68, 0.7));
-        }
-        .w20-number {
-            position: relative;
-            z-index: 2;
-            font-size: 44px;
-            font-weight: 900;
-            color: #ffffff;
-            text-shadow: 0 3px 14px rgba(0,0,0,0.9);
-        }
-        .w20-crit-banner {
-            font-size: 14px;
-            font-weight: 900;
-            letter-spacing: 1.2px;
-            color: var(--gold);
-            min-height: 18px;
-            margin-bottom: 8px;
-        }
+        .w20-card.crit20 { border-color: #fde047; box-shadow: 0 0 55px rgba(250, 204, 21, 0.85), 0 0 95px rgba(239, 68, 68, 0.65); }
+        .w20-card.crit1 { border-color: #ef4444; box-shadow: 0 0 50px rgba(239, 68, 68, 0.85); }
+        .w20-top-row { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 10px; }
+        .w20-mini-avatar { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--gold); overflow: hidden; background: #0c0a12; }
+        .w20-label { font-size: 14px; font-weight: 800; color: #fef3c7; }
+        .w20-poly-wrap { position: relative; width: 132px; height: 132px; margin: 0 auto 8px auto; display: flex; align-items: center; justify-content: center; }
+        .w20-poly-wrap svg { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 0 14px rgba(239, 68, 68, 0.7)); }
+        .w20-number { position: relative; z-index: 2; font-size: 44px; font-weight: 900; color: #ffffff; text-shadow: 0 3px 14px rgba(0,0,0,0.9); }
+        .w20-crit-banner { font-size: 14px; font-weight: 900; letter-spacing: 1.2px; color: var(--gold); min-height: 18px; margin-bottom: 8px; }
         .breakdown-list {
             text-align: left;
             background: rgba(0, 0, 0, 0.5);
@@ -587,13 +618,7 @@
             padding: 9px 11px;
             font-size: 12px;
         }
-        .bd-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 3px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.06);
-        }
+        .bd-row { display: flex; justify-content: space-between; align-items: center; padding: 3px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
         .bd-row:last-child { border-bottom: none; }
         .bd-reason { color: #cbd5e1; }
         .bd-reason small { color: var(--gold); display: block; font-size: 10px; }
@@ -630,9 +655,9 @@
         <!-- TABS -->
         <div class="tabs">
             <button class="tab-btn active" onclick="switchTab('sheet', this)">🛡️ Werte &amp; Proben</button>
+            <button class="tab-btn" onclick="switchTab('skills', this)">🎯 Fertigkeiten &amp; Saves</button>
             <button class="tab-btn" onclick="switchTab('dice', this)">🎲 Würfel &amp; Boni</button>
             <button class="tab-btn" id="tab-avatar-btn" onclick="switchTab('avatar', this)">🎨 Charaktereditor</button>
-            <button class="tab-btn" onclick="switchTab('skills', this)">🎯 Fertigkeiten</button>
             <button class="tab-btn" onclick="switchTab('builder', this)">📖 Spielerhandbuch</button>
             <button class="tab-btn" onclick="switchTab('persona', this)">📜 Geschichte</button>
         </div>
@@ -650,6 +675,7 @@
                         <div class="lbl">Rüstung (RK)</div>
                     </div>
                     <div class="c-box">
+                        <button class="info-btn" style="position:absolute; top:4px; right:4px; width:16px; height:16px; font-size:10px;" onclick="event.stopPropagation(); showSpeedInfo()">i</button>
                         <div class="big" id="val-speed">7,5m</div>
                         <div class="lbl">Bewegung</div>
                     </div>
@@ -680,7 +706,7 @@
             <div class="card">
                 <div class="sec-head">
                     <span class="sec-title">Attribute (Grundwert + Volk)</span>
-                    <span style="font-size:11px; color:var(--muted);">Antippen = Probe</span>
+                    <span style="font-size:11px; color:var(--muted);">ⓘ = Regel-Herkunft</span>
                 </div>
                 <div class="attr-grid" id="attr-grid"></div>
             </div>
@@ -694,9 +720,27 @@
             </div>
         </section>
 
-        <!-- TAB 2: MULTI-WÜRFEL-STUDIO & ZUSATZWÜRFEL MIT BEGRÜNDUNG -->
+        <!-- TAB 2: RETTUNGSWÜRFE & FERTIGKEITEN -->
+        <section id="sec-skills" class="module">
+            <div class="card">
+                <div class="sec-head">
+                    <span class="sec-title">Rettungswürfe</span>
+                    <span style="font-size:10.5px; color:var(--blue);">🔒 Klasse • ⓘ Regel-Info</span>
+                </div>
+                <div id="saves-list"></div>
+            </div>
+
+            <div class="card">
+                <div class="sec-head">
+                    <span class="sec-title">Fertigkeiten</span>
+                    <span style="font-size:10.5px; color:var(--gold);" id="skill-pick-hint"></span>
+                </div>
+                <div id="skills-list"></div>
+            </div>
+        </section>
+
+        <!-- TAB 3: MULTI-WÜRFEL-STUDIO & ZUSATZWÜRFEL MIT BEGRÜNDUNG -->
         <section id="sec-dice" class="module">
-            <!-- Zuschaltbare Bonuswürfel (wirken auch bei Proben!) -->
             <div class="card">
                 <div class="sec-head">
                     <span class="sec-title">✨ Aktive Zusatzwürfel &amp; Boni</span>
@@ -704,7 +748,6 @@
                 </div>
                 <div id="active-bonuses-list"></div>
 
-                <!-- Eigenen Bonuswürfel hinzufügen -->
                 <div style="display:grid; grid-template-columns: 76px 1fr auto; gap:6px; margin-top:8px;">
                     <div class="select-field" style="margin-bottom:0; padding:6px 8px;">
                         <label>Würfel</label>
@@ -726,7 +769,6 @@
                 </div>
             </div>
 
-            <!-- Freier Würfel-Pool (W4 bis W100) -->
             <div class="card">
                 <div class="sec-head">
                     <span class="sec-title">🎲 Freier Würfelpool (W4 – W100)</span>
@@ -749,7 +791,7 @@
             </div>
         </section>
 
-        <!-- TAB 3: VISUELLER CHARAKTEREDITOR (AVATAR BAUKASTEN) -->
+        <!-- TAB 4: VISUELLER CHARAKTEREDITOR -->
         <section id="sec-avatar" class="module">
             <div class="card">
                 <div class="sec-head">
@@ -809,48 +851,20 @@
                     </div>
                 </div>
 
-                <!-- Farb-Paletten -->
-                <div class="select-field">
-                    <label>Haut- / Schuppenfarbe</label>
-                    <div class="swatch-row" id="swatches-skin"></div>
-                </div>
-                <div class="select-field">
-                    <label>Haar- &amp; Bartfarbe</label>
-                    <div class="swatch-row" id="swatches-hair"></div>
-                </div>
-                <div class="select-field">
-                    <label>Augenfarbe</label>
-                    <div class="swatch-row" id="swatches-eyes"></div>
-                </div>
-                <div class="select-field">
-                    <label>Rüstungs- / Robenfarbe</label>
-                    <div class="swatch-row" id="swatches-armor"></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- TAB 4: RETTUNGSWÜRFE & FERTIGKEITEN -->
-        <section id="sec-skills" class="module">
-            <div class="card">
-                <div class="sec-head">
-                    <span class="sec-title">Rettungswürfe (inkl. Klassenübung)</span>
-                </div>
-                <div id="saves-list"></div>
-            </div>
-
-            <div class="card">
-                <div class="sec-head">
-                    <span class="sec-title">Fertigkeiten (Tippen = Probe)</span>
-                    <span style="font-size:11px; color:var(--gold);" id="skill-pick-hint"></span>
-                </div>
-                <div id="skills-list"></div>
+                <div class="select-field"><label>Haut- / Schuppenfarbe</label><div class="swatch-row" id="swatches-skin"></div></div>
+                <div class="select-field"><label>Haar- &amp; Bartfarbe</label><div class="swatch-row" id="swatches-hair"></div></div>
+                <div class="select-field"><label>Augenfarbe</label><div class="swatch-row" id="swatches-eyes"></div></div>
+                <div class="select-field"><label>Rüstungs- / Robenfarbe</label><div class="swatch-row" id="swatches-armor"></div></div>
             </div>
         </section>
 
         <!-- TAB 5: SPIELERHANDBUCH (VOLK, KLASSE, HINTERGRUND) -->
         <section id="sec-builder" class="module">
             <div class="card">
-                <div class="sec-head"><span class="sec-title">1. Volk (Rasse) wählen</span></div>
+                <div class="sec-head">
+                    <span class="sec-title">1. Volk (Rasse) wählen</span>
+                    <button class="btn-ghost" id="btn-reset-overrides" onclick="resetAllRuleOverrides()" style="padding:3px 8px; font-size:10.5px; display:none;">↺ Hausregeln zurücksetzen</button>
+                </div>
                 <div class="select-field">
                     <label>Volk aus dem Spielerhandbuch</label>
                     <select id="sel-race" onchange="onBuildChange(true)"></select>
@@ -877,46 +891,35 @@
             </div>
         </section>
 
-        <!-- TAB 6: PERSÖNLICHKEIT & GESINNUNG -->
+        <!-- TAB 6: PERSÖNLICHKEIT -->
         <section id="sec-persona" class="module">
             <div class="card">
                 <div class="sec-head"><span class="sec-title">Charakterbeschreibung &amp; Wesen</span></div>
                 <div class="select-field">
                     <label>Gesinnung</label>
                     <select id="char-align" onchange="saveAll()">
-                        <option>Rechtschaffen Gut</option>
-                        <option>Neutral Gut</option>
-                        <option>Chaotisch Gut</option>
-                        <option>Rechtschaffen Neutral</option>
-                        <option selected>Absolut Neutral</option>
-                        <option>Chaotisch Neutral</option>
-                        <option>Rechtschaffen Böse</option>
-                        <option>Neutral Böse</option>
-                        <option>Chaotisch Böse</option>
+                        <option>Rechtschaffen Gut</option><option>Neutral Gut</option><option>Chaotisch Gut</option>
+                        <option>Rechtschaffen Neutral</option><option selected>Absolut Neutral</option><option>Chaotisch Neutral</option>
+                        <option>Rechtschaffen Böse</option><option>Neutral Böse</option><option>Chaotisch Böse</option>
                     </select>
                 </div>
-                <div class="select-field">
-                    <label>Persönlichkeitsmerkmale</label>
-                    <textarea id="char-traits" rows="2" onchange="saveAll()"></textarea>
-                </div>
-                <div class="select-field">
-                    <label>Ideale</label>
-                    <textarea id="char-ideals" rows="2" onchange="saveAll()"></textarea>
-                </div>
-                <div class="select-field">
-                    <label>Bindungen</label>
-                    <textarea id="char-bonds" rows="2" onchange="saveAll()"></textarea>
-                </div>
-                <div class="select-field">
-                    <label>Makel &amp; Schwächen</label>
-                    <textarea id="char-flaws" rows="2" onchange="saveAll()"></textarea>
-                </div>
-                <div class="select-field">
-                    <label>Hintergrundgeschichte</label>
-                    <textarea id="char-story" rows="5" placeholder="Wie wurde dein Charakter zum Abenteurer?" onchange="saveAll()"></textarea>
-                </div>
+                <div class="select-field"><label>Persönlichkeitsmerkmale</label><textarea id="char-traits" rows="2" onchange="saveAll()"></textarea></div>
+                <div class="select-field"><label>Ideale</label><textarea id="char-ideals" rows="2" onchange="saveAll()"></textarea></div>
+                <div class="select-field"><label>Bindungen</label><textarea id="char-bonds" rows="2" onchange="saveAll()"></textarea></div>
+                <div class="select-field"><label>Makel &amp; Schwächen</label><textarea id="char-flaws" rows="2" onchange="saveAll()"></textarea></div>
+                <div class="select-field"><label>Hintergrundgeschichte</label><textarea id="char-story" rows="5" placeholder="Wie wurde dein Charakter zum Abenteurer?" onchange="saveAll()"></textarea></div>
             </div>
         </section>
+    </div>
+
+    <!-- REGEL-INFO & HAUSREGEL-WARNUNG MODAL -->
+    <div class="modal-backdrop" id="rule-modal-backdrop" onclick="closeRuleModal()">
+        <div class="modal-box" id="rule-modal-box" onclick="event.stopPropagation()">
+            <div class="modal-head" id="rule-modal-title">ℹ️ Regel-Herkunft</div>
+            <div id="rule-modal-pill-wrap"></div>
+            <div class="modal-body" id="rule-modal-body"></div>
+            <div class="modal-actions" id="rule-modal-actions"></div>
+        </div>
     </div>
 
     <!-- LEUCHTENDES MULTI-WÜRFEL- & BONUS-OVERLAY -->
@@ -941,41 +944,46 @@
 
     <script>
         // =========================================================
-        // 1. SPIELERHANDBUCH-DATENBANK (D&D 5e SRD)
+        // 1. SPIELERHANDBUCH-DATENBANK (INKL. KNAPPER REGEL-ERKLÄRUNGEN)
         // =========================================================
         const ATTRS = [
-            { key: 'str', name: 'Stärke', short: 'STÄ' },
-            { key: 'dex', name: 'Geschicklichkeit', short: 'GES' },
-            { key: 'con', name: 'Konstitution', short: 'KON' },
-            { key: 'int', name: 'Intelligenz', short: 'INT' },
-            { key: 'wis', name: 'Weisheit', short: 'WEI' },
-            { key: 'cha', name: 'Charisma', short: 'CHA' }
+            { key: 'str', name: 'Stärke', short: 'STÄ', desc: 'Körperkraft, Nahkampfwucht und Tragekapazität.' },
+            { key: 'dex', name: 'Geschicklichkeit', short: 'GES', desc: 'Reflexe, Balance, Heimlichkeit und Fernkampf.' },
+            { key: 'con', name: 'Konstitution', short: 'KON', desc: 'Ausdauer, Lebenskraft und Widerstandsfähigkeit (erhöht Trefferpunkte).' },
+            { key: 'int', name: 'Intelligenz', short: 'INT', desc: 'Logik, Gedächtnis und arkane Gelehrsamkeit.' },
+            { key: 'wis', name: 'Weisheit', short: 'WEI', desc: 'Wahrnehmung, Intuition und Einklang mit Natur oder Göttern.' },
+            { key: 'cha', name: 'Charisma', short: 'CHA', desc: 'Ausstrahlung, Überzeugungskraft und Willensstärke.' }
         ];
 
         const SKILLS = [
-            { id: 'acrobatics', name: 'Akrobatik', attr: 'dex' },
-            { id: 'arcana', name: 'Arkane Kunde', attr: 'int' },
-            { id: 'athletics', name: 'Athletik', attr: 'str' },
-            { id: 'performance', name: 'Auftreten', attr: 'cha' },
-            { id: 'intimidation', name: 'Einschüchtern', attr: 'cha' },
-            { id: 'sleight', name: 'Fingerfertigkeit', attr: 'dex' },
-            { id: 'history', name: 'Geschichte', attr: 'int' },
-            { id: 'medicine', name: 'Heilkunde', attr: 'wis' },
-            { id: 'stealth', name: 'Heimlichkeit', attr: 'dex' },
-            { id: 'animal', name: 'Mit Tieren umgehen', attr: 'wis' },
-            { id: 'insight', name: 'Motiv erkennen', attr: 'wis' },
-            { id: 'investigation', name: 'Nachforschen', attr: 'int' },
-            { id: 'nature', name: 'Naturkunde', attr: 'int' },
-            { id: 'religion', name: 'Religion', attr: 'int' },
-            { id: 'deception', name: 'Täuschung', attr: 'cha' },
-            { id: 'survival', name: 'Überleben', attr: 'wis' },
-            { id: 'persuasion', name: 'Überzeugen', attr: 'cha' },
-            { id: 'perception', name: 'Wahrnehmung', attr: 'wis' }
+            { id: 'acrobatics', name: 'Akrobatik', attr: 'dex', desc: 'Balance halten, Stürze abfangen und Kunststücke.' },
+            { id: 'arcana', name: 'Arkane Kunde', attr: 'int', desc: 'Wissen über Zauber, magische Symbole und Ebenen.' },
+            { id: 'athletics', name: 'Athletik', attr: 'str', desc: 'Klettern, Springen, Schwimmen und Ringen.' },
+            { id: 'performance', name: 'Auftreten', attr: 'cha', desc: 'Musizieren, Schauspielen und Unterhalten.' },
+            { id: 'intimidation', name: 'Einschüchtern', attr: 'cha', desc: 'Einflussnahme durch Drohungen oder Auftreten.' },
+            { id: 'sleight', name: 'Fingerfertigkeit', attr: 'dex', desc: 'Taschendiebstahl und unbemerkte Handgriffe.' },
+            { id: 'history', name: 'Geschichte', attr: 'int', desc: 'Wissen über vergangene Kriege, Königreiche und Legenden.' },
+            { id: 'medicine', name: 'Heilkunde', attr: 'wis', desc: 'Sterbende Gefährten stabilisieren und Krankheiten erkennen.' },
+            { id: 'stealth', name: 'Heimlichkeit', attr: 'dex', desc: 'Lautlos schleichen und im Schatten verbergen.' },
+            { id: 'animal', name: 'Mit Tieren umgehen', attr: 'wis', desc: 'Tiere beruhigen, lenken oder Absichten einschätzen.' },
+            { id: 'insight', name: 'Motiv erkennen', attr: 'wis', desc: 'Lügen durchschauen und wahre Absichten spüren.' },
+            { id: 'investigation', name: 'Nachforschen', attr: 'int', desc: 'Hinweise kombinieren und versteckte Mechanismen finden.' },
+            { id: 'nature', name: 'Naturkunde', attr: 'int', desc: 'Wissen über Pflanzen, Tiere, Wetter und Gelände.' },
+            { id: 'religion', name: 'Religion', attr: 'int', desc: 'Wissen über Gottheiten, Riten und Kulte.' },
+            { id: 'deception', name: 'Täuschung', attr: 'cha', desc: 'Glaubwürdig lügen und Verkleidungen aufrechterhalten.' },
+            { id: 'survival', name: 'Überleben', attr: 'wis', desc: 'Spuren lesen, jagen und in der Wildnis navigieren.' },
+            { id: 'persuasion', name: 'Überzeugen', attr: 'cha', desc: 'Diplomatisch verhandeln und Vertrauen gewinnen.' },
+            { id: 'perception', name: 'Wahrnehmung', attr: 'wis', desc: 'Versteckte Gegner, Geräusche oder Fallen bemerken.' }
         ];
 
         const RACES = {
             dwarf: {
-                name: 'Zwerg', speed: '7,5m', size: 'Mittelgroß', bonuses: { con: 2, wis: 1 },
+                name: 'Zwerg', speed: '7,5m', speedReason: 'Kurze, kräftige Statur (7,5 m pro Runde), wird aber durch schwere Rüstung nicht verlangsamt.',
+                size: 'Mittelgroß', bonuses: { con: 2, wis: 1 },
+                bonusReasons: {
+                    con: 'Zwergische Konstitution (+2): Zwerge sind von Natur aus außergewöhnlich zäh und widerstandsfähig.',
+                    wis: 'Hügelzwerg-Intuition (+1): Geschärfte Sinne und tiefe Lebenserfahrung.'
+                },
                 languages: 'Gemeinsprache, Zwergisch',
                 desc: 'Kühne und zähe Krieger, Schmiede und Bewahrer uralter Bergfestungen.',
                 traits: [
@@ -985,15 +993,30 @@
                 ]
             },
             human: {
-                name: 'Mensch', speed: '9m', size: 'Mittelgroß', bonuses: { str: 1, dex: 1, con: 1, int: 1, wis: 1, cha: 1 },
+                name: 'Mensch', speed: '9m', speedReason: 'Standard-Bewegungsrate für mittelgroße Humanoide (9 m / 30 Fuß).',
+                size: 'Mittelgroß', bonuses: { str: 1, dex: 1, con: 1, int: 1, wis: 1, cha: 1 },
+                bonusReasons: {
+                    str: 'Menschliche Vielseitigkeit (+1): Anpassungsfähige Physis.',
+                    dex: 'Menschliche Vielseitigkeit (+1): Hohe Lernfähigkeit und Gewandtheit.',
+                    con: 'Menschliche Vielseitigkeit (+1): Ausdauernde Konstitution.',
+                    int: 'Menschliche Vielseitigkeit (+1): Breiter Wissensdrang.',
+                    wis: 'Menschliche Vielseitigkeit (+1): Praktischer Menschenverstand.',
+                    cha: 'Menschliche Vielseitigkeit (+1): Ausgeprägte soziale Anpassung.'
+                },
                 languages: 'Gemeinsprache + 1 Wahlsprache',
                 desc: 'Anpassungsfähig, ehrgeizig und vielfältig.',
-                traits: [
-                    { title: 'Vielseitigkeit', text: 'Jeder deiner sechs Attributswerte erhöht sich um +1.' }
-                ]
+                traits: [{ title: 'Vielseitigkeit', text: 'Jeder deiner sechs Attributswerte erhöht sich um +1.' }]
             },
             elf: {
-                name: 'Elf', speed: '9m', size: 'Mittelgroß', bonuses: { dex: 2, int: 1 },
+                name: 'Elf', speed: '9m', speedReason: 'Leichtfüßige Beweglichkeit (9 m / 30 Fuß).',
+                size: 'Mittelgroß', bonuses: { dex: 2, int: 1 },
+                bonusReasons: {
+                    dex: 'Elfische Anmut (+2): Natürliche Gewandtheit und schnelle Reflexe.',
+                    int: 'Hochelfisches Erbe (+1): Jahrhundertelange Studien und arkane Affinität.'
+                },
+                skillReasons: {
+                    perception: 'Volksmerkmal „Geschärfte Sinne“: Elfen besitzen von Natur aus außergewöhnlich scharfe Sinne.'
+                },
                 languages: 'Gemeinsprache, Elfisch',
                 desc: 'Anmutige, langlebige Wesen voller Magie mit geschärften Sinnen.',
                 traits: [
@@ -1003,7 +1026,12 @@
                 ]
             },
             halfling: {
-                name: 'Halbling', speed: '7,5m', size: 'Klein', bonuses: { dex: 2, cha: 1 },
+                name: 'Halbling', speed: '7,5m', speedReason: 'Kleine Körpergröße (7,5 m pro Runde), kann sich aber durch größere Gegner hindurchbewegen.',
+                size: 'Klein', bonuses: { dex: 2, cha: 1 },
+                bonusReasons: {
+                    dex: 'Halblings-Behändigkeit (+2): Flink, leise und schwer zu treffen.',
+                    cha: 'Leichtfuß-Charme (+1): Freundliches und gewinnendes Auftreten.'
+                },
                 languages: 'Gemeinsprache, Halblingisch',
                 desc: 'Kleinwüchsige, fröhliche und erstaunlich mutige Reisende.',
                 traits: [
@@ -1012,7 +1040,12 @@
                 ]
             },
             dragonborn: {
-                name: 'Drachenblütiger', speed: '9m', size: 'Mittelgroß', bonuses: { str: 2, cha: 1 },
+                name: 'Drachenblütiger', speed: '9m', speedReason: 'Kräftige Schrittlänge (9 m / 30 Fuß).',
+                size: 'Mittelgroß', bonuses: { str: 2, cha: 1 },
+                bonusReasons: {
+                    str: 'Drakonische Muskelkraft (+2): Kräftiger Körperbau durch Drachenblut.',
+                    cha: 'Drakonische Präsenz (+1): Gebietende, stolze Ausstrahlung.'
+                },
                 languages: 'Gemeinsprache, Drakonisch',
                 desc: 'Stolze Krieger mit drakonischer Abstammung und elementarem Odem.',
                 traits: [
@@ -1021,7 +1054,12 @@
                 ]
             },
             gnome: {
-                name: 'Gnom', speed: '7,5m', size: 'Klein', bonuses: { int: 2, dex: 1 },
+                name: 'Gnom', speed: '7,5m', speedReason: 'Kleine Statur (7,5 m / 25 Fuß).',
+                size: 'Klein', bonuses: { int: 2, dex: 1 },
+                bonusReasons: {
+                    int: 'Gnomischer Scharfsinn (+2): Ausgeprägter Erfindergeist und Neugier.',
+                    dex: 'Flinke Finger (+1): Geschicklichkeit für feine Mechanik und Illusionen.'
+                },
                 languages: 'Gemeinsprache, Gnomisch',
                 desc: 'Lebhafte Erfinder, Illusionisten und Tüftler.',
                 traits: [
@@ -1030,7 +1068,13 @@
                 ]
             },
             halfelf: {
-                name: 'Halb-Elf', speed: '9m', size: 'Mittelgroß', bonuses: { cha: 2, dex: 1, con: 1 },
+                name: 'Halb-Elf', speed: '9m', speedReason: 'Standard-Bewegungsrate (9 m / 30 Fuß).',
+                size: 'Mittelgroß', bonuses: { cha: 2, dex: 1, con: 1 },
+                bonusReasons: {
+                    cha: 'Halbelfisches Charisma (+2): Natürliche Diplomatie zwischen den Völkern.',
+                    dex: 'Vielseitiges Erbe (+1): Elfische Gewandtheit.',
+                    con: 'Vielseitiges Erbe (+1): Menschliche Zähigkeit.'
+                },
                 languages: 'Gemeinsprache, Elfisch + 1 Wahlsprache',
                 desc: 'Wanderer zwischen zwei Welten, die menschliche Tatkraft mit elfischer Anmut verbinden.',
                 traits: [
@@ -1039,7 +1083,15 @@
                 ]
             },
             halforc: {
-                name: 'Halb-Ork', speed: '9m', size: 'Mittelgroß', bonuses: { str: 2, con: 1 },
+                name: 'Halb-Ork', speed: '9m', speedReason: 'Kraftvolle, weite Schritte (9 m / 30 Fuß).',
+                size: 'Mittelgroß', bonuses: { str: 2, con: 1 },
+                bonusReasons: {
+                    str: 'Orkische Rohkraft (+2): Überragende physische Stärke.',
+                    con: 'Orkische Zähigkeit (+1): Hohe Schmerztoleranz und Ausdauer.'
+                },
+                skillReasons: {
+                    intimidation: 'Volksmerkmal „Bedrohlich“: Halb-Orks sind durch ihre Erscheinung automatisch in Einschüchtern geübt.'
+                },
                 languages: 'Gemeinsprache, Orkisch',
                 desc: 'Kräftige und unaufhaltsame Kämpfer, deren Kampfgeist tödlichen Treffern trotzt.',
                 traits: [
@@ -1048,7 +1100,12 @@
                 ]
             },
             tiefling: {
-                name: 'Tiefling', speed: '9m', size: 'Mittelgroß', bonuses: { cha: 2, int: 1 },
+                name: 'Tiefling', speed: '9m', speedReason: 'Standard-Bewegungsrate (9 m / 30 Fuß).',
+                size: 'Mittelgroß', bonuses: { cha: 2, int: 1 },
+                bonusReasons: {
+                    cha: 'Infernalische Aura (+2): Starke, magnetische Willens- und Ausstrahlungskraft.',
+                    int: 'Okkultes Erbe (+1): Schnelle Auffassungsgabe für dunkle Geheimnisse.'
+                },
                 languages: 'Gemeinsprache, Infernalisch',
                 desc: 'Wesen mit infernalischem Blutserbe, Hörnern und dunkler Magie.',
                 traits: [
@@ -1061,6 +1118,7 @@
         const CLASSES = {
             fighter: {
                 name: 'Kämpfer', hitDie: 10, saves: ['str', 'con'], skillChoices: 2,
+                saveReason: 'Klassen-Training (Kämpfer): Geschult darin, physischen Schlägen und Erschöpfung standzuhalten.',
                 armorWeapons: 'Alle Rüstungen, Schilde, einfache Waffen & Kriegswaffen',
                 desc: 'Meister der Kriegskunst, geschult im Umgang mit jeder Waffe und Rüstung.',
                 features: [
@@ -1071,6 +1129,7 @@
             },
             barbarian: {
                 name: 'Barbar', hitDie: 12, saves: ['str', 'con'], skillChoices: 2,
+                saveReason: 'Klassen-Instinkt (Barbar): Abgehärtet durch raue Wildnis und Kampfrausch.',
                 armorWeapons: 'Leichte & mittelschwere Rüstungen, Schilde, alle Waffen',
                 desc: 'Wilder Krieger, der im Kampf in einen urtümlichen Kampfrausch verfällt.',
                 features: [
@@ -1080,6 +1139,7 @@
             },
             rogue: {
                 name: 'Schurke', hitDie: 8, saves: ['dex', 'int'], skillChoices: 4,
+                saveReason: 'Klassen-Schulung (Schurke): Blitzschnelle Reflexe für Fallen und scharfer Verstand.',
                 armorWeapons: 'Leichte Rüstungen, einfache Waffen, Rapier, Kurzschwert, Kurzbogen',
                 desc: 'Spezialist für Heimlichkeit, Schlösserknacken und präzise Hinterhalte.',
                 features: [
@@ -1089,6 +1149,7 @@
             },
             wizard: {
                 name: 'Magier', hitDie: 6, saves: ['int', 'wis'], skillChoices: 2,
+                saveReason: 'Klassen-Disziplin (Magier): Geistige Abwehr gegen Illusionen und Gedankenkontrolle.',
                 armorWeapons: 'Dolche, Kampfstäbe, leichte Armbrüste',
                 desc: 'Gelehrter der arkanen Künste mit einem umfassenden Zauberbuch.',
                 features: [
@@ -1097,6 +1158,7 @@
             },
             cleric: {
                 name: 'Kleriker', hitDie: 8, saves: ['wis', 'cha'], skillChoices: 2,
+                saveReason: 'Klassen-Hingabe (Kleriker): Unerschütterlicher Glaube schützt vor Verzauberung und Flüchen.',
                 armorWeapons: 'Leichte & mittelschwere Rüstungen, Schilde, einfache Waffen',
                 desc: 'Göttlicher Streiter, der Wunden heilt und die Macht seiner Gottheit kanalisiert.',
                 features: [
@@ -1105,6 +1167,7 @@
             },
             paladin: {
                 name: 'Paladin', hitDie: 10, saves: ['wis', 'cha'], skillChoices: 2,
+                saveReason: 'Klassen-Eid (Paladin): Geistige Standhaftigkeit gegen Furcht und finstere Magie.',
                 armorWeapons: 'Alle Rüstungen, Schilde, alle Waffen',
                 desc: 'Heiliger Ritter, der das Böse mit göttlichem Niederstrecken zerschmettert.',
                 features: [
@@ -1114,6 +1177,7 @@
             },
             ranger: {
                 name: 'Waldläufer', hitDie: 10, saves: ['str', 'dex'], skillChoices: 3,
+                saveReason: 'Klassen-Ausbildung (Waldläufer): Körperliche Gewandtheit und Kraft in unwegsamem Gelände.',
                 armorWeapons: 'Leichte & mittelschwere Rüstungen, Schilde, alle Waffen',
                 desc: 'Jäger und Fährtenleser der Wildnis.',
                 features: [
@@ -1122,6 +1186,7 @@
             },
             bard: {
                 name: 'Barde', hitDie: 8, saves: ['dex', 'cha'], skillChoices: 3,
+                saveReason: 'Klassen-Talent (Barde): Akrobatische Bühnengewandtheit und starkes Selbstbewusstsein.',
                 armorWeapons: 'Leichte Rüstungen, einfache Waffen, Rapier, Langschwert',
                 desc: 'Inspirierender Künstler und Magier.',
                 features: [
@@ -1130,6 +1195,7 @@
             },
             druid: {
                 name: 'Druide', hitDie: 8, saves: ['int', 'wis'], skillChoices: 2,
+                saveReason: 'Klassen-Einklang (Druide): Tiefes Naturverständnis und geistige Klarheit.',
                 armorWeapons: 'Leichte & mittelschwere Rüstungen (kein Metall), Schilde',
                 desc: 'Hüter der Naturgewalten und Gestaltwandler.',
                 features: [
@@ -1138,6 +1204,7 @@
             },
             monk: {
                 name: 'Mönch', hitDie: 8, saves: ['str', 'dex'], skillChoices: 2,
+                saveReason: 'Klassen-Disziplin (Mönch): Perfekte Körperbeherrschung und Reaktionsschnelligkeit.',
                 armorWeapons: 'Einfache Waffen, Kurzschwerter',
                 desc: 'Meister der Kampfkünste und der inneren Ki-Energie.',
                 features: [
@@ -1146,6 +1213,7 @@
             },
             sorcerer: {
                 name: 'Zauberer', hitDie: 6, saves: ['con', 'cha'], skillChoices: 2,
+                saveReason: 'Klassen-Blutlinie (Zauberer): Innere Magie stärkt Lebenskraft und Willensstärke.',
                 armorWeapons: 'Dolche, Kampfstäbe, leichte Armbrüste',
                 desc: 'Geborener Magiewirker mit angeborener Magie im Blut.',
                 features: [
@@ -1154,6 +1222,7 @@
             },
             warlock: {
                 name: 'Hexenmeister', hitDie: 8, saves: ['wis', 'cha'], skillChoices: 2,
+                saveReason: 'Klassen-Pakt (Hexenmeister): Durch den Bund mit einem Patron gegen geistige Manipulation gefeit.',
                 armorWeapons: 'Leichte Rüstungen, einfache Waffen',
                 desc: 'Paktmagier im Bund mit einer übernatürlichen Wesenheit.',
                 features: [
@@ -1163,17 +1232,52 @@
         };
 
         const BACKGROUNDS = {
-            soldier: { name: 'Soldat', skills: ['athletics', 'intimidation'], tools: 'Spielset, Landfahrzeuge', feature: 'Militärischer Rang: Zugang zu Militärlagern und Anerkennung unter Soldaten.', desc: 'Erfahrener Veteran aus Armee oder Stadtwache.' },
-            acolyte: { name: 'Akolyth', skills: ['insight', 'religion'], tools: '2 Wahlsprachen', feature: 'Zuflucht der Gläubigen: Kostenlose Heilung und Unterkunft in Tempeln deines Glaubens.', desc: 'Diener eines Tempels und Kenner heiliger Riten.' },
-            criminal: { name: 'Krimineller', skills: ['deception', 'stealth'], tools: 'Diebeswerkzeug, Spielset', feature: 'Krimineller Kontakt: Verlässlicher Verbindungsmann in der Unterwelt.', desc: 'Vertraut mit den Schatten und Gesetzen der Diebesgilden.' },
-            sage: { name: 'Gelehrter', skills: ['arcana', 'history'], tools: '2 Wahlsprachen', feature: 'Forscher: Du weißt stets, in welcher Bibliothek verborgenes Wissen liegt.', desc: 'Belestener Forscher alter Folianten.' },
-            folkhero: { name: 'Volksheld', skills: ['animal', 'survival'], tools: 'Handwerkszeug, Landfahrzeuge', feature: 'Gastfreundschaft des Volkes: Einfache Bürger verstecken und versorgen dich.', desc: 'Beschützer der einfachen Leute.' },
-            entertainer: { name: 'Unterhaltungskünstler', skills: ['acrobatics', 'performance'], tools: 'Verkleidung, Musikinstrument', feature: 'Auf Wunsch des Publikums: Kostenlose Unterkunft in Tavernen bei Auftritten.', desc: 'Reisender Künstler und Geschichtenerzähler.' },
-            hermit: { name: 'Einsiedler', skills: ['medicine', 'religion'], tools: 'Kräuterkundeausrüstung, 1 Sprache', feature: 'Entdeckung: Eine einzigartige kosmische Wahrheit aus deiner Zeit in Stille.', desc: 'Sucher nach Erkenntnis fernab der Zivilisation.' }
+            soldier: {
+                name: 'Soldat', skills: ['athletics', 'intimidation'],
+                skillReason: 'Hintergrund „Soldat“: Übung durch militärischen Drill und Befehlsgewalt.',
+                tools: 'Spielset, Landfahrzeuge', feature: 'Militärischer Rang: Zugang zu Militärlagern und Anerkennung unter Soldaten.',
+                desc: 'Erfahrener Veteran aus Armee oder Stadtwache.'
+            },
+            acolyte: {
+                name: 'Akolyth', skills: ['insight', 'religion'],
+                skillReason: 'Hintergrund „Akolyth“: Übung durch Tempeldienst, Seelsorge und Studium heiliger Schriften.',
+                tools: '2 Wahlsprachen', feature: 'Zuflucht der Gläubigen: Kostenlose Heilung und Unterkunft in Tempeln deines Glaubens.',
+                desc: 'Diener eines Tempels und Kenner heiliger Riten.'
+            },
+            criminal: {
+                name: 'Krimineller', skills: ['deception', 'stealth'],
+                skillReason: 'Hintergrund „Krimineller“: Übung durch unbemerktes Vorgehen und Täuschungsmanöver in der Unterwelt.',
+                tools: 'Diebeswerkzeug, Spielset', feature: 'Krimineller Kontakt: Verlässlicher Verbindungsmann in der Unterwelt.',
+                desc: 'Vertraut mit den Schatten und Gesetzen der Diebesgilden.'
+            },
+            sage: {
+                name: 'Gelehrter', skills: ['arcana', 'history'],
+                skillReason: 'Hintergrund „Gelehrter“: Übung durch jahrelange Forschung in Bibliotheken und Archiven.',
+                tools: '2 Wahlsprachen', feature: 'Forscher: Du weißt stets, in welcher Bibliothek verborgenes Wissen liegt.',
+                desc: 'Belesener Forscher alter Folianten.'
+            },
+            folkhero: {
+                name: 'Volksheld', skills: ['animal', 'survival'],
+                skillReason: 'Hintergrund „Volksheld“: Übung durch ländliches Leben und Erfahrung in der Wildnis.',
+                tools: 'Handwerkszeug, Landfahrzeuge', feature: 'Gastfreundschaft des Volkes: Einfache Bürger verstecken und versorgen dich.',
+                desc: 'Beschützer der einfachen Leute.'
+            },
+            entertainer: {
+                name: 'Unterhaltungskünstler', skills: ['acrobatics', 'performance'],
+                skillReason: 'Hintergrund „Unterhaltungskünstler“: Übung durch Bühnenauftritte und akrobatische Einlagen.',
+                tools: 'Verkleidung, Musikinstrument', feature: 'Auf Wunsch des Publikums: Kostenlose Unterkunft in Tavernen bei Auftritten.',
+                desc: 'Reisender Künstler und Geschichtenerzähler.'
+            },
+            hermit: {
+                name: 'Einsiedler', skills: ['medicine', 'religion'],
+                skillReason: 'Hintergrund „Einsiedler“: Übung durch Selbstversorgung in der Abgeschiedenheit und spirituelle Einkehr.',
+                tools: 'Kräuterkundeausrüstung, 1 Sprache', feature: 'Entdeckung: Eine einzigartige kosmische Wahrheit aus deiner Zeit in Stille.',
+                desc: 'Sucher nach Erkenntnis fernab der Zivilisation.'
+            }
         };
 
         // =========================================================
-        // 2. ZUSTAND, AVATAR-EDITOR & BONUSWÜRFEL
+        // 2. ZUSTAND & HAUSREGEL-ÜBERSCHREIBUNGEN (OVERRIDES)
         // =========================================================
         const SKIN_COLORS = ['#f5cba7', '#e0ac69', '#8d5524', '#c68642', '#b91c1c', '#4d7c0f', '#64748b', '#93c5fd'];
         const HAIR_COLORS = ['#1c1917', '#78350f', '#b45309', '#facc15', '#dc2626', '#e2e8f0', '#7e22ce'];
@@ -1186,17 +1290,16 @@
             bg: 'soldier',
             baseScores: { str: 14, dex: 12, con: 14, int: 10, wis: 12, cha: 8 },
             manualSkills: ['athletics', 'perception'],
+            // Gespeicherte Hausregel-Abweichungen (nur wenn Nutzer Warnung bestätigt!)
+            overrides: {
+                raceBonus: {}, // z. B. { con: 1 }
+                skills: {},    // z. B. { athletics: false }
+                saves: {}      // z. B. { str: false }
+            },
             rollMode: 'normal',
             avatar: {
-                ears: 'human',
-                hair: 'braids',
-                beard: 'dwarf',
-                detail: 'none',
-                armor: 'plate',
-                skin: '#f5cba7',
-                hairColor: '#b45309',
-                eyeColor: '#38bdf8',
-                armorColor: '#64748b'
+                ears: 'human', hair: 'braids', beard: 'dwarf', detail: 'none', armor: 'plate',
+                skin: '#f5cba7', hairColor: '#b45309', eyeColor: '#38bdf8', armorColor: '#64748b'
             },
             bonuses: [
                 { id: 'bless', active: false, count: 1, sides: 4, flat: 0, reason: 'Zauber: Segnen (+1W4)' },
@@ -1208,7 +1311,15 @@
         };
 
         const getProfBonus = () => Math.floor(((parseInt(document.getElementById('char-level').value, 10) || 1) - 1) / 4) + 2;
-        const getTotalScore = attr => (parseInt(charState.baseScores[attr], 10) || 10) + ((RACES[charState.race].bonuses[attr]) || 0);
+
+        function getEffectiveRaceBonus(attr) {
+            if (charState.overrides.raceBonus && charState.overrides.raceBonus[attr] !== undefined) {
+                return charState.overrides.raceBonus[attr];
+            }
+            return (RACES[charState.race].bonuses[attr]) || 0;
+        }
+
+        const getTotalScore = attr => (parseInt(charState.baseScores[attr], 10) || 10) + getEffectiveRaceBonus(attr);
         const getMod = attr => Math.floor((getTotalScore(attr) - 10) / 2);
         const fmtMod = m => m >= 0 ? `+${m}` : `${m}`;
 
@@ -1226,109 +1337,280 @@
         }
 
         // =========================================================
-        // 3. SVG-AVATAR GENERATOR (CHARAKTEREDITOR)
+        // 3. REGEL-INFO-MODAL (ⓘ) & HAUSREGEL-WARNUNG
+        // =========================================================
+        function openRuleModal({ title, badge, body, isWarn = false, actionLabel = null, onConfirm = null }) {
+            const box = document.getElementById('rule-modal-box');
+            box.classList.toggle('warn', isWarn);
+            document.getElementById('rule-modal-title').textContent = title;
+            document.getElementById('rule-modal-pill-wrap').innerHTML = badge ? `<span class="modal-pill">${badge}</span>` : '';
+            document.getElementById('rule-modal-body').innerHTML = body;
+
+            const actionsEl = document.getElementById('rule-modal-actions');
+            if (onConfirm) {
+                actionsEl.innerHTML = `
+                    <button class="btn-ghost" onclick="closeRuleModal()">Abbrechen</button>
+                    <button class="btn-gold" id="modal-confirm-btn">${actionLabel || 'Trotzdem ändern'}</button>
+                `;
+                document.getElementById('modal-confirm-btn').onclick = () => {
+                    closeRuleModal();
+                    onConfirm();
+                };
+            } else {
+                actionsEl.innerHTML = `<button class="btn-ghost" onclick="closeRuleModal()">Verstanden</button>`;
+            }
+            document.getElementById('rule-modal-backdrop').classList.add('show');
+        }
+
+        function closeRuleModal() {
+            document.getElementById('rule-modal-backdrop').classList.remove('show');
+        }
+
+        function showSpeedInfo() {
+            const race = RACES[charState.race];
+            openRuleModal({
+                title: `ℹ️ Bewegungsrate: ${race.speed}`,
+                badge: `Volk: ${race.name}`,
+                body: race.speedReason
+            });
+        }
+
+        function showAttrInfo(attrKey) {
+            const attr = ATTRS.find(a => a.key === attrKey);
+            const race = RACES[charState.race];
+            const officialBonus = race.bonuses[attrKey] || 0;
+            const currentBonus = getEffectiveRaceBonus(attrKey);
+            const isOverridden = charState.overrides.raceBonus && charState.overrides.raceBonus[attrKey] !== undefined;
+
+            let reasonText = officialBonus > 0
+                ? (race.bonusReasons[attrKey] || `${race.name} gewährt +${officialBonus} auf ${attr.name}.`)
+                : `Dein Volk (${race.name}) gewährt von Natur aus keinen Bonus auf ${attr.name}.`;
+
+            if (isOverridden) {
+                reasonText += `<br><br><strong style="color:#f87171;">⚠️ Aktive Hausregel:</strong> Volksbonus wurde manuell auf <strong>${fmtMod(currentBonus)}</strong> geändert (Regelwert: ${fmtMod(officialBonus)}).`;
+            }
+
+            openRuleModal({
+                title: `ℹ️ ${attr.name} (${attr.short})`,
+                badge: officialBonus > 0 ? `${race.name}: +${officialBonus}` : `Grundattribut`,
+                body: `${attr.desc}<br><br><strong>Regel-Herkunft:</strong><br>${reasonText}`,
+                actionLabel: 'Volksbonus überschreiben',
+                onConfirm: () => promptOverrideRaceBonus(attrKey)
+            });
+        }
+
+        function promptOverrideRaceBonus(attrKey) {
+            const attr = ATTRS.find(a => a.key === attrKey);
+            const race = RACES[charState.race];
+            const officialBonus = race.bonuses[attrKey] || 0;
+            const currentBonus = getEffectiveRaceBonus(attrKey);
+
+            openRuleModal({
+                title: `⚠️ Regel-Warnung: ${attr.name}`,
+                badge: `Geschützter Volkswert (${race.name})`,
+                isWarn: true,
+                body: `Der Volksbonus auf <strong>${attr.name}</strong> ist durch dein Volk <strong>${race.name}</strong> fest vorgegeben (Standard: <strong>+${officialBonus}</strong>).<br><br>` +
+                      `Wenn du diesen Wert für eine Hausregel änderst, weicht dein Charakter von den Standardregeln ab:<br><br>` +
+                      `<div style="display:flex; align-items:center; gap:8px; margin-top:6px;">` +
+                      `<span>Neuer Bonus:</span>` +
+                      `<input type="number" id="override-bonus-input" value="${currentBonus}" min="-5" max="10" style="width:64px; background:#08070c; border:1.5px solid #ef4444; border-radius:8px; color:#fff; padding:6px; font-weight:800; text-align:center;">` +
+                      `</div>`,
+                actionLabel: 'Warnung ignorieren & speichern',
+                onConfirm: () => {
+                    const val = parseInt(document.getElementById('override-bonus-input').value, 10) || 0;
+                    if (!charState.overrides.raceBonus) charState.overrides.raceBonus = {};
+                    if (val === officialBonus) delete charState.overrides.raceBonus[attrKey];
+                    else charState.overrides.raceBonus[attrKey] = val;
+                    recalcAll();
+                }
+            });
+        }
+
+        // Ermittelt Herkunft und Sperrstatus einer Fertigkeit
+        function getSkillRuleState(skillId) {
+            const race = RACES[charState.race];
+            const bg = BACKGROUNDS[charState.bg];
+            const raceHas = (race.skillReasons && race.skillReasons[skillId]) ? true : false;
+            const bgHas = (bg.skills || []).includes(skillId);
+            const defaultLocked = raceHas || bgHas;
+
+            const hasOverride = charState.overrides.skills && charState.overrides.skills[skillId] !== undefined;
+            const active = hasOverride
+                ? charState.overrides.skills[skillId]
+                : (defaultLocked || charState.manualSkills.includes(skillId));
+
+            let sourceLabel = '';
+            let explanation = '';
+            if (raceHas) {
+                sourceLabel = `${race.name} (Volk)`;
+                explanation = race.skillReasons[skillId];
+            } else if (bgHas) {
+                sourceLabel = `${bg.name} (Hintergrund)`;
+                explanation = bg.skillReason;
+            } else if (charState.manualSkills.includes(skillId)) {
+                sourceLabel = 'Klassenwahl';
+                explanation = `Frei gewählte Fertigkeitsübung deiner Klasse (${CLASSES[charState.cls].name}).`;
+            } else {
+                sourceLabel = 'Nicht geübt';
+                explanation = 'Du hast keine natürliche oder erlernte Übung in dieser Fertigkeit (es zählt nur dein Attributsmodifikator).';
+            }
+
+            if (hasOverride) {
+                sourceLabel = 'Hausregel ⚠️';
+                explanation += '<br><br><strong style="color:#f87171;">⚠️ Überschrieben:</strong> Dieser feste Regelstatus wurde manuell geändert.';
+            }
+
+            return { active, defaultLocked, hasOverride, sourceLabel, explanation };
+        }
+
+        function showSkillInfo(skillId) {
+            const skill = SKILLS.find(s => s.id === skillId);
+            const attr = ATTRS.find(a => a.key === skill.attr);
+            const st = getSkillRuleState(skillId);
+
+            openRuleModal({
+                title: `ℹ️ ${skill.name} (${attr.short})`,
+                badge: st.sourceLabel,
+                body: `${skill.desc}<br><br><strong>Warum hast du diesen Bonus?</strong><br>${st.explanation}`,
+                actionLabel: st.defaultLocked ? 'Regelschutz überschreiben' : null,
+                onConfirm: st.defaultLocked ? () => toggleSkillProf(skillId) : null
+            });
+        }
+
+        function toggleSkillProf(skillId) {
+            const st = getSkillRuleState(skillId);
+            const skill = SKILLS.find(s => s.id === skillId);
+
+            // Wenn durch Volk oder Hintergrund geschützt -> erst Warnung zeigen!
+            if (st.defaultLocked) {
+                openRuleModal({
+                    title: `⚠️ Regel-Warnung: ${skill.name}`,
+                    badge: `Fest vergeben durch ${st.sourceLabel}`,
+                    isWarn: true,
+                    body: `Die Übung in <strong>${skill.name}</strong> gehört fest zu deinem <strong>${st.sourceLabel}</strong> und sollte nach offiziellen D&amp;D-Regeln nicht verändert werden.<br><br>Möchtest du diesen Wert trotzdem als Hausregel umschalten?`,
+                    actionLabel: 'Trotzdem umschalten',
+                    onConfirm: () => {
+                        if (!charState.overrides.skills) charState.overrides.skills = {};
+                        const nextVal = !st.active;
+                        if (nextVal === true) delete charState.overrides.skills[skillId];
+                        else charState.overrides.skills[skillId] = false;
+                        recalcAll();
+                    }
+                });
+                return;
+            }
+
+            // Frei wählbare Fertigkeiten direkt umschalten
+            if (charState.manualSkills.includes(skillId)) {
+                charState.manualSkills = charState.manualSkills.filter(id => id !== skillId);
+            } else {
+                charState.manualSkills.push(skillId);
+            }
+            recalcAll();
+        }
+
+        // Rettungswürfe: Herkunft & Schutz
+        function getSaveRuleState(attrKey) {
+            const cls = CLASSES[charState.cls];
+            const defaultProf = cls.saves.includes(attrKey);
+            const hasOverride = charState.overrides.saves && charState.overrides.saves[attrKey] !== undefined;
+            const active = hasOverride ? charState.overrides.saves[attrKey] : defaultProf;
+
+            return {
+                active,
+                defaultProf,
+                hasOverride,
+                sourceLabel: hasOverride ? 'Hausregel ⚠️' : (defaultProf ? `${cls.name} (Klasse)` : 'Standard'),
+                explanation: defaultProf
+                    ? cls.saveReason
+                    : `Deine Klasse (${cls.name}) verleiht standardmäßig keine Übung auf diesen Rettungswurf.`
+            };
+        }
+
+        function showSaveInfo(attrKey) {
+            const attr = ATTRS.find(a => a.key === attrKey);
+            const st = getSaveRuleState(attrKey);
+            openRuleModal({
+                title: `ℹ️ Rettungswurf: ${attr.name}`,
+                badge: st.sourceLabel,
+                body: `Wird gewürfelt, um Gefahren oder Effekten gegen <strong>${attr.name}</strong> zu widerstehen.<br><br><strong>Regel-Herkunft:</strong><br>${st.explanation}`,
+                actionLabel: 'Rettungswurf überschreiben',
+                onConfirm: () => toggleSaveProf(attrKey)
+            });
+        }
+
+        function toggleSaveProf(attrKey) {
+            const attr = ATTRS.find(a => a.key === attrKey);
+            const cls = CLASSES[charState.cls];
+            const st = getSaveRuleState(attrKey);
+
+            openRuleModal({
+                title: `⚠️ Regel-Warnung: Rettungswurf ${attr.name}`,
+                badge: `Klassenregel (${cls.name})`,
+                isWarn: true,
+                body: `Rettungswurf-Übungen sind durch deine Klasse <strong>${cls.name}</strong> fest vorgegeben.<br><br>Möchtest du diese Klassenregel wirklich manuell überschreiben?`,
+                actionLabel: 'Trotzdem ändern',
+                onConfirm: () => {
+                    if (!charState.overrides.saves) charState.overrides.saves = {};
+                    const nextVal = !st.active;
+                    if (nextVal === st.defaultProf) delete charState.overrides.saves[attrKey];
+                    else charState.overrides.saves[attrKey] = nextVal;
+                    recalcAll();
+                }
+            });
+        }
+
+        function resetAllRuleOverrides() {
+            charState.overrides = { raceBonus: {}, skills: {}, saves: {} };
+            recalcAll();
+        }
+
+        // =========================================================
+        // 4. SVG-AVATAR GENERATOR
         // =========================================================
         function buildAvatarSVG() {
             const av = charState.avatar;
             let earsSVG = '';
             if (av.ears === 'elf') {
-                earsSVG = `<polygon points="56,95 34,82 58,112" fill="${av.skin}" stroke="#000" stroke-width="2"/>
-                           <polygon points="144,95 166,82 142,112" fill="${av.skin}" stroke="#000" stroke-width="2"/>`;
+                earsSVG = `<polygon points="56,95 34,82 58,112" fill="${av.skin}" stroke="#000" stroke-width="2"/><polygon points="144,95 166,82 142,112" fill="${av.skin}" stroke="#000" stroke-width="2"/>`;
             } else if (av.ears === 'tiefling') {
-                earsSVG = `<path d="M 66 66 Q 44 30 62 18 Q 74 36 80 58 Z" fill="#450a0a" stroke="#fbbf24" stroke-width="1.5"/>
-                           <path d="M 134 66 Q 156 30 138 18 Q 126 36 120 58 Z" fill="#450a0a" stroke="#fbbf24" stroke-width="1.5"/>`;
+                earsSVG = `<path d="M 66 66 Q 44 30 62 18 Q 74 36 80 58 Z" fill="#450a0a" stroke="#fbbf24" stroke-width="1.5"/><path d="M 134 66 Q 156 30 138 18 Q 126 36 120 58 Z" fill="#450a0a" stroke="#fbbf24" stroke-width="1.5"/>`;
             } else if (av.ears === 'dragon') {
-                earsSVG = `<polygon points="62,65 42,35 76,55" fill="${av.skin}" stroke="#fbbf24" stroke-width="2"/>
-                           <polygon points="138,65 158,35 124,55" fill="${av.skin}" stroke="#fbbf24" stroke-width="2"/>`;
+                earsSVG = `<polygon points="62,65 42,35 76,55" fill="${av.skin}" stroke="#fbbf24" stroke-width="2"/><polygon points="138,65 158,35 124,55" fill="${av.skin}" stroke="#fbbf24" stroke-width="2"/>`;
             } else {
-                earsSVG = `<circle cx="56" cy="102" r="9" fill="${av.skin}" stroke="#000" stroke-width="2"/>
-                           <circle cx="144" cy="102" r="9" fill="${av.skin}" stroke="#000" stroke-width="2"/>`;
+                earsSVG = `<circle cx="56" cy="102" r="9" fill="${av.skin}" stroke="#000" stroke-width="2"/><circle cx="144" cy="102" r="9" fill="${av.skin}" stroke="#000" stroke-width="2"/>`;
             }
 
-            // Rüstung / Kleidung
             let armorSVG = `<path d="M 35 198 C 40 152, 160 152, 165 198 Z" fill="${av.armorColor}" stroke="#0f172a" stroke-width="2.5"/>`;
             if (av.armor === 'plate') {
-                armorSVG += `<path d="M 65 156 L 100 185 L 135 156" fill="none" stroke="#e2e8f0" stroke-width="3"/>
-                             <circle cx="54" cy="168" r="14" fill="${av.armorColor}" stroke="#cbd5e1" stroke-width="2"/>
-                             <circle cx="146" cy="168" r="14" fill="${av.armorColor}" stroke="#cbd5e1" stroke-width="2"/>`;
+                armorSVG += `<path d="M 65 156 L 100 185 L 135 156" fill="none" stroke="#e2e8f0" stroke-width="3"/><circle cx="54" cy="168" r="14" fill="${av.armorColor}" stroke="#cbd5e1" stroke-width="2"/><circle cx="146" cy="168" r="14" fill="${av.armorColor}" stroke="#cbd5e1" stroke-width="2"/>`;
             } else if (av.armor === 'robe') {
                 armorSVG += `<polygon points="75,154 100,196 125,154" fill="#1e1b4b" stroke="#fbbf24" stroke-width="2"/>`;
             } else if (av.armor === 'leather') {
                 armorSVG += `<line x1="65" y1="154" x2="135" y2="196" stroke="#451a03" stroke-width="8"/>`;
             }
 
-            // Haare hinten (bei langem Haar oder Kapuze)
             let backHairSVG = '';
-            if (av.hair === 'long') {
-                backHairSVG = `<rect x="52" y="55" width="96" height="105" rx="35" fill="${av.hairColor}"/>`;
-            } else if (av.hair === 'hood') {
-                backHairSVG = `<path d="M 42 150 C 35 45, 165 45, 158 150 Z" fill="${av.armorColor}" stroke="#000" stroke-width="2.5"/>`;
-            }
+            if (av.hair === 'long') backHairSVG = `<rect x="52" y="55" width="96" height="105" rx="35" fill="${av.hairColor}"/>`;
+            else if (av.hair === 'hood') backHairSVG = `<path d="M 42 150 C 35 45, 165 45, 158 150 Z" fill="${av.armorColor}" stroke="#000" stroke-width="2.5"/>`;
 
-            // Haare vorne
             let frontHairSVG = '';
-            if (av.hair === 'short') {
-                frontHairSVG = `<path d="M 55 88 C 55 42, 145 42, 145 88 C 130 68, 70 68, 55 88 Z" fill="${av.hairColor}"/>`;
-            } else if (av.hair === 'long') {
-                frontHairSVG = `<path d="M 55 90 C 55 44, 145 44, 145 90 C 122 66, 78 66, 55 90 Z" fill="${av.hairColor}"/>`;
-            } else if (av.hair === 'braids') {
-                frontHairSVG = `<path d="M 56 85 C 58 45, 142 45, 144 85 Z" fill="${av.hairColor}"/>
-                                <rect x="48" y="95" width="10" height="58" rx="5" fill="${av.hairColor}" stroke="#fbbf24" stroke-width="1"/>
-                                <rect x="142" y="95" width="10" height="58" rx="5" fill="${av.hairColor}" stroke="#fbbf24" stroke-width="1"/>`;
-            }
+            if (av.hair === 'short') frontHairSVG = `<path d="M 55 88 C 55 42, 145 42, 145 88 C 130 68, 70 68, 55 88 Z" fill="${av.hairColor}"/>`;
+            else if (av.hair === 'long') frontHairSVG = `<path d="M 55 90 C 55 44, 145 44, 145 90 C 122 66, 78 66, 55 90 Z" fill="${av.hairColor}"/>`;
+            else if (av.hair === 'braids') frontHairSVG = `<path d="M 56 85 C 58 45, 142 45, 144 85 Z" fill="${av.hairColor}"/><rect x="48" y="95" width="10" height="58" rx="5" fill="${av.hairColor}" stroke="#fbbf24" stroke-width="1"/><rect x="142" y="95" width="10" height="58" rx="5" fill="${av.hairColor}" stroke="#fbbf24" stroke-width="1"/>`;
 
-            // Bart
             let beardSVG = '';
-            if (av.beard === 'stubble') {
-                beardSVG = `<path d="M 62 114 C 65 146, 135 146, 138 114 C 120 128, 80 128, 62 114 Z" fill="${av.hairColor}" opacity="0.45"/>`;
-            } else if (av.beard === 'full') {
-                beardSVG = `<path d="M 58 108 C 58 158, 142 158, 142 108 C 122 124, 78 124, 58 108 Z" fill="${av.hairColor}"/>`;
-            } else if (av.beard === 'dwarf') {
-                beardSVG = `<path d="M 58 108 C 58 156, 142 156, 142 108 C 122 124, 78 124, 58 108 Z" fill="${av.hairColor}"/>
-                            <rect x="82" y="138" width="12" height="38" rx="5" fill="${av.hairColor}" stroke="#fbbf24" stroke-width="1.5"/>
-                            <rect x="106" y="138" width="12" height="38" rx="5" fill="${av.hairColor}" stroke="#fbbf24" stroke-width="1.5"/>`;
-            }
+            if (av.beard === 'stubble') beardSVG = `<path d="M 62 114 C 65 146, 135 146, 138 114 C 120 128, 80 128, 62 114 Z" fill="${av.hairColor}" opacity="0.45"/>`;
+            else if (av.beard === 'full') beardSVG = `<path d="M 58 108 C 58 158, 142 158, 142 108 C 122 124, 78 124, 58 108 Z" fill="${av.hairColor}"/>`;
+            else if (av.beard === 'dwarf') beardSVG = `<path d="M 58 108 C 58 156, 142 156, 142 108 C 122 124, 78 124, 58 108 Z" fill="${av.hairColor}"/><rect x="82" y="138" width="12" height="38" rx="5" fill="${av.hairColor}" stroke="#fbbf24" stroke-width="1.5"/><rect x="106" y="138" width="12" height="38" rx="5" fill="${av.hairColor}" stroke="#fbbf24" stroke-width="1.5"/>`;
 
-            // Ork-Hauer
-            let tusksSVG = av.ears === 'orc'
-                ? `<polygon points="82,126 86,115 90,126" fill="#fefce8"/><polygon points="110,126 114,115 118,126" fill="#fefce8"/>`
-                : '';
-
-            // Gesichtsdetails
+            let tusksSVG = av.ears === 'orc' ? `<polygon points="82,126 86,115 90,126" fill="#fefce8"/><polygon points="110,126 114,115 118,126" fill="#fefce8"/>` : '';
             let detailSVG = '';
-            if (av.detail === 'scar') {
-                detailSVG = `<line x1="72" y1="84" x2="88" y2="114" stroke="#7f1d1d" stroke-width="2.5" stroke-linecap="round"/>`;
-            } else if (av.detail === 'paint') {
-                detailSVG = `<line x1="62" y1="104" x2="82" y2="104" stroke="#ef4444" stroke-width="3"/>
-                             <line x1="118" y1="104" x2="138" y2="104" stroke="#ef4444" stroke-width="3"/>`;
-            } else if (av.detail === 'glasses') {
-                detailSVG = `<circle cx="82" cy="96" r="11" fill="none" stroke="#fbbf24" stroke-width="2"/>
-                             <circle cx="118" cy="96" r="11" fill="none" stroke="#fbbf24" stroke-width="2"/>
-                             <line x1="93" y1="96" x2="107" y2="96" stroke="#fbbf24" stroke-width="2"/>`;
-            }
+            if (av.detail === 'scar') detailSVG = `<line x1="72" y1="84" x2="88" y2="114" stroke="#7f1d1d" stroke-width="2.5" stroke-linecap="round"/>`;
+            else if (av.detail === 'paint') detailSVG = `<line x1="62" y1="104" x2="82" y2="104" stroke="#ef4444" stroke-width="3"/><line x1="118" y1="104" x2="138" y2="104" stroke="#ef4444" stroke-width="3"/>`;
+            else if (av.detail === 'glasses') detailSVG = `<circle cx="82" cy="96" r="11" fill="none" stroke="#fbbf24" stroke-width="2"/><circle cx="118" cy="96" r="11" fill="none" stroke="#fbbf24" stroke-width="2"/><line x1="93" y1="96" x2="107" y2="96" stroke="#fbbf24" stroke-width="2"/>`;
 
-            return `
-                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-                    ${backHairSVG}
-                    ${armorSVG}
-                    <rect x="86" y="132" width="28" height="28" rx="8" fill="${av.skin}"/>
-                    ${earsSVG}
-                    <rect x="58" y="54" width="84" height="90" rx="40" fill="${av.skin}" stroke="#0f172a" stroke-width="2.2"/>
-                    <!-- Augen -->
-                    <ellipse cx="82" cy="96" rx="7" ry="5" fill="#ffffff"/>
-                    <circle cx="82" cy="96" r="3.5" fill="${av.eyeColor}"/>
-                    <ellipse cx="118" cy="96" rx="7" ry="5" fill="#ffffff"/>
-                    <circle cx="118" cy="96" r="3.5" fill="${av.eyeColor}"/>
-                    <!-- Brauen & Mund -->
-                    <line x1="73" y1="87" x2="90" y2="89" stroke="${av.hairColor}" stroke-width="3" stroke-linecap="round"/>
-                    <line x1="127" y1="87" x2="110" y2="89" stroke="${av.hairColor}" stroke-width="3" stroke-linecap="round"/>
-                    <path d="M 90 123 Q 100 128 110 123" fill="none" stroke="#451a03" stroke-width="2.2" stroke-linecap="round"/>
-                    ${beardSVG}
-                    ${tusksSVG}
-                    ${detailSVG}
-                    ${frontHairSVG}
-                </svg>
-            `;
+            return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">${backHairSVG}${armorSVG}<rect x="86" y="132" width="28" height="28" rx="8" fill="${av.skin}"/>${earsSVG}<rect x="58" y="54" width="84" height="90" rx="40" fill="${av.skin}" stroke="#0f172a" stroke-width="2.2"/><ellipse cx="82" cy="96" rx="7" ry="5" fill="#ffffff"/><circle cx="82" cy="96" r="3.5" fill="${av.eyeColor}"/><ellipse cx="118" cy="96" rx="7" ry="5" fill="#ffffff"/><circle cx="118" cy="96" r="3.5" fill="${av.eyeColor}"/><line x1="73" y1="87" x2="90" y2="89" stroke="${av.hairColor}" stroke-width="3" stroke-linecap="round"/><line x1="127" y1="87" x2="110" y2="89" stroke="${av.hairColor}" stroke-width="3" stroke-linecap="round"/><path d="M 90 123 Q 100 128 110 123" fill="none" stroke="#451a03" stroke-width="2.2" stroke-linecap="round"/>${beardSVG}${tusksSVG}${detailSVG}${frontHairSVG}</svg>`;
         }
 
         function renderAvatarUI() {
@@ -1352,27 +1634,18 @@
 
         function renderSwatches(containerId, colors, activeColor, onPick) {
             const el = document.getElementById(containerId);
-            el.innerHTML = colors.map(c =>
-                `<div class="swatch ${c === activeColor ? 'active' : ''}" style="background:${c};" onclick="pickSwatch('${containerId}', '${c}')"></div>`
-            ).join('');
+            el.innerHTML = colors.map(c => `<div class="swatch ${c === activeColor ? 'active' : ''}" style="background:${c};" onclick="pickSwatch('${containerId}', '${c}')"></div>`).join('');
             el._onPick = onPick;
         }
-
-        function pickSwatch(containerId, color) {
-            const el = document.getElementById(containerId);
-            if (el && el._onPick) el._onPick(color);
-        }
-
+        function pickSwatch(id, c) { const el = document.getElementById(id); if (el && el._onPick) el._onPick(c); }
         function updateAvatarFromUI() {
             charState.avatar.ears = document.getElementById('av-ears').value;
             charState.avatar.hair = document.getElementById('av-hair').value;
             charState.avatar.beard = document.getElementById('av-beard').value;
             charState.avatar.detail = document.getElementById('av-detail').value;
             charState.avatar.armor = document.getElementById('av-armor').value;
-            renderAvatarUI();
-            saveAll();
+            renderAvatarUI(); saveAll();
         }
-
         function randomizeAvatar() {
             const pick = arr => arr[Math.floor(Math.random() * arr.length)];
             charState.avatar = {
@@ -1381,183 +1654,86 @@
                 beard: pick(['none', 'stubble', 'full', 'dwarf']),
                 detail: pick(['none', 'scar', 'paint', 'glasses']),
                 armor: pick(['plate', 'leather', 'robe', 'cloak']),
-                skin: pick(SKIN_COLORS),
-                hairColor: pick(HAIR_COLORS),
-                eyeColor: pick(EYE_COLORS),
-                armorColor: pick(ARMOR_COLORS)
+                skin: pick(SKIN_COLORS), hairColor: pick(HAIR_COLORS), eyeColor: pick(EYE_COLORS), armorColor: pick(ARMOR_COLORS)
             };
-            renderAvatarUI();
-            saveAll();
+            renderAvatarUI(); saveAll();
         }
 
         // =========================================================
-        // 4. MULTI-WÜRFEL-SYSTEM & BONUSWÜRFEL MIT BEGRÜNDUNG
+        // 5. MULTI-WÜRFEL & BONUSWÜRFEL
         // =========================================================
         function renderBonusesAndPool() {
-            // Aktive Zusatzwürfel
             document.getElementById('active-bonuses-list').innerHTML = charState.bonuses.map((b, idx) => {
                 const desc = b.sides > 0 ? `+${b.count}W${b.sides}` : `+${b.flat}`;
-                return `
-                    <div class="bonus-chip ${b.active ? 'active' : ''}" onclick="toggleBonus(${idx})">
-                        <div>
-                            <div class="b-main">${desc}</div>
-                            <div class="b-reason">${b.reason}</div>
-                        </div>
-                        <span class="bonus-toggle-pill">${b.active ? '✓ Aktiv' : 'Aus'}</span>
-                    </div>
-                `;
+                return `<div class="bonus-chip ${b.active ? 'active' : ''}" onclick="toggleBonus(${idx})"><div><div class="b-main">${desc}</div><div class="b-reason">${b.reason}</div></div><span class="bonus-toggle-pill">${b.active ? '✓ Aktiv' : 'Aus'}</span></div>`;
             }).join('');
 
-            // Würfelpool W4..W100
             const diceTypes = [4, 6, 8, 10, 12, 20, 100];
             document.getElementById('dice-pool-grid').innerHTML = diceTypes.map(d => {
                 const cnt = charState.dicePool[d] || 0;
-                return `
-                    <div class="die-btn ${cnt > 0 ? 'has-count' : ''}" onclick="addDieToPool(${d})">
-                        ${cnt > 0 ? `<span class="die-count-badge">${cnt}×</span>` : ''}
-                        <div class="d-name">W${d}</div>
-                        <div class="d-sub">+1 hinzufügen</div>
-                    </div>
-                `;
+                return `<div class="die-btn ${cnt > 0 ? 'has-count' : ''}" onclick="addDieToPool(${d})">${cnt > 0 ? `<span class="die-count-badge">${cnt}×</span>` : ''}<div class="d-name">W${d}</div><div class="d-sub">+1 hinzufügen</div></div>`;
             }).join('');
         }
-
-        function toggleBonus(idx) {
-            charState.bonuses[idx].active = !charState.bonuses[idx].active;
-            renderBonusesAndPool();
-            saveAll();
-        }
-
+        function toggleBonus(idx) { charState.bonuses[idx].active = !charState.bonuses[idx].active; renderBonusesAndPool(); saveAll(); }
         function addCustomBonus() {
             const type = document.getElementById('new-bonus-die').value;
-            const reasonRaw = document.getElementById('new-bonus-reason').value.trim();
-            const reason = reasonRaw || 'Eigener Zusatzbonus';
-
-            if (type.startsWith('flat')) {
-                const flatVal = parseInt(type.replace('flat', ''), 10);
-                charState.bonuses.push({ id: 'c_' + Date.now(), active: true, count: 0, sides: 0, flat: flatVal, reason });
-            } else {
-                const sides = parseInt(type.replace('1d', ''), 10);
-                charState.bonuses.push({ id: 'c_' + Date.now(), active: true, count: 1, sides, flat: 0, reason });
-            }
+            const reason = document.getElementById('new-bonus-reason').value.trim() || 'Eigener Zusatzbonus';
+            if (type.startsWith('flat')) charState.bonuses.push({ id: 'c_' + Date.now(), active: true, count: 0, sides: 0, flat: parseInt(type.replace('flat', ''), 10), reason });
+            else charState.bonuses.push({ id: 'c_' + Date.now(), active: true, count: 1, sides: parseInt(type.replace('1d', ''), 10), flat: 0, reason });
             document.getElementById('new-bonus-reason').value = '';
-            renderBonusesAndPool();
-            saveAll();
+            renderBonusesAndPool(); saveAll();
         }
+        function addDieToPool(sides) { charState.dicePool[sides] = (charState.dicePool[sides] || 0) + 1; renderBonusesAndPool(); }
+        function clearDicePool() { charState.dicePool = { 4: 0, 6: 0, 8: 0, 10: 0, 12: 0, 20: 0, 100: 0 }; document.getElementById('pool-flat-mod').value = 0; renderBonusesAndPool(); }
 
-        function addDieToPool(sides) {
-            charState.dicePool[sides] = (charState.dicePool[sides] || 0) + 1;
-            renderBonusesAndPool();
-        }
-
-        function clearDicePool() {
-            charState.dicePool = { 4: 0, 6: 0, 8: 0, 10: 0, 12: 0, 20: 0, 100: 0 };
-            document.getElementById('pool-flat-mod').value = 0;
-            renderBonusesAndPool();
-        }
-
-        // Standard-W20-Probe (inkl. Vorteil/Nachteil & allen aktiven Zusatzwürfeln!)
         function rollD20WithBonuses(label, baseMod, modReason) {
             const r1 = Math.floor(Math.random() * 20) + 1;
             const r2 = Math.floor(Math.random() * 20) + 1;
             let chosen = r1;
             let w20Label = `Grundwurf W20`;
-
-            if (charState.rollMode === 'adv') {
-                chosen = Math.max(r1, r2);
-                w20Label = `Grundwurf W20 (Vorteil: ${r1}, ${r2})`;
-            } else if (charState.rollMode === 'dis') {
-                chosen = Math.min(r1, r2);
-                w20Label = `Grundwurf W20 (Nachteil: ${r1}, ${r2})`;
-            }
+            if (charState.rollMode === 'adv') { chosen = Math.max(r1, r2); w20Label = `Grundwurf W20 (Vorteil: ${r1}, ${r2})`; }
+            else if (charState.rollMode === 'dis') { chosen = Math.min(r1, r2); w20Label = `Grundwurf W20 (Nachteil: ${r1}, ${r2})`; }
 
             let total = chosen + baseMod;
-            const rows = [
-                { reason: w20Label, sub: 'Basiswürfel', val: `${chosen}` },
-                { reason: modReason, sub: 'Charakterwert', val: fmtMod(baseMod) }
-            ];
+            const rows = [{ reason: w20Label, sub: 'Basiswürfel', val: `${chosen}` }, { reason: modReason, sub: 'Charakterwert', val: fmtMod(baseMod) }];
 
-            // Alle aktiven Zusatzwürfel mit Begründung mitwürfeln
             charState.bonuses.filter(b => b.active).forEach(b => {
                 if (b.sides > 0) {
-                    let subSum = 0;
-                    const rolls = [];
-                    for (let i = 0; i < b.count; i++) {
-                        const r = Math.floor(Math.random() * b.sides) + 1;
-                        rolls.push(r);
-                        subSum += r;
-                    }
+                    let subSum = 0, rolls = [];
+                    for (let i = 0; i < b.count; i++) { const r = Math.floor(Math.random() * b.sides) + 1; rolls.push(r); subSum += r; }
                     total += subSum;
-                    rows.push({
-                        reason: b.reason,
-                        sub: `Zusatzwürfel ${b.count}W${b.sides} (${rolls.join('+')})`,
-                        val: `+${subSum}`
-                    });
+                    rows.push({ reason: b.reason, sub: `Zusatzwürfel ${b.count}W${b.sides} (${rolls.join('+')})`, val: `+${subSum}` });
                 } else if (b.flat !== 0) {
                     total += b.flat;
-                    rows.push({
-                        reason: b.reason,
-                        sub: 'Fester Zusatzbonus',
-                        val: fmtMod(b.flat)
-                    });
+                    rows.push({ reason: b.reason, sub: 'Fester Zusatzbonus', val: fmtMod(b.flat) });
                 }
             });
-
             showOverlayResult(label, total, chosen === 20 ? 'crit20' : (chosen === 1 ? 'crit1' : 'normal'), rows);
         }
 
-        // Einzelner Trefferwürfel oder direkter Würfel
         function rollCustomSingleDie(sides, label, flatBonus, reason) {
             const r = Math.floor(Math.random() * sides) + 1;
-            const total = r + flatBonus;
-            const rows = [
-                { reason: `Wurf 1W${sides}`, sub: 'Klassen-Trefferwürfel', val: `${r}` },
-                { reason, sub: 'Attributsbonus', val: fmtMod(flatBonus) }
-            ];
-            showOverlayResult(label, total, 'normal', rows);
+            showOverlayResult(label, r + flatBonus, 'normal', [{ reason: `Wurf 1W${sides}`, sub: 'Klassen-Trefferwürfel', val: `${r}` }, { reason, sub: 'Attributsbonus', val: fmtMod(flatBonus) }]);
         }
 
-        // Freier Multi-Würfelpool werfen
         function rollDicePool() {
             const diceTypes = [4, 6, 8, 10, 12, 20, 100];
-            let total = 0;
-            const rows = [];
-
+            let total = 0; const rows = [];
             diceTypes.forEach(d => {
                 const count = charState.dicePool[d] || 0;
                 if (count > 0) {
-                    let sum = 0;
-                    const rolls = [];
-                    for (let i = 0; i < count; i++) {
-                        const r = Math.floor(Math.random() * d) + 1;
-                        rolls.push(r);
-                        sum += r;
-                    }
+                    let sum = 0, rolls = [];
+                    for (let i = 0; i < count; i++) { const r = Math.floor(Math.random() * d) + 1; rolls.push(r); sum += r; }
                     total += sum;
-                    rows.push({
-                        reason: `${count}W${d} gewürfelt`,
-                        sub: `Einzelwürfe: [${rolls.join(', ')}]`,
-                        val: `+${sum}`
-                    });
+                    rows.push({ reason: `${count}W${d} gewürfelt`, sub: `Einzelwürfe: [${rolls.join(', ')}]`, val: `+${sum}` });
                 }
             });
-
             const flat = parseInt(document.getElementById('pool-flat-mod').value, 10) || 0;
-            if (flat !== 0) {
-                total += flat;
-                rows.push({ reason: 'Fester Modifikator', sub: 'Manuelle Eingabe', val: fmtMod(flat) });
-            }
-
-            // Aktive Zusatzboni ebenfalls berücksichtigen
+            if (flat !== 0) { total += flat; rows.push({ reason: 'Fester Modifikator', sub: 'Manuelle Eingabe', val: fmtMod(flat) }); }
             charState.bonuses.filter(b => b.active).forEach(b => {
                 if (b.sides > 0) {
-                    let subSum = 0;
-                    const rolls = [];
-                    for (let i = 0; i < b.count; i++) {
-                        const r = Math.floor(Math.random() * b.sides) + 1;
-                        rolls.push(r);
-                        subSum += r;
-                    }
+                    let subSum = 0, rolls = [];
+                    for (let i = 0; i < b.count; i++) { const r = Math.floor(Math.random() * b.sides) + 1; rolls.push(r); subSum += r; }
                     total += subSum;
                     rows.push({ reason: b.reason, sub: `Aktiver Zusatzwürfel ${b.count}W${b.sides} (${rolls.join('+')})`, val: `+${subSum}` });
                 } else if (b.flat !== 0) {
@@ -1565,51 +1741,28 @@
                     rows.push({ reason: b.reason, sub: 'Aktiver Zusatzbonus', val: fmtMod(b.flat) });
                 }
             });
-
             if (rows.length === 0) return;
-            const title = document.getElementById('pool-reason').value.trim() || 'Freier Würfelpool';
-            showOverlayResult(title, total, 'normal', rows);
+            showOverlayResult(document.getElementById('pool-reason').value.trim() || 'Freier Würfelpool', total, 'normal', rows);
         }
 
         function showOverlayResult(title, total, critState, rows) {
             const card = document.getElementById('w20-card');
             card.classList.remove('crit20', 'crit1');
             const critEl = document.getElementById('w20-crit');
-
-            if (critState === 'crit20') {
-                card.classList.add('crit20');
-                critEl.textContent = '✨ NATURAL 20! ✨';
-                critEl.style.color = '#fde047';
-            } else if (critState === 'crit1') {
-                card.classList.add('crit1');
-                critEl.textContent = '💀 KRITISCHER PATZER (1)!';
-                critEl.style.color = '#f87171';
-            } else {
-                critEl.textContent = '';
-            }
+            if (critState === 'crit20') { card.classList.add('crit20'); critEl.textContent = '✨ NATURAL 20! ✨'; critEl.style.color = '#fde047'; }
+            else if (critState === 'crit1') { card.classList.add('crit1'); critEl.textContent = '💀 KRITISCHER PATZER (1)!'; critEl.style.color = '#f87171'; }
+            else critEl.textContent = '';
 
             document.getElementById('w20-title').textContent = title;
             document.getElementById('w20-total').textContent = total;
-            document.getElementById('w20-breakdown').innerHTML = rows.map(r => `
-                <div class="bd-row">
-                    <div class="bd-reason">${r.reason}<small>${r.sub}</small></div>
-                    <div class="bd-val">${r.val}</div>
-                </div>
-            `).join('') + `
-                <div class="bd-row" style="margin-top:4px; padding-top:6px; border-top:1px solid rgba(251,191,36,0.4);">
-                    <div class="bd-reason" style="color:var(--gold); font-weight:800;">Gesamtergebnis</div>
-                    <div class="bd-val" style="color:var(--gold); font-size:15px;">= ${total}</div>
-                </div>
-            `;
+            document.getElementById('w20-breakdown').innerHTML = rows.map(r => `<div class="bd-row"><div class="bd-reason">${r.reason}<small>${r.sub}</small></div><div class="bd-val">${r.val}</div></div>`).join('') +
+                `<div class="bd-row" style="margin-top:4px; padding-top:6px; border-top:1px solid rgba(251,191,36,0.4);"><div class="bd-reason" style="color:var(--gold); font-weight:800;">Gesamtergebnis</div><div class="bd-val" style="color:var(--gold); font-size:15px;">= ${total}</div></div>`;
             document.getElementById('w20-backdrop').classList.add('show');
         }
-
-        function closeW20Overlay() {
-            document.getElementById('w20-backdrop').classList.remove('show');
-        }
+        function closeW20Overlay() { document.getElementById('w20-backdrop').classList.remove('show'); }
 
         // =========================================================
-        // 5. KOMPENDIUM & WERTE-BERECHNUNG
+        // 6. HAUPTBERECHNUNG & UI-RENDERING
         // =========================================================
         function populateDropdowns() {
             document.getElementById('sel-race').innerHTML = Object.entries(RACES).map(([k, v]) => `<option value="${k}">${v.name}</option>`).join('');
@@ -1622,7 +1775,6 @@
             charState.cls = document.getElementById('sel-class').value;
             charState.bg = document.getElementById('sel-bg').value;
 
-            // Avatar-Ohren/Hörner automatisch ans gewählte Volk anpassen
             if (raceChanged) {
                 const earMap = { elf: 'elf', halfelf: 'elf', tiefling: 'tiefling', halforc: 'orc', dragonborn: 'dragon', dwarf: 'human', human: 'human', halfling: 'human', gnome: 'elf' };
                 charState.avatar.ears = earMap[charState.race] || 'human';
@@ -1646,25 +1798,18 @@
             recalcAll();
         }
 
-        function toggleSkillProf(skillId) {
-            const bgSkills = BACKGROUNDS[charState.bg].skills || [];
-            const raceSkills = charState.race === 'elf' ? ['perception'] : [];
-            if (bgSkills.includes(skillId) || raceSkills.includes(skillId)) return;
-
-            if (charState.manualSkills.includes(skillId)) {
-                charState.manualSkills = charState.manualSkills.filter(id => id !== skillId);
-            } else {
-                charState.manualSkills.push(skillId);
-            }
-            recalcAll();
-        }
-
         function recalcAll() {
             const race = RACES[charState.race];
             const cls = CLASSES[charState.cls];
             const bg = BACKGROUNDS[charState.bg];
             const prof = getProfBonus();
             const lvl = parseInt(document.getElementById('char-level').value, 10) || 1;
+
+            // Prüfen, ob aktive Hausregel-Abweichungen existieren
+            const hasAnyOverride = Object.keys(charState.overrides.raceBonus || {}).length > 0 ||
+                                   Object.keys(charState.overrides.skills || {}).length > 0 ||
+                                   Object.keys(charState.overrides.saves || {}).length > 0;
+            document.getElementById('btn-reset-overrides').style.display = hasAnyOverride ? 'inline-block' : 'none';
 
             document.getElementById('hdr-race').textContent = race.name;
             document.getElementById('hdr-class').textContent = cls.name;
@@ -1675,65 +1820,72 @@
             document.getElementById('val-speed').textContent = race.speed;
             document.getElementById('val-hitdie').textContent = `${lvl}W${cls.hitDie}`;
 
-            // Attribute
+            // 1. Attribute mit ⓘ in der Ecke
             document.getElementById('attr-grid').innerHTML = ATTRS.map(a => {
                 const base = charState.baseScores[a.key];
-                const bonus = race.bonuses[a.key] || 0;
+                const bonus = getEffectiveRaceBonus(a.key);
+                const isOverridden = charState.overrides.raceBonus && charState.overrides.raceBonus[a.key] !== undefined;
                 const total = base + bonus;
                 const mod = getMod(a.key);
+
+                let bonusBadge = '';
+                if (bonus !== 0) {
+                    bonusBadge = isOverridden ? `(${fmtMod(bonus)} Hausregel)` : `(${fmtMod(bonus)} ${race.name})`;
+                }
+
                 return `
                     <div class="attr-tile" onclick="rollD20WithBonuses('${a.name}-Probe', ${mod}, '${a.short}-Modifikator')">
+                        <button class="info-btn corner-info" title="Regel-Herkunft anzeigen" onclick="event.stopPropagation(); showAttrInfo('${a.key}')">i</button>
                         <div class="name">${a.name}</div>
                         <div class="mod">${fmtMod(mod)}</div>
-                        <div class="breakdown">Gesamt: ${total} ${bonus > 0 ? `(+${bonus} Volk)` : ''}</div>
+                        <div class="breakdown ${isOverridden ? 'overridden' : ''}">Gesamt: ${total} ${bonusBadge}</div>
                         <input type="number" min="1" max="20" value="${base}" onclick="event.stopPropagation()" onchange="onBaseScoreChange('${a.key}', this.value)">
                     </div>
                 `;
             }).join('');
 
-            // Rettungswürfe
+            // 2. Rettungswürfe mit Schloss & ⓘ
             document.getElementById('saves-list').innerHTML = ATTRS.map(a => {
-                const isProf = cls.saves.includes(a.key);
-                const val = getMod(a.key) + (isProf ? prof : 0);
-                const reason = isProf ? `${a.short}-Mod (${fmtMod(getMod(a.key))}) + Übung (+${prof})` : `${a.short}-Modifikator`;
+                const st = getSaveRuleState(a.key);
+                const val = getMod(a.key) + (st.active ? prof : 0);
+                const reason = st.active ? `${a.short}-Mod (${fmtMod(getMod(a.key))}) + Übung (+${prof})` : `${a.short}-Modifikator`;
+                const dotClass = `prof-dot ${st.active ? 'active' : ''} ${st.hasOverride ? 'override' : 'locked'}`;
+                const icon = st.hasOverride ? '!' : (st.defaultProf ? '🔒' : '');
+
                 return `
                     <div class="skill-row" onclick="rollD20WithBonuses('Rettungswurf ${a.name}', ${val}, '${reason}')">
-                        <span class="prof-dot ${isProf ? 'active' : ''}"></span>
+                        <span class="${dotClass}" onclick="event.stopPropagation(); toggleSaveProf('${a.key}')">${icon}</span>
                         <span class="skill-val">${fmtMod(val)}</span>
                         <span>${a.name}</span>
-                        <span class="skill-src">${isProf ? cls.name : ''}</span>
+                        <span class="skill-src">${st.defaultProf || st.hasOverride ? st.sourceLabel : ''}</span>
+                        <button class="info-btn" onclick="event.stopPropagation(); showSaveInfo('${a.key}')">i</button>
                     </div>
                 `;
             }).join('');
 
-            // Fertigkeiten
-            const bgSkills = bg.skills || [];
-            const raceSkills = charState.race === 'elf' ? ['perception'] : [];
+            // 3. Fertigkeiten mit Schloss & ⓘ
             document.getElementById('skill-pick-hint').textContent = `${cls.name}: ${cls.skillChoices} freie Fertigkeiten`;
-
             document.getElementById('skills-list').innerHTML = SKILLS.map(s => {
-                const fromBg = bgSkills.includes(s.id);
-                const fromRace = raceSkills.includes(s.id);
-                const isProf = fromBg || fromRace || charState.manualSkills.includes(s.id);
-                const total = getMod(s.attr) + (isProf ? prof : 0);
+                const st = getSkillRuleState(s.id);
+                const total = getMod(s.attr) + (st.active ? prof : 0);
                 const attrShort = ATTRS.find(a => a.key === s.attr).short;
-                const reason = isProf ? `${attrShort}-Mod (${fmtMod(getMod(s.attr))}) + Übung (+${prof})` : `${attrShort}-Modifikator`;
+                const reason = st.active ? `${attrShort}-Mod (${fmtMod(getMod(s.attr))}) + Übung (+${prof})` : `${attrShort}-Modifikator`;
 
-                let sourceTag = attrShort;
-                if (fromBg) sourceTag = `${bg.name} • ${attrShort}`;
-                else if (fromRace) sourceTag = `${race.name} • ${attrShort}`;
+                const dotClass = `prof-dot ${st.active ? 'active' : ''} ${st.hasOverride ? 'override' : (st.defaultLocked ? 'locked' : '')}`;
+                const icon = st.hasOverride ? '!' : (st.defaultLocked ? '🔒' : '');
 
                 return `
                     <div class="skill-row" onclick="rollD20WithBonuses('${s.name} (${attrShort})', ${total}, '${reason}')">
-                        <span class="prof-dot ${isProf ? 'active' : ''}" onclick="event.stopPropagation(); toggleSkillProf('${s.id}')"></span>
+                        <span class="${dotClass}" onclick="event.stopPropagation(); toggleSkillProf('${s.id}')">${icon}</span>
                         <span class="skill-val">${fmtMod(total)}</span>
                         <span>${s.name}</span>
-                        <span class="skill-src">${sourceTag}</span>
+                        <span class="skill-src">${st.sourceLabel} • ${attrShort}</span>
+                        <button class="info-btn" onclick="event.stopPropagation(); showSkillInfo('${s.id}')">i</button>
                     </div>
                 `;
             }).join('');
 
-            // Kompendium-Details
+            // 4. Kompendium-Details
             const bonusText = Object.entries(race.bonuses).map(([k, v]) => `${ATTRS.find(a => a.key === k).short} +${v}`).join(', ');
             document.getElementById('race-details').innerHTML = `
                 <div class="lore-box">
@@ -1799,7 +1951,7 @@
         }
 
         // =========================================================
-        // 6. SPEICHERN & LADEN
+        // 7. SPEICHERN & LADEN
         // =========================================================
         function saveAll() {
             const payload = {
@@ -1816,12 +1968,12 @@
                 story: document.getElementById('char-story').value,
                 charState
             };
-            localStorage.setItem('dnd5e_phb_sheet_v2', JSON.stringify(payload));
+            localStorage.setItem('dnd5e_phb_sheet_v3', JSON.stringify(payload));
         }
 
         function loadAll() {
             populateDropdowns();
-            const raw = localStorage.getItem('dnd5e_phb_sheet_v2');
+            const raw = localStorage.getItem('dnd5e_phb_sheet_v3');
             if (raw) {
                 try {
                     const data = JSON.parse(raw);
@@ -1839,6 +1991,7 @@
                     if (data.charState) {
                         charState = { ...charState, ...data.charState };
                         charState.avatar = { ...charState.avatar, ...(data.charState.avatar || {}) };
+                        charState.overrides = { raceBonus: {}, skills: {}, saves: {}, ...(data.charState.overrides || {}) };
                     }
                 } catch (e) {}
             }
