@@ -375,7 +375,7 @@
       background: rgba(220, 38, 38, 0.16);
     }
 
-    /* FANTOMBILD-BAUKASTEN */
+    /* FANTOMBILD-BAUKASTEN & LISTEN */
     .identikit-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -394,6 +394,7 @@
       border-radius: 4px;
       background: var(--sheet-alt);
       margin-bottom: 6px;
+      cursor: pointer;
     }
     .badge {
       font-size: 10px;
@@ -509,7 +510,7 @@
           </div>
         </div>
 
-        <!-- TP & WÜRFEL-STEURUNG -->
+        <!-- TP, RK & ÜBUNGSBONUS -->
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;">
           <div style="border:1px solid var(--line);border-radius:4px;padding:8px;background:var(--sheet-alt);text-align:center;">
             <div class="field-label">Trefferpunkte (TP)</div>
@@ -867,9 +868,705 @@
       if (sides === 12) {
         return `<svg viewBox="0 0 64 64" width="64" height="64"><polygon points="32,5 55,16 60,41 44,59 20,59 4,41 9,16" fill="#dcfce7" stroke="#1c1917" stroke-width="2.4" stroke-linejoin="round"/></svg>`;
       }
-      // W20 Ikosaeder
       return `<svg viewBox="0 0 64 64" width="64" height="64"><polygon points="32,5 56,19 56,45 32,59 8,45 8,19" fill="#fef08a" stroke="#1c1917" stroke-width="2.4" stroke-linejoin="round"/><polygon points="32,16 46,41 18,41" fill="none" stroke="#78716c" stroke-width="1.3"/></svg>`;
     }
+
+    // --- DATENKATALOGE (2024 EDITION, KAPITEL-/ABSCHNITTSVERWEISE) ---
+    const SPELLS_2024 = [
+      { id: 'vicious_mockery', name: 'Spott (Vicious Mockery)', level: 0, classes: ['Barde'], ref: 'Kap. 7 • Zaubertricks', desc: 'Psychischer Schaden (1W4 auf St. 1) + Nachteil auf nächsten Angriff.' },
+      { id: 'thaumaturgy', name: 'Thaumaturgie', level: 0, classes: ['Kleriker', 'Tiefling-Erbe'], ref: 'Kap. 7 • Zaubertricks', desc: 'Kleine Wunder, dröhnende Stimme, flackernde Flammen oder Erdstoß.' },
+      { id: 'sacred_flame', name: 'Heilige Flamme', level: 0, classes: ['Kleriker'], ref: 'Kap. 7 • Zaubertricks', desc: 'Strahlender Schaden (1W8 auf St. 1) bei verpatztem GES-Rettungswurf.' },
+      { id: 'fire_bolt', name: 'Feuerstoß', level: 0, classes: ['Magier'], ref: 'Kap. 7 • Zaubertricks', desc: 'Zauber-Fernangriff mit 1W10 Feuerschaden (skaliert mit Stufe).' },
+      { id: 'blessing_of_prot', name: 'Schutz durch das Böse und das Gute', level: 1, classes: ['Paladin', 'Kleriker', 'Magier'], ref: 'Kap. 7 • Grad 1', desc: 'Konzentration: Schutz vor Aberrationen, Himmlischen, Elementaren, Feenwesen, Unholden & Untoten.' },
+      { id: 'cure_wounds', name: 'Wunden heilen', level: 1, classes: ['Paladin', 'Barde', 'Kleriker', 'Druide'], ref: 'Kap. 7 • Grad 1', desc: 'Stellt 2W8 + Zauberattribut-Modifikator Trefferpunkte wieder her.' },
+      { id: 'shield', name: 'Schild', level: 1, classes: ['Magier'], ref: 'Kap. 7 • Grad 1', desc: 'Reaktion: +5 RK bis zum Beginn deines nächsten Zuges.' },
+      { id: 'hellish_rebuke', name: 'Höllische Zurechtweisung', level: 1, classes: ['Tiefling-Erbe', 'Hexenmeister'], ref: 'Kap. 7 • Grad 1', desc: 'Reaktion nach Treffer: 2W10 Feuerschaden (GES halbiert).' }
+    ];
+
+    const CLASS_META = {
+      'Kämpfer': { hitDie: 10, ref: 'Kap. 3 • Kämpfer', spellStat: 'INT' },
+      'Paladin': { hitDie: 10, ref: 'Kap. 3 • Paladin', spellStat: 'CHA' },
+      'Barde': { hitDie: 8, ref: 'Kap. 3 • Barde', spellStat: 'CHA' },
+      'Magier': { hitDie: 6, ref: 'Kap. 3 • Magier', spellStat: 'INT' },
+      'Schurke': { hitDie: 8, ref: 'Kap. 3 • Schurke', spellStat: 'INT' },
+      'Kleriker': { hitDie: 8, ref: 'Kap. 3 • Kleriker', spellStat: 'WEI' }
+    };
+
+    const CONDITIONS_LIST = [
+      'Vergiftet', 'Liegend', 'Betäubt', 'Unsichtbar', 'Furchterfüllt', 'Bezaubert', 'Gefesselt'
+    ];
+
+    // --- ZUSTAND & TRESOR-VERWALTUNG ---
+    const STORAGE_KEY = 'dnd5e_2024_vault_v1';
+
+    function makeDefaultHero(name = 'Aldric Eisenhand', cls = 'Paladin', species = 'Tiefling (Infernalisches Erbe)') {
+      return {
+        id: 'hero_' + Math.random().toString(36).slice(2, 9),
+        name,
+        level: 3,
+        cls,
+        subclass: cls === 'Paladin' ? 'Eid der Hingabe' : 'Offener Pfad',
+        species,
+        hp: 28,
+        maxHp: 28,
+        ac: 16,
+        pb: 2,
+        conditions: [],
+        concentration: '',
+        knownSpells: ['thaumaturgy', 'cure_wounds'],
+        bonusSpells: ['thaumaturgy'],
+        gear: ['Heiltrank (2W4+2)', 'Kettenhemd (Kap. 6)', 'Langschwert (Kap. 6)'],
+        identikit: {
+          head: 'hero',
+          skin: species.includes('Tiefling') ? '#b91c1c' : species.includes('Zwerg') ? '#e0ac69' : '#f5cba7',
+          eyes: 'stern',
+          nose: 'straight',
+          mouth: species.includes('Zwerg') ? 'beard' : 'smirk',
+          hair: species.includes('Tiefling') ? 'horns' : 'short'
+        }
+      };
+    }
+
+    let appState = {
+      activeTab: 'sheet',
+      activeHeroId: null,
+      heroes: [],
+      fallen: [],
+      spellScopeAll: false,
+      diceSound: true,
+      darkmodeUnlocked: false,
+      darkmodeEnabled: false
+    };
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = { ...appState, ...parsed };
+        }
+      } catch (e) { /* ignore storage errors */ }
+
+      if (!Array.isArray(appState.heroes) || appState.heroes.length === 0) {
+        const h1 = makeDefaultHero('Vaelen Schattenklinge', 'Paladin', 'Tiefling (Infernalisches Erbe)');
+        const h2 = makeDefaultHero('Lyra Silberlied', 'Barde', 'Elf (Wald- / Hochelf-Erbe)');
+        appState.heroes = [h1, h2];
+        appState.activeHeroId = h1.id;
+      } else if (!appState.heroes.some(h => h.id === appState.activeHeroId)) {
+        appState.activeHeroId = appState.heroes[0].id;
+      }
+      saveAppState();
+    }
+
+    function saveAppState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) { /* ignore storage errors */ }
+    }
+
+    function getActiveHero() {
+      return appState.heroes.find(h => h.id === appState.activeHeroId) || appState.heroes[0];
+    }
+
+    // --- OFFLINE WÜRFEL-SOUND (WEB AUDIO) ---
+    function playDiceClatter() {
+      if (!appState.diceSound) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        [0, 0.08, 0.17, 0.27].forEach((offset, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(190 + idx * 55, ctx.currentTime + offset);
+          gain.gain.setValueAtTime(0.06, ctx.currentTime + offset);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.05);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + offset);
+          osc.stop(ctx.currentTime + offset + 0.055);
+        });
+      } catch (e) { /* audio blocked */ }
+    }
+
+    function toggleDiceSound() {
+      appState.diceSound = !appState.diceSound;
+      document.getElementById('btnSoundToggle').textContent = appState.diceSound ? '🔊 Ton' : '🔇 Stumm';
+      saveAppState();
+    }
+
+    // --- WÜRFEL-ANIMATION & SPANNENDE AUFLÖSUNG ---
+    function rollPresetDice(mode) {
+      playDiceClatter();
+      const tray = document.getElementById('diceTray');
+      const banner = document.getElementById('diceRevealBanner');
+      tray.innerHTML = '';
+
+      let diceSpec = [];
+      let label = 'W20-Probe';
+      let modeType = 'normal';
+
+      if (mode === 'd20') {
+        diceSpec = [{ sides: 20, finalVal: randDie(20), tag: 'W20' }];
+        label = 'W20-Probe';
+      } else if (mode === 'adv') {
+        diceSpec = [
+          { sides: 20, finalVal: randDie(20), tag: 'W20 A' },
+          { sides: 20, finalVal: randDie(20), tag: 'W20 B' }
+        ];
+        label = 'Probe mit VORTEIL (höherer W20 zählt)';
+        modeType = 'adv';
+      } else if (mode === 'dis') {
+        diceSpec = [
+          { sides: 20, finalVal: randDie(20), tag: 'W20 A' },
+          { sides: 20, finalVal: randDie(20), tag: 'W20 B' }
+        ];
+        label = 'Probe mit NACHTEIL (niedrigerer W20 zählt)';
+        modeType = 'dis';
+      } else if (mode === 'fireball') {
+        diceSpec = Array.from({ length: 8 }, (_, i) => ({ sides: 6, finalVal: randDie(6), tag: `W6 #${i + 1}` }));
+        label = '8W6 Feuerschaden';
+      } else if (mode === 'mix') {
+        diceSpec = [
+          { sides: 20, finalVal: randDie(20), tag: 'Treffer' },
+          { sides: 8, finalVal: randDie(8), tag: 'Waffe' },
+          { sides: 6, finalVal: randDie(6), tag: 'Bonus #1' },
+          { sides: 6, finalVal: randDie(6), tag: 'Bonus #2' }
+        ];
+        label = 'Kombinierter Angriffswurf (W20 + W8 + 2W6)';
+      }
+
+      const numEls = [];
+      diceSpec.forEach((d, idx) => {
+        const unit = document.createElement('div');
+        unit.className = 'die-unit rolling';
+        unit.style.animationDelay = `${idx * 45}ms`;
+        unit.innerHTML = `
+          ${getPolyhedronSvg(d.sides)}
+          <span class="die-face-num" id="dieNum_${idx}">${randDie(d.sides)}</span>
+          <span class="die-tag">${d.tag}</span>
+        `;
+        tray.appendChild(unit);
+        numEls.push({ el: unit.querySelector('.die-face-num'), unit, d });
+      });
+
+      banner.className = 'reveal-banner';
+      banner.innerHTML = `<div style="font-size:12px;font-weight:700;">🎲 Würfel rollen... (${label})</div>`;
+
+      let ticks = 0;
+      const ticker = setInterval(() => {
+        ticks++;
+        numEls.forEach(({ el, d }) => {
+          el.textContent = ticks < 7 ? randDie(d.sides) : d.finalVal;
+        });
+        if (ticks >= 7) {
+          clearInterval(ticker);
+          finishDiceReveal(numEls, label, modeType);
+        }
+      }, 95);
+    }
+
+    function finishDiceReveal(numEls, label, modeType) {
+      const banner = document.getElementById('diceRevealBanner');
+      let total = 0;
+      let headline = '';
+      let sub = '';
+
+      if (modeType === 'adv' || modeType === 'dis') {
+        const a = numEls[0].d.finalVal;
+        const b = numEls[1].d.finalVal;
+        const chosenIdx = modeType === 'adv' ? (a >= b ? 0 : 1) : (a <= b ? 0 : 1);
+        const dropIdx = chosenIdx === 0 ? 1 : 0;
+        total = numEls[chosenIdx].d.finalVal;
+        numEls[chosenIdx].unit.classList.add('crit-max');
+        numEls[dropIdx].unit.classList.add('dropped');
+        headline = `Ergebnis: ${total} (${modeType === 'adv' ? 'Vorteil' : 'Nachteil'} aus ${a} & ${b})`;
+        if (total === 20) {
+          banner.classList.add('nat20');
+          sub = '✨ NATÜRLICHE 20! Kritischer Moment am Tisch!';
+        } else if (total === 1) {
+          banner.classList.add('nat1');
+          sub = '💀 NATÜRLICHE 1! Ein gewagter Patzer!';
+        }
+      } else {
+        numEls.forEach(({ unit, d }) => {
+          total += d.finalVal;
+          if (d.sides === 20 && d.finalVal === 20) {
+            unit.classList.add('crit-max');
+            banner.classList.add('nat20');
+            sub = '✨ NATÜRLICHE 20 auf dem W20!';
+          } else if (d.sides === 20 && d.finalVal === 1) {
+            unit.classList.add('crit-min');
+            banner.classList.add('nat1');
+            sub = '💀 NATÜRLICHE 1 auf dem W20!';
+          }
+        });
+        headline = `${label} → Gesamtwurf: ${total}`;
+      }
+
+      banner.innerHTML = `
+        <div style="font-size:15px;font-weight:900;">${headline}</div>
+        ${sub ? `<div style="font-size:12px;font-weight:800;margin-top:3px;">${sub}</div>` : ''}
+      `;
+    }
+
+    function randDie(sides) {
+      return Math.floor(Math.random() * sides) + 1;
+    }
+
+    // --- MULTI-CHARAKTER-TRESOR & HALLE DER GEFALLENEN ---
+    function createNewVaultCharacter() {
+      const idx = appState.heroes.length + 1;
+      const h = makeDefaultHero(`Held #${idx}`, 'Kämpfer', 'Mensch (Vielseitig + Ursprungstalent)');
+      appState.heroes.push(h);
+      appState.activeHeroId = h.id;
+      saveAppState();
+      renderAll();
+    }
+
+    function selectVaultCharacter(id) {
+      appState.activeHeroId = id;
+      saveAppState();
+      renderAll();
+    }
+
+    function sendCurrentToHallOfFallen() {
+      if (appState.heroes.length <= 1) {
+        alert('Mindestens ein aktiver Charakter sollte im Tresor bleiben.');
+        return;
+      }
+      const h = getActiveHero();
+      appState.fallen.unshift({
+        name: h.name,
+        level: h.level,
+        cls: h.cls,
+        species: h.species,
+        identikit: h.identikit,
+        note: 'Gefallen im Dienst der Gruppe'
+      });
+      appState.heroes = appState.heroes.filter(item => item.id !== h.id);
+      appState.activeHeroId = appState.heroes[0].id;
+      saveAppState();
+      renderAll();
+    }
+
+    function openVaultModal() {
+      const card = document.getElementById('modalCard');
+      card.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h3 class="serif">🗄️ Multi-Charakter-Tresor</h3>
+          <button class="btn" onclick="closeModal()">✕</button>
+        </div>
+        ${appState.heroes.map(h => `
+          <div class="list-row">
+            <div>
+              <strong>${escapeHtml(h.name)}</strong> (St. ${h.level} ${escapeHtml(h.cls)})
+              <div style="font-size:11px;color:var(--ink-muted);">${escapeHtml(h.species)}</div>
+            </div>
+            <button class="btn ${h.id === appState.activeHeroId ? 'btn-primary' : ''}" onclick="selectVaultCharacter('${h.id}');closeModal();">
+              ${h.id === appState.activeHeroId ? 'Aktiv' : 'Wählen'}
+            </button>
+          </div>
+        `).join('')}
+        <button class="btn btn-gold" style="width:100%;margin-top:8px;" onclick="createNewVaultCharacter();closeModal();">+ Neuen Charakter im Tresor anlegen</button>
+      `;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    // --- LEVEL-UP-WAHLMÖGLICHKEITEN (D&D 5E 2024) ---
+    function renderLevelUpChoices(h) {
+      const choices = [];
+      choices.push('<strong>Stufe 1 (Ursprung):</strong> Freie Wahl eines Ursprungstalents (z. B. <em>Magiebegabt</em> für Zaubertricks &amp; Zauber anderer Klassen).');
+      if (h.level >= 3) {
+        choices.push(`<strong>Stufe 3 (Spezies-Erbe &amp; Unterklasse):</strong> Freie Wahl der Unterklasse (<em>${escapeHtml(h.subclass)}</em>) und des Spezies-Erbes (<em>${escapeHtml(h.species)}</em>).`);
+      }
+      if ([4, 8, 12, 16].some(lvl => h.level >= lvl)) {
+        choices.push('<strong>Stufen 4/8/12/16 (Freie Wahl):</strong> Entweder Attributswerte erhöhen (+2 auf ein Attribut oder +1/+1) <strong>ODER ein beliebiges Allgemeines Talent</strong> wählen.');
+      }
+      if (h.level >= 19) {
+        choices.push('<strong>Stufe 19 (Episches Segen-Talent):</strong> Freie Wahl eines Epischen Segens + 1 Attribut (+1, max. 30).');
+      }
+      choices.push('<strong>Jeder Stufenaufstieg:</strong> Du darfst beim Stufenaufstieg nach den 2024er-Regeln einen vorbereiteten Zauber / Zaubertrick austauschen.');
+
+      document.getElementById('levelUpChoicesBox').innerHTML = `
+        <div style="padding:10px;border:1px solid var(--line);border-radius:4px;background:var(--sheet-alt);">
+          <div class="field-label" style="margin-bottom:6px;">Wahlmöglichkeiten bei Stufe ${h.level} (Kap. 2–5)</div>
+          <ul style="padding-left:16px;font-size:12px;line-height:1.45;">
+            ${choices.map(c => `<li style="margin-bottom:4px;">${c}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+    }
+
+    // --- ZAUBERBUCH (FREMDE KLASSEN, ERBE & 1X FREI PRO LANGE RAST) ---
+    function toggleSpellScope() {
+      appState.spellScopeAll = !appState.spellScopeAll;
+      renderSpells(getActiveHero());
+    }
+
+    function toggleKnownSpell(spellId) {
+      const h = getActiveHero();
+      if (h.knownSpells.includes(spellId)) {
+        h.knownSpells = h.knownSpells.filter(id => id !== spellId);
+      } else {
+        h.knownSpells.push(spellId);
+      }
+      saveAppState();
+      renderSpells(h);
+    }
+
+    function toggleBonusFreeSpell(spellId) {
+      const h = getActiveHero();
+      if (h.bonusSpells.includes(spellId)) {
+        h.bonusSpells = h.bonusSpells.filter(id => id !== spellId);
+      } else {
+        h.bonusSpells.push(spellId);
+        if (!h.knownSpells.includes(spellId)) h.knownSpells.push(spellId);
+      }
+      saveAppState();
+      renderSpells(h);
+    }
+
+    function castSpellById(spellId) {
+      const spell = SPELLS_2024.find(s => s.id === spellId);
+      if (!spell) return;
+      const h = getActiveHero();
+      if (spell.desc.includes('Konzentration')) {
+        h.concentration = spell.name;
+      }
+      const isFree = h.bonusSpells.includes(spell.id) || spell.level === 0;
+      saveAppState();
+      renderAll();
+      alert(`${h.name} wirkt „${spell.name}“ (${isFree ? 'Frei / Erbe / Trick' : 'Zauberplatz'} • ${spell.ref}).`);
+    }
+
+    function renderSpells(h) {
+      document.getElementById('btnSpellScope').textContent = appState.spellScopeAll
+        ? 'Filter: Alle Klassen & Erbe'
+        : `Filter: Nur ${h.cls} & Erbe`;
+
+      const filtered = SPELLS_2024.filter(sp => {
+        if (appState.spellScopeAll) return true;
+        return sp.classes.includes(h.cls) || sp.classes.some(c => c.includes('Erbe')) || h.knownSpells.includes(sp.id);
+      });
+
+      document.getElementById('spellCatalogList').innerHTML = filtered.map(sp => {
+        const known = h.knownSpells.includes(sp.id);
+        const freeMark = h.bonusSpells.includes(sp.id);
+        return `
+          <div class="list-row">
+            <div style="flex:1;">
+              <div style="font-weight:800;font-size:13px;">
+                ${escapeHtml(sp.name)} <span class="badge">${sp.level === 0 ? 'Zaubertrick' : 'Grad ' + sp.level}</span>
+                ${freeMark ? '<span class="badge">Erbe/Talent (1× frei)</span>' : ''}
+              </div>
+              <div style="font-size:11px;color:var(--ink-muted);">${sp.classes.join(', ')} • ${sp.ref}</div>
+              <div style="font-size:11.5px;margin-top:2px;">${sp.desc}</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <button class="btn ${known ? 'btn-primary' : ''}" onclick="toggleKnownSpell('${sp.id}')">${known ? 'Aktiv' : '+ Lernen'}</button>
+              <button class="btn" onclick="toggleBonusFreeSpell('${sp.id}')">${freeMark ? '★ Erbe/Frei' : '☆ Erbe/Frei'}</button>
+              ${known ? `<button class="btn btn-gold" onclick="castSpellById('${sp.id}')">Wirken</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- ZUSTÄNDE, KONZENTRATION, LANGE RAST & DARKMODE ---
+    function toggleCondition(cond) {
+      const h = getActiveHero();
+      if (h.conditions.includes(cond)) {
+        h.conditions = h.conditions.filter(c => c !== cond);
+      } else {
+        h.conditions.push(cond);
+      }
+      saveAppState();
+      renderSheet(h);
+    }
+
+    function clearConcentration() {
+      const h = getActiveHero();
+      h.concentration = '';
+      saveAppState();
+      renderSheet(h);
+    }
+
+    function rollConcentrationSave() {
+      const h = getActiveHero();
+      alert(`Konzentrations-Rettungswurf (KON) für „${h.concentration}“ – SG mind. 10 oder halber Schaden!`);
+      rollPresetDice('d20');
+    }
+
+    function doLongRest() {
+      const h = getActiveHero();
+      h.hp = h.maxHp;
+      h.concentration = '';
+      saveAppState();
+      renderAll();
+      alert(`🌌 Lange Rast beendet! ${h.name} hat volle Trefferpunkte (${h.hp}/${h.maxHp}) und alle 1×/Rast-Erbe-/Talent-Zauber sind wieder bereit.`);
+    }
+
+    function handleDarkmodeClick() {
+      if (!appState.darkmodeUnlocked) {
+        const card = document.getElementById('modalCard');
+        card.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <h3 class="serif">💎 D&amp;D Datenblatt PRO – Darkmode</h3>
+            <span class="badge">Exklusives Premium-Feature</span>
+          </div>
+          <p style="font-size:13px;line-height:1.5;margin-bottom:8px;">
+            🏰💰 <strong>Schalte „Schatten-Pergament“ frei!</strong><br>
+            Für nur <strong>99,99 Goldmünzen / Monat</strong> (oder einen Pakt mit einem Erzteufel deiner Wahl) erhältst du Zugriff auf dunkle Pixel.
+          </p>
+          <p style="font-size:10.5px;color:var(--ink-muted);margin-bottom:12px;">*zzgl. 19 % Drachensteuer &amp; Seelenpfand</p>
+          <div style="display:flex;gap:8px;justify-content:flex-end;">
+            <button class="btn" onclick="closeModal()">Abbrechen</button>
+            <button class="btn btn-primary" onclick="unlockDarkmodeJoke()">💳 Jetzt freischalten</button>
+          </div>
+        `;
+        document.getElementById('modalBackdrop').classList.add('open');
+      } else {
+        appState.darkmodeEnabled = !appState.darkmodeEnabled;
+        saveAppState();
+        applyDarkmodeClass();
+      }
+    }
+
+    function unlockDarkmodeJoke() {
+      appState.darkmodeUnlocked = true;
+      appState.darkmodeEnabled = true;
+      saveAppState();
+      applyDarkmodeClass();
+      const card = document.getElementById('modalCard');
+      card.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h3 class="serif">😂 Bloß ein Witz!</h3>
+          <span class="badge">100 % Kostenlos &amp; Offline</span>
+        </div>
+        <p style="font-size:13px;line-height:1.5;margin-bottom:12px;">
+          😂 <strong>Reingefallen!</strong><br>
+          Wir sind doch kein gieriger Großkonzern – der <strong>Darkmode</strong> ist natürlich komplett gratis und ab jetzt dauerhaft für dich freigeschaltet!
+        </p>
+        <button class="btn btn-primary" style="width:100%;" onclick="closeModal()">Weiter im Schatten-Pergament</button>
+      `;
+    }
+
+    function applyDarkmodeClass() {
+      document.body.classList.toggle('dark-mode', Boolean(appState.darkmodeEnabled));
+      const badge = document.getElementById('darkmodeBadge');
+      if (!appState.darkmodeUnlocked) {
+        badge.textContent = '🔒 PRO-ABO';
+      } else {
+        badge.textContent = appState.darkmodeEnabled ? '✓ Aktiv (An)' : 'Freigeschaltet (Aus)';
+      }
+    }
+
+    // --- GEPÄCK, FELDER, TABS & RENDERING ---
+    function addGearItem() {
+      const inp = document.getElementById('newGearName');
+      const val = inp.value.trim();
+      if (!val) return;
+      const h = getActiveHero();
+      h.gear.push(val);
+      inp.value = '';
+      saveAppState();
+      renderGear(h);
+    }
+
+    function removeGearItem(index) {
+      const h = getActiveHero();
+      h.gear.splice(index, 1);
+      saveAppState();
+      renderGear(h);
+    }
+
+    function updateField(key, val) {
+      const h = getActiveHero();
+      h[key] = val;
+      saveAppState();
+      renderVaultQuickPills();
+    }
+
+    function stepLevel(delta) {
+      const h = getActiveHero();
+      setLevel(Math.min(20, Math.max(1, h.level + delta)));
+    }
+
+    function setLevel(lvl) {
+      const h = getActiveHero();
+      h.level = Math.min(20, Math.max(1, lvl));
+      h.pb = Math.floor((h.level - 1) / 4) + 2;
+      h.maxHp = CLASS_META[h.cls].hitDie + (h.level - 1) * (Math.floor(CLASS_META[h.cls].hitDie / 2) + 2);
+      if (h.hp > h.maxHp) h.hp = h.maxHp;
+      saveAppState();
+      renderAll();
+    }
+
+    function changeHp(delta) {
+      const h = getActiveHero();
+      h.hp = Math.min(h.maxHp, Math.max(0, h.hp + delta));
+      saveAppState();
+      renderSheet(h);
+    }
+
+    function setClass(cls) {
+      const h = getActiveHero();
+      h.cls = cls;
+      h.subclass = cls === 'Paladin' ? 'Eid der Hingabe' : 'Spezialisierung (St. 3)';
+      saveAppState();
+      renderAll();
+    }
+
+    function setSpecies(species) {
+      const h = getActiveHero();
+      h.species = species;
+      if (species.includes('Tiefling')) h.identikit.skin = '#b91c1c';
+      else if (species.includes('Zwerg')) h.identikit.skin = '#e0ac69';
+      else h.identikit.skin = '#f5cba7';
+      saveAppState();
+      renderAll();
+    }
+
+    function updateIdentikit(part, val) {
+      const h = getActiveHero();
+      h.identikit[part] = val;
+      saveAppState();
+      renderPortraits(h);
+    }
+
+    function randomizeIdentikit(showToast = false) {
+      const h = getActiveHero();
+      const heads = ['hero', 'elfic', 'round', 'broad'];
+      const skins = ['#f5cba7', '#e0ac69', '#8d5524', '#b91c1c', '#94a3b8'];
+      const eyes = ['alert', 'stern', 'narrow', 'scar'];
+      const noses = ['straight', 'hook', 'button', 'broad'];
+      const mouths = ['smirk', 'serious', 'snarl', 'beard'];
+      const hairs = ['short', 'long', 'horns', 'hood', 'helm'];
+      h.identikit = {
+        head: heads[Math.floor(Math.random() * heads.length)],
+        skin: skins[Math.floor(Math.random() * skins.length)],
+        eyes: eyes[Math.floor(Math.random() * eyes.length)],
+        nose: noses[Math.floor(Math.random() * noses.length)],
+        mouth: mouths[Math.floor(Math.random() * mouths.length)],
+        hair: hairs[Math.floor(Math.random() * hairs.length)]
+      };
+      saveAppState();
+      renderPortraits(h);
+      if (showToast) playDiceClatter();
+    }
+
+    function switchTab(tabName) {
+      appState.activeTab = tabName;
+      document.querySelectorAll('.tab-pane').forEach(p => {
+        p.style.display = p.id === `tab-${tabName}` ? 'block' : 'none';
+      });
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tabName);
+      });
+      saveAppState();
+    }
+
+    function closeModal(ev) {
+      if (!ev || ev.target.id === 'modalBackdrop') {
+        document.getElementById('modalBackdrop').classList.remove('open');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function renderPortraits(h) {
+      const svg = renderComicIdentikit(h.identikit);
+      document.getElementById('mainPortraitBox').innerHTML = svg;
+      document.getElementById('builderPortraitBox').innerHTML = svg;
+      document.getElementById('idHead').value = h.identikit.head;
+      document.getElementById('idSkin').value = h.identikit.skin;
+      document.getElementById('idEyes').value = h.identikit.eyes;
+      document.getElementById('idNose').value = h.identikit.nose;
+      document.getElementById('idMouth').value = h.identikit.mouth;
+      document.getElementById('idHair').value = h.identikit.hair;
+    }
+
+    function renderVaultQuickPills() {
+      document.getElementById('vaultQuickPills').innerHTML = appState.heroes.map(h => `
+        <button class="vault-pill ${h.id === appState.activeHeroId ? 'active' : ''}" onclick="selectVaultCharacter('${h.id}')">
+          ${escapeHtml(h.name)} (St.${h.level})
+        </button>
+      `).join('');
+    }
+
+    function renderSheet(h) {
+      document.getElementById('inpName').value = h.name;
+      document.getElementById('inpLevel').value = h.level;
+      document.getElementById('lblSpeciesLine').value = h.species;
+      document.getElementById('lblClassLine').value = `${h.cls} • ${h.subclass}`;
+      document.getElementById('hpDisplay').textContent = `${h.hp} / ${h.maxHp}`;
+      document.getElementById('acDisplay').textContent = h.ac;
+      document.getElementById('pbDisplay').textContent = `+${h.pb}`;
+      document.getElementById('sheetRefText').textContent = `Spielerhandbuch (2024) • ${CLASS_META[h.cls].ref}`;
+
+      const concBox = document.getElementById('concBannerBox');
+      if (h.concentration) {
+        concBox.style.display = 'flex';
+        document.getElementById('concSpellName').textContent = h.concentration;
+      } else {
+        concBox.style.display = 'none';
+      }
+
+      document.getElementById('conditionsBox').innerHTML = CONDITIONS_LIST.map(c => `
+        <span class="cond-chip ${h.conditions.includes(c) ? 'active' : ''}" onclick="toggleCondition('${c}')">${c}</span>
+      `).join('');
+    }
+
+    function renderGear(h) {
+      document.getElementById('gearListBox').innerHTML = h.gear.map((item, idx) => `
+        <div class="list-row">
+          <span style="font-size:12.5px;">${escapeHtml(item)}</span>
+          <button class="btn" onclick="removeGearItem(${idx})">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function renderFallenHall() {
+      const box = document.getElementById('fallenHallList');
+      if (!appState.fallen.length) {
+        box.innerHTML = '<div style="font-size:12px;color:var(--ink-muted);">Noch keine gefallenen Helden verzeichnet.</div>';
+        return;
+      }
+      box.innerHTML = appState.fallen.map(f => `
+        <div class="list-row">
+          <div>
+            <strong>${escapeHtml(f.name)}</strong> (St. ${f.level} ${escapeHtml(f.cls)})
+            <div style="font-size:11px;color:var(--ink-muted);">${escapeHtml(f.note)}</div>
+          </div>
+          <span class="badge">🪦 Gefallen</span>
+        </div>
+      `).join('');
+    }
+
+    function renderAll() {
+      const h = getActiveHero();
+      document.getElementById('selClass').value = h.cls;
+      document.getElementById('selSpecies').value = h.species;
+      document.getElementById('btnSoundToggle').textContent = appState.diceSound ? '🔊 Ton' : '🔇 Stumm';
+      renderVaultQuickPills();
+      renderSheet(h);
+      renderPortraits(h);
+      renderLevelUpChoices(h);
+      renderSpells(h);
+      renderGear(h);
+      renderFallenHall();
+      applyDarkmodeClass();
+      switchTab(appState.activeTab || 'sheet');
+    }
+
+    loadAppState();
+    renderAll();
   </script>
 </body>
 </html>
